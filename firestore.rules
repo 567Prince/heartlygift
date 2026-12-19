@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the backend (Firebase Admin SDK) writes/reads gifts directly.
+    // All client access goes through Express API (/api/gifts/:slug) which verifies paid status & 90-day expiry.
+    match /gifts/{slug} {
+      allow read, write: if false;
+    }
+  }
+}
