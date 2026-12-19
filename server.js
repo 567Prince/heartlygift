@@ -28,7 +28,8 @@ if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON && !process.env.FIREBASE_SERVICE_A
     storageBucket: process.env.FIREBASE_STORAGE_BUCKET
   });
   db = admin.firestore();
-  bucket = admin.storage().bucket();
+    bucket = process.env.FIREBASE_STORAGE_BUCKET ? admin.storage().bucket() : null;
+  
   console.log('[HeartlyGift] Connected to Firebase Firestore & Storage');
 } else {
   console.log('[HeartlyGift] Running with in-memory fallback store (set FIREBASE_SERVICE_ACCOUNT_JSON for production)');
