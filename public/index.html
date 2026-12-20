@@ -899,44 +899,45 @@
        VIEW 2: UNIFIED GIFT BUILDER (ALL 7 OCCASIONS)
        ========================================================= -->
   <section id="view-builder" class="hidden flex-1 min-h-screen bg-white">
-    <div class="min-h-screen flex flex-row">
+    <div class="min-h-screen flex flex-col sm:flex-row">
 
-      <!-- LEFT OCCASION-THEMED PASTEL EDITORIAL SIDEBAR (Always Side-by-Side, Exact Match to Video!) -->
-      <aside id="builder-sidebar" class="w-[40%] max-w-[380px] min-w-[142px] shrink-0 p-4 sm:p-8 flex flex-col justify-between border-r border-ink/8 transition-colors duration-300" style="background:#FDECE2;">
-        <div class="space-y-4 sm:space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <button type="button" id="builder-back-btn" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-ink/70 hover:text-ink">
+      <!-- LEFT OCCASION-THEMED PASTEL EDITORIAL SIDEBAR (Top strip on narrow phone, Side-by-Side Split-Screen on sm+/Desktop!) -->
+      <aside id="builder-sidebar" class="w-full sm:w-[38%] sm:max-w-[380px] shrink-0 p-5 sm:p-8 flex flex-col justify-between border-b sm:border-b-0 sm:border-r border-ink/8 transition-colors duration-300" style="background:#FCEAE1;">
+        <div class="space-y-3 sm:space-y-6">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="builder-back-btn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink/75 hover:text-ink bg-white/60 px-3 py-1.5 rounded-full border border-ink/10">
               <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
               <span id="builder-occ-badge">Birthday</span>
             </button>
+            <span class="text-[11px] font-semibold text-ink/55 sm:hidden">Step <span id="builder-step-mob">1</span> / 6</span>
           </div>
 
-          <div class="space-y-1.5 pt-2 sm:pt-4">
-            <div class="flex items-baseline gap-1">
+          <div class="space-y-1 sm:space-y-1.5 pt-1 sm:pt-3">
+            <div class="flex items-baseline gap-1.5">
               <span id="builder-step-big" class="studio-accent-text font-serif text-4xl sm:text-6xl font-bold leading-none">01</span>
-              <span class="text-[10px] sm:text-xs font-semibold text-ink/40">/ 06</span>
+              <span class="text-xs font-semibold text-ink/40">/ 06</span>
             </div>
-            <h1 id="builder-title" class="font-serif text-lg sm:text-[26px] font-bold text-ink leading-snug pt-1">Who's the birthday star?</h1>
-            <p id="builder-subtitle" class="text-[11px] sm:text-sm text-ink/60 leading-relaxed">You're about to make someone's day unforgettable.</p>
+            <h1 id="builder-title" class="font-serif text-xl sm:text-[26px] font-bold text-ink leading-snug pt-0.5">Who's the birthday star?</h1>
+            <p id="builder-subtitle" class="text-xs sm:text-sm text-ink/65 leading-relaxed">You're about to make someone's day unforgettable.</p>
           </div>
         </div>
 
-        <!-- Occasion-Specific Hand-Drawn Line-Art Doodle (Visible on ALL Screens!) -->
-        <div id="builder-sidebar-doodle" class="my-4 sm:my-6 flex items-center justify-center min-h-[84px] sm:min-h-[120px] overflow-hidden"></div>
+        <!-- Occasion-Specific Hand-Drawn Line-Art Doodle -->
+        <div id="builder-sidebar-doodle" class="hidden sm:flex my-6 items-center justify-center min-h-[110px] overflow-hidden"></div>
 
-        <!-- Clickable Step Index (Visible on ALL Screens just like Video!) -->
-        <nav id="builder-step-index" class="flex flex-col gap-1 border-t border-ink/10 pt-3 text-[10px] sm:text-xs text-ink/50">
-          <button type="button" data-go-step="1" class="builder-step-nav-btn is-current flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">01</span><span class="truncate">The star</span></button>
-          <button type="button" data-go-step="2" class="builder-step-nav-btn flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">02</span><span class="truncate">Photos</span></button>
-          <button type="button" data-go-step="3" class="builder-step-nav-btn flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">03</span><span class="truncate">Wishes</span></button>
-          <button type="button" data-go-step="4" class="builder-step-nav-btn flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">04</span><span class="truncate">The letter</span></button>
-          <button type="button" data-go-step="5" class="builder-step-nav-btn flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">05</span><span class="truncate">Voice note</span></button>
-          <button type="button" data-go-step="6" class="builder-step-nav-btn flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">06</span><span class="truncate">Extras &amp; Lock</span></button>
+        <!-- Clickable Step Index (Horizontal scrollable pills on narrow phone, vertical editorial list on sm+) -->
+        <nav id="builder-step-index" class="flex sm:flex-col gap-1.5 sm:gap-1 overflow-x-auto no-scrollbar border-t border-ink/10 pt-3 mt-3 sm:mt-0 text-xs text-ink/55">
+          <button type="button" data-go-step="1" class="builder-step-nav-btn is-current shrink-0 flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-0 py-1 rounded-full sm:rounded-none bg-white/70 sm:bg-transparent text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[11px]">01</span><span>The star</span></button>
+          <button type="button" data-go-step="2" class="builder-step-nav-btn shrink-0 flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-0 py-1 rounded-full sm:rounded-none bg-white/50 sm:bg-transparent text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[11px]">02</span><span>Photos</span></button>
+          <button type="button" data-go-step="3" class="builder-step-nav-btn shrink-0 flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-0 py-1 rounded-full sm:rounded-none bg-white/50 sm:bg-transparent text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[11px]">03</span><span>Wishes</span></button>
+          <button type="button" data-go-step="4" class="builder-step-nav-btn shrink-0 flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-0 py-1 rounded-full sm:rounded-none bg-white/50 sm:bg-transparent text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[11px]">04</span><span>The letter</span></button>
+          <button type="button" data-go-step="5" class="builder-step-nav-btn shrink-0 flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-0 py-1 rounded-full sm:rounded-none bg-white/50 sm:bg-transparent text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[11px]">05</span><span>Voice note</span></button>
+          <button type="button" data-go-step="6" class="builder-step-nav-btn shrink-0 flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-0 py-1 rounded-full sm:rounded-none bg-white/50 sm:bg-transparent text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[11px]">06</span><span>Extras &amp; Lock</span></button>
         </nav>
       </aside>
 
-      <!-- RIGHT CLEAN AIRY WHITE WORKSPACE (Exact Match to Video!) -->
-      <div class="flex-1 flex flex-col justify-between bg-white min-h-screen min-w-0">
+      <!-- RIGHT CLEAN FULL-WIDTH WHITE WORKSPACE -->
+      <div class="flex-1 flex flex-col justify-between bg-white min-h-[60vh] sm:min-h-screen min-w-0">
         <!-- Minimal Top Right Preview Link (keeps occasion pills hidden cleanly for JS compatibility) -->
         <div class="px-4 sm:px-10 pt-4 flex items-center justify-end gap-2">
           <div id="builder-occasion-pills" class="hidden"></div>
@@ -971,24 +972,28 @@
         </div>
 
       <!-- Step 2: Polaroid Photos -->
-      <div data-builder-step="2" class="builder-step-panel hidden bg-white border border-ink/10 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full bg-blush text-burgundy text-xs font-bold flex items-center justify-center border border-gold/30">2</span>
-            <h2 id="builder-photos-heading" class="font-serif text-xl font-bold text-ink">Polaroid Memories</h2>
-          </div>
-          <label class="cursor-pointer bg-linen hover:bg-burgundy hover:text-paper text-ink text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors inline-flex items-center gap-1.5">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            <span>Add your photos</span>
-            <input id="b-photo-upload" type="file" accept="image/*" multiple class="hidden" />
-          </label>
+      <div data-builder-step="2" class="builder-step-panel hidden space-y-5">
+        <div class="space-y-1">
+          <h2 id="builder-photos-heading" class="font-serif text-xl font-bold text-ink">Polaroid Memories</h2>
+          <p id="builder-photos-sub" class="text-xs text-muted">Upload your own photos from gallery or edit any caption below (max 6 photos, auto-compressed).</p>
         </div>
-        <p id="builder-photos-sub" class="text-xs text-muted">3 sample memories are pre-loaded so you can test right away—upload your own photos or edit any caption below.</p>
-        <div id="builder-photos-list" class="grid sm:grid-cols-3 gap-4"></div>
+
+        <label for="b-photo-upload" class="block w-full cursor-pointer border-2 border-dashed border-burgundy/35 hover:border-burgundy bg-blush/35 hover:bg-blush/60 rounded-2xl p-5 text-center transition-all">
+          <input id="b-photo-upload" type="file" accept="image/*" multiple class="sr-only" />
+          <div class="flex flex-col items-center justify-center gap-1.5">
+            <span class="w-10 h-10 rounded-full bg-white text-burgundy shadow-sm flex items-center justify-center">
+              <i data-lucide="image-plus" class="w-5 h-5"></i>
+            </span>
+            <span class="text-sm font-bold text-ink">Tap here to add photos from gallery</span>
+            <span class="text-[11px] text-muted">Supports JPG, PNG, WebP · Auto-compressed for fast loading</span>
+          </div>
+        </label>
+
+        <div id="builder-photos-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
       </div>
 
       <!-- Step 3: 5 Reasons / Wishes / Promises / Milestones -->
-      <div data-builder-step="3" class="builder-step-panel hidden bg-white border border-ink/10 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
+      <div data-builder-step="3" class="builder-step-panel hidden space-y-4">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-full bg-blush text-burgundy text-xs font-bold flex items-center justify-center border border-gold/30">3</span>
           <h2 id="builder-wishes-heading" class="font-serif text-xl font-bold text-ink">5 Reasons Inside Balloons</h2>
@@ -998,7 +1003,7 @@
       </div>
 
       <!-- Step 4: The Letter -->
-      <div data-builder-step="4" class="builder-step-panel hidden bg-white border border-ink/10 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
+      <div data-builder-step="4" class="builder-step-panel hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="w-7 h-7 rounded-full bg-blush text-burgundy text-xs font-bold flex items-center justify-center border border-gold/30">4</span>
@@ -1018,7 +1023,7 @@
       </div>
 
       <!-- Step 5: Voice Note Recorder (15-30 sec) -->
-      <div data-builder-step="5" class="builder-step-panel hidden bg-white border border-ink/10 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
+      <div data-builder-step="5" class="builder-step-panel hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="w-7 h-7 rounded-full bg-blush text-burgundy text-xs font-bold flex items-center justify-center border border-gold/30">5</span>
@@ -1046,7 +1051,7 @@
       </div>
 
       <!-- STEP 6: ANIMATED GIF / STICKER, THEME, MUSIC, SCRATCH CARD & PROMISE COUPONS -->
-      <div data-builder-step="6" class="builder-step-panel hidden bg-white border border-ink/10 rounded-3xl p-5 sm:p-6 shadow-soft space-y-6">
+      <div data-builder-step="6" class="builder-step-panel hidden space-y-6">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-full bg-burgundy text-paper text-xs font-bold flex items-center justify-center">6</span>
           <div>
@@ -1226,8 +1231,6 @@
           </div>
         </div>
       </div>
-    </div>
-
         </div>
 
         <!-- Clean Editorial Bottom Step Bar -->
@@ -2599,12 +2602,28 @@
         const files = Array.from(e.target.files || []).slice(0, 6);
         if (!files.length) return;
         for (const file of files) {
-          const compressed = await compressImageFile(file);
-          state.photos.unshift({
-            id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            src: compressed,
-            caption: 'One of my favourite moments with you.'
-          });
+          try {
+            const compressed = await compressImageFile(file);
+            state.photos.unshift({
+              id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              src: compressed,
+              caption: 'One of my favourite moments with you.'
+            });
+          } catch (err) {
+            const fallbackUrl = await new Promise((resolve) => {
+              const r = new FileReader();
+              r.onload = () => resolve(r.result);
+              r.onerror = () => resolve('');
+              r.readAsDataURL(file);
+            });
+            if (fallbackUrl) {
+              state.photos.unshift({
+                id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                src: fallbackUrl,
+                caption: 'One of my favourite moments with you.'
+              });
+            }
+          }
         }
         renderBuilderPhotos();
         if (window.lucide) lucide.createIcons();
@@ -4200,6 +4219,8 @@
         const title = document.getElementById('builder-title');
         const sub = document.getElementById('builder-subtitle');
         if (big) big.textContent = '0' + currentBuilderStep;
+        const mob = document.getElementById('builder-step-mob');
+        if (mob) mob.textContent = String(currentBuilderStep);
         if (currentBuilderStep === 1) {
           if (title) title.textContent = theme.title;
           if (sub) sub.textContent = theme.sub;
