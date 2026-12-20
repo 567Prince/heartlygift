@@ -6237,55 +6237,67 @@
 
 
       // =========================================================
-      // PHONE-SCREEN CHAT ZOOM LIGHTBOX (6 SCRAPBOOK CHATS)
+      // PHONE-SCREEN CHAT ZOOM LIGHTBOX (DELEGATED — WORKS 100% RELIABLY)
       // =========================================================
-      (function initChatZoomModal() {
+      function closeChatZoomModal() {
+        const modal = document.getElementById('chat-zoom-modal');
+        const body = document.getElementById('chat-zoom-body');
+        if (modal) modal.classList.add('hidden');
+        if (body) body.innerHTML = '';
+        document.body.style.overflow = '';
+      }
+
+      function openChatZoomModal(box) {
         const modal = document.getElementById('chat-zoom-modal');
         const body = document.getElementById('chat-zoom-body');
         const srcEl = document.getElementById('chat-zoom-source');
         const quoteEl = document.getElementById('chat-zoom-quote');
-        const closeBtn = document.getElementById('chat-zoom-close-btn');
-        if (!modal || !body) return;
+        if (!modal || !body || !box) return;
 
-        function closeModal() {
-          modal.classList.add('hidden');
-          body.innerHTML = '';
+        const clone = box.cloneNode(true);
+        clone.classList.remove('cursor-pointer', 'rounded-xl', 'text-[11px]', 'chat-zoom-box');
+        clone.classList.add('text-[13px]', 'p-4', 'min-h-[340px]');
+        const zb = clone.querySelector('.chat-zoom-btn');
+        if (zb) zb.remove();
+        body.innerHTML = '';
+        body.appendChild(clone);
+
+        const cardWrap = box.closest('.space-y-2\\.5');
+        const qP = cardWrap ? cardWrap.querySelector('p.font-cute-sans') : null;
+        const capP = cardWrap ? cardWrap.querySelector('p.text-muted.text-center') : null;
+        if (srcEl) srcEl.textContent = capP ? capP.textContent : 'Chat Preview';
+        if (quoteEl) quoteEl.textContent = qP ? qP.textContent : '';
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        try { playTone([659], 0.07, 'sine', 0.05); } catch (e) {}
+      }
+
+      document.addEventListener('click', (e) => {
+        const closeBtn = e.target.closest('#chat-zoom-close-btn');
+        if (closeBtn) {
+          e.preventDefault();
+          closeChatZoomModal();
+          return;
         }
-
-        function openModalFromBox(box) {
-          const clone = box.cloneNode(true);
-          clone.classList.remove('cursor-pointer', 'rounded-xl', 'text-[11px]', 'chat-zoom-box');
-          clone.classList.add('text-[13px]', 'p-4', 'min-h-[340px]');
-          const zb = clone.querySelector('.chat-zoom-btn');
-          if (zb) zb.remove();
-          body.innerHTML = '';
-          body.appendChild(clone);
-
-          const cardWrap = box.closest('.space-y-2\\.5');
-          const qP = cardWrap ? cardWrap.querySelector('p.font-cute-sans') : null;
-          const capP = cardWrap ? cardWrap.querySelector('p.text-muted.text-center') : null;
-          if (srcEl) srcEl.textContent = capP ? capP.textContent : 'Chat Preview';
-          if (quoteEl) quoteEl.textContent = qP ? qP.textContent : '';
-
-          modal.classList.remove('hidden');
-          playTone([659], 0.07, 'sine', 0.05);
+        const modalEl = document.getElementById('chat-zoom-modal');
+        if (modalEl && e.target === modalEl) {
+          closeChatZoomModal();
+          return;
         }
+        const box = e.target.closest('.chat-zoom-box');
+        if (box) {
+          e.preventDefault();
+          openChatZoomModal(box);
+        }
+      });
 
-        document.querySelectorAll('.chat-zoom-box').forEach(box => {
-          box.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openModalFromBox(box);
-          });
-        });
-
-        if (closeBtn) closeBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal();
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
-        });
-      })();
+      document.addEventListener('keydown', (e) => {
+        const modalEl = document.getElementById('chat-zoom-modal');
+        if (e.key === 'Escape' && modalEl && !modalEl.classList.contains('hidden')) {
+          closeChatZoomModal();
+        }
+      });
 
       // Bootstrap
       renderOccasions();
