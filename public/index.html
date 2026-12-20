@@ -1103,7 +1103,7 @@
             <div class="relative bg-white rounded-2xl p-3.5 border border-ink/10 shadow-sm sm:-rotate-[1.2deg] hover:rotate-0 transition-transform space-y-3">
               <div class="washi-tape"></div>
               <p class="font-cute-sans text-[14px] font-semibold text-ink leading-snug pt-2 px-1">"She literally cried at 12:02 AM when the photo puzzle unlocked the letter"</p>
-              <div class="relative rounded-xl p-3 space-y-2 text-[11px] font-sans leading-relaxed overflow-hidden" style="background-color:#0B141A;background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);background-size:14px 14px;color:#FFFFFF;">
+              <div class="chat-zoom-box cursor-pointer relative rounded-xl p-3 space-y-2 text-[11px] font-sans leading-relaxed overflow-hidden" style="background-color:#0B141A;background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);background-size:14px 14px;color:#FFFFFF;">
                 <!-- Shared HeartlyGift Link Preview Bubble -->
                 <div class="rounded-xl overflow-hidden max-w-[90%] ml-auto" style="background:#005C4B;color:#FFFFFF;">
                   <div class="px-2.5 py-2 text-center" style="background:linear-gradient(135deg,#FFE4EE,#FFD1E3);color:#9D174D;">
@@ -1126,7 +1126,7 @@
                   Aur 2-page letter padh ke literally ro padi. Best ₹149 I've ever spent, thank u so much 🥰🥹
                   <span class="block text-[9px] text-right mt-0.5" style="color:rgba(255,255,255,0.6);">10:45 pm</span>
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/5">🔍</span>
+                <button type="button" aria-label="Zoom chat" class="chat-zoom-btn absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/10 hover:scale-110 active:scale-95 transition-transform cursor-pointer">🔍</button>
               </div>
             </div>
             <p class="text-[11px] text-muted text-center">WhatsApp, a birthday gift</p>
@@ -1137,7 +1137,7 @@
             <div class="relative bg-white rounded-2xl p-3.5 border border-ink/10 shadow-sm sm:rotate-[0.9deg] hover:rotate-0 transition-transform space-y-3">
               <div class="washi-tape"></div>
               <p class="font-cute-sans text-[14px] font-semibold text-ink leading-snug pt-2 px-1">"He really liked it especially the letter &amp; voice note part"</p>
-              <div class="relative rounded-xl p-3 space-y-2.5 text-[11px] font-sans leading-relaxed overflow-hidden" style="background:#000000;color:#FFFFFF;">
+              <div class="chat-zoom-box cursor-pointer relative rounded-xl p-3 space-y-2.5 text-[11px] font-sans leading-relaxed overflow-hidden" style="background:#000000;color:#FFFFFF;">
                 <p class="text-center text-[9px] font-medium tracking-wide" style="color:#8E8E93;">22 JUL, 1:23 PM</p>
                 <div class="flex items-end gap-2">
                   <img src="data:image/jpeg;base64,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" alt="" class="w-6 h-6 rounded-full object-cover shrink-0 border border-white/15" />
@@ -1163,7 +1163,7 @@
                     thank you ❤️
                   </div>
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/5">🔍</span>
+                <button type="button" aria-label="Zoom chat" class="chat-zoom-btn absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/10 hover:scale-110 active:scale-95 transition-transform cursor-pointer">🔍</button>
               </div>
             </div>
             <p class="text-[11px] text-muted text-center">Instagram DM, 22 July</p>
@@ -1174,7 +1174,7 @@
             <div class="relative bg-white rounded-2xl p-3.5 border border-ink/10 shadow-sm sm:-rotate-[0.9deg] hover:rotate-0 transition-transform space-y-3">
               <div class="washi-tape"></div>
               <p class="font-cute-sans text-[14px] font-semibold text-ink leading-snug pt-2 px-1">"Customer care I didn't expect they will unlock &amp; help this fast"</p>
-              <div class="relative rounded-xl p-3 space-y-2 text-[11px] font-sans leading-relaxed overflow-hidden" style="background-color:#0B141A;background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);background-size:14px 14px;color:#FFFFFF;">
+              <div class="chat-zoom-box cursor-pointer relative rounded-xl p-3 space-y-2 text-[11px] font-sans leading-relaxed overflow-hidden" style="background-color:#0B141A;background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);background-size:14px 14px;color:#FFFFFF;">
                 <div class="rounded-xl rounded-tr-sm p-2 max-w-[84%] ml-auto" style="background:#005C4B;color:#FFFFFF;">
                   <span style="filter:blur(3.5px);user-select:none;">Link unlocked for Neha</span> ✨ All set!
                   <span class="block text-[9px] text-right mt-0.5" style="color:rgba(255,255,255,0.72);">8:16 PM <span style="color:#53BDEB;">✓✓</span></span>
@@ -1195,7 +1195,7 @@
                   Thankk youu soo muchh !! ❤️
                   <span class="block text-[9px] text-right mt-0.5" style="color:rgba(255,255,255,0.6);">8:18 PM</span>
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/5">🔍</span>
+                <button type="button" aria-label="Zoom chat" class="chat-zoom-btn absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/10 hover:scale-110 active:scale-95 transition-transform cursor-pointer">🔍</button>
               </div>
             </div>
             <p class="text-[11px] text-muted text-center">WhatsApp, support chat</p>
@@ -1206,7 +1206,7 @@
             <div class="relative bg-white rounded-2xl p-3.5 border border-ink/10 shadow-sm sm:rotate-[0.8deg] hover:rotate-0 transition-transform space-y-3">
               <div class="washi-tape"></div>
               <p class="font-cute-sans text-[14px] font-semibold text-ink leading-snug pt-2 px-1">"She really liked the surprise, didn't tell her anything before sending it"</p>
-              <div class="relative rounded-xl p-3 space-y-2.5 text-[11px] font-sans leading-relaxed overflow-hidden" style="background:#000000;color:#FFFFFF;">
+              <div class="chat-zoom-box cursor-pointer relative rounded-xl p-3 space-y-2.5 text-[11px] font-sans leading-relaxed overflow-hidden" style="background:#000000;color:#FFFFFF;">
                 <p class="text-center text-[9px] font-medium tracking-wide" style="color:#8E8E93;">16 JUN, 8:23 PM</p>
                 <div class="flex items-end gap-2">
                   <img src="data:image/jpeg;base64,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" alt="" class="w-6 h-6 rounded-full object-cover shrink-0 border border-white/15" />
@@ -1233,7 +1233,7 @@
                 <div class="rounded-2xl rounded-br-sm px-3 py-1.5 max-w-[78%] ml-auto" style="background:linear-gradient(135deg,#A855F7,#7C3AED);color:#FFFFFF;">
                   It means a lot to us sir 🙏❤️
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/5">🔍</span>
+                <button type="button" aria-label="Zoom chat" class="chat-zoom-btn absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/10 hover:scale-110 active:scale-95 transition-transform cursor-pointer">🔍</button>
               </div>
             </div>
             <p class="text-[11px] text-muted text-center">Instagram DM, 16 June</p>
@@ -1244,7 +1244,7 @@
             <div class="relative bg-white rounded-2xl p-3.5 border border-ink/10 shadow-sm sm:-rotate-[1deg] hover:rotate-0 transition-transform space-y-3">
               <div class="washi-tape"></div>
               <p class="font-cute-sans text-[14px] font-semibold text-ink leading-snug pt-2 px-1">"Thank you very much for making her day special; she is feeling so special"</p>
-              <div class="relative rounded-xl p-3 space-y-2.5 text-[11px] font-sans leading-relaxed overflow-hidden" style="background:#000000;color:#FFFFFF;">
+              <div class="chat-zoom-box cursor-pointer relative rounded-xl p-3 space-y-2.5 text-[11px] font-sans leading-relaxed overflow-hidden" style="background:#000000;color:#FFFFFF;">
                 <p class="text-center text-[9px] font-medium tracking-wide" style="color:#8E8E93;">11:27 AM</p>
                 <div class="flex items-end gap-2">
                   <img src="data:image/jpeg;base64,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" alt="" class="w-6 h-6 rounded-full object-cover shrink-0 border border-white/15" />
@@ -1257,7 +1257,7 @@
                 <div class="rounded-2xl rounded-br-sm px-3 py-2 max-w-[80%] ml-auto" style="background:linear-gradient(135deg,#A855F7,#7C3AED);color:#FFFFFF;">
                   Hearing this made our whole day!! Wishing her all the happiness ❤️
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/5">🔍</span>
+                <button type="button" aria-label="Zoom chat" class="chat-zoom-btn absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/10 hover:scale-110 active:scale-95 transition-transform cursor-pointer">🔍</button>
               </div>
             </div>
             <p class="text-[11px] text-muted text-center">Instagram DM</p>
@@ -1268,7 +1268,7 @@
             <div class="relative bg-white rounded-2xl p-3.5 border border-ink/10 shadow-sm sm:rotate-[1.1deg] hover:rotate-0 transition-transform space-y-3">
               <div class="washi-tape"></div>
               <p class="font-cute-sans text-[14px] font-semibold text-ink leading-snug pt-2 px-1">"Thank you for this wonderful website — it opens like a little film"</p>
-              <div class="relative rounded-xl p-3 space-y-2 text-[11px] font-sans leading-relaxed overflow-hidden" style="background-color:#0B141A;background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);background-size:14px 14px;color:#FFFFFF;">
+              <div class="chat-zoom-box cursor-pointer relative rounded-xl p-3 space-y-2 text-[11px] font-sans leading-relaxed overflow-hidden" style="background-color:#0B141A;background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);background-size:14px 14px;color:#FFFFFF;">
                 <div class="rounded-xl overflow-hidden max-w-[92%]" style="background:#1F2C34;color:#FFFFFF;">
                   <div class="px-2.5 py-2 text-center" style="background:linear-gradient(135deg,#FFF0F5,#FFD6E7);color:#9D174D;">
                     <p class="font-cute-script text-lg font-bold leading-none">Happy Birthday! 🎀</p>
@@ -1289,7 +1289,7 @@
                   Thank you for this wonderful website! My sister in hostel loved it so much she showed it to her whole floor 🥹❤️
                   <span class="block text-[9px] text-right mt-0.5" style="color:rgba(255,255,255,0.6);">11:24 PM</span>
                 </div>
-                <span class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/5">🔍</span>
+                <button type="button" aria-label="Zoom chat" class="chat-zoom-btn absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white text-[#9D174D] shadow-md flex items-center justify-center text-xs font-bold border border-black/10 hover:scale-110 active:scale-95 transition-transform cursor-pointer">🔍</button>
               </div>
             </div>
             <p class="text-[11px] text-muted text-center">WhatsApp, a birthday gift</p>
@@ -6235,6 +6235,58 @@
         observer.observe(document.body, { childList: true, subtree: true, characterData: true });
       })();
 
+
+      // =========================================================
+      // PHONE-SCREEN CHAT ZOOM LIGHTBOX (6 SCRAPBOOK CHATS)
+      // =========================================================
+      (function initChatZoomModal() {
+        const modal = document.getElementById('chat-zoom-modal');
+        const body = document.getElementById('chat-zoom-body');
+        const srcEl = document.getElementById('chat-zoom-source');
+        const quoteEl = document.getElementById('chat-zoom-quote');
+        const closeBtn = document.getElementById('chat-zoom-close-btn');
+        if (!modal || !body) return;
+
+        function closeModal() {
+          modal.classList.add('hidden');
+          body.innerHTML = '';
+        }
+
+        function openModalFromBox(box) {
+          const clone = box.cloneNode(true);
+          clone.classList.remove('cursor-pointer', 'rounded-xl', 'text-[11px]', 'chat-zoom-box');
+          clone.classList.add('text-[13px]', 'p-4', 'min-h-[340px]');
+          const zb = clone.querySelector('.chat-zoom-btn');
+          if (zb) zb.remove();
+          body.innerHTML = '';
+          body.appendChild(clone);
+
+          const cardWrap = box.closest('.space-y-2\\.5');
+          const qP = cardWrap ? cardWrap.querySelector('p.font-cute-sans') : null;
+          const capP = cardWrap ? cardWrap.querySelector('p.text-muted.text-center') : null;
+          if (srcEl) srcEl.textContent = capP ? capP.textContent : 'Chat Preview';
+          if (quoteEl) quoteEl.textContent = qP ? qP.textContent : '';
+
+          modal.classList.remove('hidden');
+          playTone([659], 0.07, 'sine', 0.05);
+        }
+
+        document.querySelectorAll('.chat-zoom-box').forEach(box => {
+          box.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openModalFromBox(box);
+          });
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+      })();
+
       // Bootstrap
       renderOccasions();
       renderFaqPills();
@@ -6273,5 +6325,32 @@
       </div>
     </div>
   </div>
+
+  <!-- Phone-Screen Chat Screenshot Zoom Modal -->
+  <div id="chat-zoom-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-[360px] flex flex-col items-center gap-3">
+      <!-- Top Close Bar -->
+      <div class="w-full flex items-center justify-between px-1">
+        <span id="chat-zoom-source" class="text-xs font-semibold text-white/80">Chat Preview</span>
+        <button type="button" id="chat-zoom-close-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#1F1619] text-xs font-bold shadow-lg hover:scale-105 active:scale-95 transition-transform">
+          <span>✕</span>
+          <span>Close</span>
+        </button>
+      </div>
+      <!-- Realistic Phone Frame -->
+      <div class="w-full rounded-[34px] border-[5px] border-[#2C2C30] bg-[#0B141A] shadow-2xl overflow-hidden">
+        <!-- Phone Status Bar + Dynamic Island -->
+        <div class="px-5 pt-2.5 pb-2 flex items-center justify-between text-[11px] font-semibold text-white/85 bg-black/95">
+          <span>12:08</span>
+          <span class="w-16 h-4 rounded-full bg-black border border-white/10"></span>
+          <span class="tracking-tighter">5G 100%</span>
+        </div>
+        <!-- Enlarged Chat Content -->
+        <div id="chat-zoom-body" class="max-h-[70vh] overflow-y-auto"></div>
+      </div>
+      <p id="chat-zoom-quote" class="text-xs text-white/85 text-center font-medium px-2 leading-relaxed"></p>
+    </div>
+  </div>
+
 </body>
 </html>
