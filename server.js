@@ -1,4 +1,6 @@
+```javascript
 require('dotenv').config();
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
@@ -13,30 +15,31 @@ const BASE_URL = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\
 const PRICE_INR = Number(process.env.GIFT_PRICE_INR || 149);
 const PRICE_PAISE = PRICE_INR * 100;
 const TTL_DAYS = Number(process.env.GIFT_TTL_DAYS || 90);
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'heartly149';
 
 // ---------------------------------------------------------
-// 1. FIREBASE ADMIN INIT (Firestore + Cloud Storage)
+// 1. FIREBASE ADMIN INIT (Firestore + Optional Cloud Storage)
 // ---------------------------------------------------------
 let db = null;
 let bucket = null;
-const memoryStore = new Map(); // Local fallback when Firebase env is not set yet
+const memoryStore = new Map();
 
 if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON && !process.env.FIREBASE_SERVICE_ACCOUNT_JSON.includes('"heartlygift-prod"')) {
   const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
-    storageBucket: process.env.FIREBASE_STORAGE_BUCKET
-  });
+  const initOpts = { credential: admin.credential.cert(serviceAccount) };
+  if (process.env.FIREBASE_STORAGE_BUCKET) {
+    initOpts.storageBucket = process.env.FIREBASE_STORAGE_BUCKET;
+  }
+  admin.initializeApp(initOpts);
   db = admin.firestore();
-    bucket = process.env.FIREBASE_STORAGE_BUCKET ? admin.storage().bucket() : null;
-  
-  console.log('[HeartlyGift] Connected to Firebase Firestore & Storage');
+  bucket = process.env.FIREBASE_STORAGE_BUCKET ? admin.storage().bucket() : null;
+  console.log('[HeartlyGift] Connected to Firebase Firestore' + (bucket ? ' & Storage' : ' (Free Spark Mode)'));
 } else {
-  console.log('[HeartlyGift] Running with in-memory fallback store (set FIREBASE_SERVICE_ACCOUNT_JSON for production)');
+  console.log('[HeartlyGift] Running with in-memory fallback store');
 }
 
 // ---------------------------------------------------------
-// 2. RAZORPAY INIT (₹149 UPI Orders)
+// 2. RAZORPAY INIT (Optional until keys are added)
 // ---------------------------------------------------------
 const razorpay = (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET)
   ? new Razorpay({
@@ -45,19 +48,16 @@ const razorpay = (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET
     })
   : null;
 
-// Raw body needed for Razorpay webhook signature verification
 app.use('/api/webhook/razorpay', express.raw({ type: 'application/json' }));
 app.use(cors());
 app.use(express.json({ limit: '15mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ---------------------------------------------------------
-// HELPERS: Storage & Media Upload
+// HELPERS
 // ---------------------------------------------------------
 async function uploadBase64Photo(slug, index, dataUri) {
-  if (!bucket || !dataUri || !dataUri.startsWith('data:image/')) {
-    return dataUri;
-  }
+  if (!bucket || !dataUri || !dataUri.startsWith('data:image/')) return dataUri;
   const match = dataUri.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
   if (!match) return dataUri;
   const mime = match[1];
@@ -65,10 +65,7 @@ async function uploadBase64Photo(slug, index, dataUri) {
   const buffer = Buffer.from(match[2], 'base64');
   const filePath = `gifts/${slug}/photo_${index}.${ext}`;
   const file = bucket.file(filePath);
-
-  await file.save(buffer, {
-    metadata: { contentType: mime, cacheControl: 'public, max-age=31536000' }
-  });
+  await file.save(buffer, { metadata: { contentType: mime, cacheControl: 'public, max-age=31536000' } });
   await file.makePublic();
   return `https://storage.googleapis.com/${bucket.name}/${filePath}`;
 }
@@ -89,8 +86,28 @@ async function getGiftRecord(slug) {
   return memoryStore.get(slug) || null;
 }
 
+async function listAllGifts(limitCount = 60) {
+  if (db) {
+    const snap = await db.collection('gifts').orderBy('createdAt', 'desc').limit(limitCount).get();
+    return snap.docs.map(d => d.data());
+  }
+  return Array.from(memoryStore.values()).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0, limitCount);
+}
+
+function requireAdmin(req, res, next) {
+  const pass = req.headers['x-admin-password'];
+  if (!pass || pass !== ADMIN_PASSWORD) {
+    return res.status(401).json({ error: 'Invalid admin password.' });
+  }
+  next();
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 // ---------------------------------------------------------
-// API 1: Create Draft Gift + Razorpay ₹149 UPI Order
+// API 1: Create Draft Gift + Razorpay Order
 // ---------------------------------------------------------
 app.post('/api/create-order', async (req, res) => {
   try {
@@ -102,7 +119,6 @@ app.post('/api/create-order', async (req, res) => {
     const cleanName = String(giftData.recipient).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) || 'gift';
     const slug = `${cleanName}-${giftData.occasion}-${nanoid(6).toLowerCase()}`;
 
-    // Upload up to 6 photos to Firebase Storage (or keep inline in dev)
     const rawPhotos = Array.isArray(giftData.photos) ? giftData.photos.slice(0, 6) : [];
     const uploadedPhotos = [];
     for (let i = 0; i < rawPhotos.length; i++) {
@@ -130,10 +146,7 @@ app.post('/api/create-order', async (req, res) => {
       orderId,
       amountInr: PRICE_INR,
       whatsapp: whatsapp || '',
-      giftData: {
-        ...giftData,
-        photos: uploadedPhotos
-      },
+      giftData: { ...giftData, photos: uploadedPhotos },
       createdAt: now.toISOString(),
       expiresAt: expiresAt.toISOString()
     });
@@ -166,7 +179,6 @@ app.post('/api/verify-payment', async (req, res) => {
         .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
         .update(`${razorpay_order_id}|${razorpay_payment_id}`)
         .digest('hex');
-
       if (expected !== razorpay_signature) {
         return res.status(400).json({ error: 'Invalid payment signature.' });
       }
@@ -178,11 +190,7 @@ app.post('/api/verify-payment', async (req, res) => {
       paidAt: new Date().toISOString()
     });
 
-    res.json({
-      ok: true,
-      slug,
-      shareUrl: `${BASE_URL}/g/${slug}`
-    });
+    res.json({ ok: true, slug, shareUrl: `${BASE_URL}/g/${slug}` });
   } catch (err) {
     console.error('[verify-payment]', err);
     res.status(500).json({ error: 'Verification failed.' });
@@ -190,7 +198,7 @@ app.post('/api/verify-payment', async (req, res) => {
 });
 
 // ---------------------------------------------------------
-// API 3: Razorpay Webhook (Handles Delayed UPI Confirmations)
+// API 3: Razorpay Webhook (Delayed UPI Confirmations)
 // ---------------------------------------------------------
 app.post('/api/webhook/razorpay', async (req, res) => {
   try {
@@ -198,20 +206,14 @@ app.post('/api/webhook/razorpay', async (req, res) => {
     if (secret) {
       const signature = req.headers['x-razorpay-signature'];
       const digest = crypto.createHmac('sha256', secret).update(req.body).digest('hex');
-      if (digest !== signature) {
-        return res.status(400).send('Invalid webhook signature');
-      }
+      if (digest !== signature) return res.status(400).send('Invalid webhook signature');
     }
     const event = JSON.parse(req.body.toString('utf8'));
     if (event.event === 'payment.captured') {
       const payment = event.payload.payment.entity;
       const slug = payment.notes && payment.notes.slug;
       if (slug) {
-        await saveGiftRecord(slug, {
-          status: 'paid',
-          paymentId: payment.id,
-          paidAt: new Date().toISOString()
-        });
+        await saveGiftRecord(slug, { status: 'paid', paymentId: payment.id, paidAt: new Date().toISOString() });
       }
     }
     res.json({ received: true });
@@ -222,7 +224,7 @@ app.post('/api/webhook/razorpay', async (req, res) => {
 });
 
 // ---------------------------------------------------------
-// API 4: Fetch Paid Gift by Slug (Enforces 90-Day Expiry)
+// API 4: Fetch Paid Gift by Slug (90-Day Expiry Enforced)
 // ---------------------------------------------------------
 app.get('/api/gifts/:slug', async (req, res) => {
   try {
@@ -233,11 +235,7 @@ app.get('/api/gifts/:slug', async (req, res) => {
     if (new Date(record.expiresAt).getTime() < Date.now()) {
       return res.status(410).json({ error: 'This HeartlyGift link expired after 90 days.' });
     }
-    res.json({
-      slug: record.slug,
-      expiresAt: record.expiresAt,
-      giftData: record.giftData
-    });
+    res.json({ slug: record.slug, expiresAt: record.expiresAt, giftData: record.giftData });
   } catch (err) {
     console.error('[get-gift]', err);
     res.status(500).json({ error: 'Could not load gift.' });
@@ -245,14 +243,88 @@ app.get('/api/gifts/:slug', async (req, res) => {
 });
 
 // ---------------------------------------------------------
-// ROUTE: Public Shareable Gift Link (/g/:slug)
+// API 5: Private Admin Dashboard APIs (Password Protected)
 // ---------------------------------------------------------
-app.get('/g/:slug', (req, res) => {
+app.get('/api/admin/gifts', requireAdmin, async (req, res) => {
+  try {
+    const all = await listAllGifts(100);
+    const paid = all.filter(g => g.status === 'paid');
+    const pending = all.filter(g => g.status !== 'paid');
+    const revenueInr = paid.reduce((sum, g) => sum + Number(g.amountInr || PRICE_INR), 0);
+
+    res.json({
+      stats: {
+        total: all.length,
+        paidCount: paid.length,
+        pendingCount: pending.length,
+        revenueInr
+      },
+      razorpayConnected: Boolean(razorpay),
+      gifts: all.map(g => ({
+        slug: g.slug,
+        status: g.status,
+        amountInr: g.amountInr || PRICE_INR,
+        whatsapp: g.whatsapp || '',
+        recipient: g.giftData ? g.giftData.recipient : '',
+        sender: g.giftData ? g.giftData.sender : '',
+        occasion: g.giftData ? g.giftData.occasion : '',
+        createdAt: g.createdAt,
+        shareUrl: `${BASE_URL}/g/${g.slug}`
+      }))
+    });
+  } catch (err) {
+    console.error('[admin-gifts]', err);
+    res.status(500).json({ error: 'Could not load admin dashboard.' });
+  }
+});
+
+app.post('/api/admin/unlock/:slug', requireAdmin, async (req, res) => {
+  try {
+    const slug = req.params.slug;
+    const record = await getGiftRecord(slug);
+    if (!record) return res.status(404).json({ error: 'Gift not found.' });
+    await saveGiftRecord(slug, {
+      status: 'paid',
+      paymentId: 'manual_admin_unlock',
+      paidAt: new Date().toISOString()
+    });
+    res.json({ ok: true, slug, shareUrl: `${BASE_URL}/g/${slug}` });
+  } catch (err) {
+    console.error('[admin-unlock]', err);
+    res.status(500).json({ error: 'Could not unlock gift.' });
+  }
+});
+
+// ---------------------------------------------------------
+// ROUTE: Dynamic WhatsApp OG Preview for /g/:slug + /admin
+// ---------------------------------------------------------
+app.get('/g/:slug', async (req, res) => {
+  const indexPath = path.join(__dirname, 'public', 'index.html');
+  try {
+    let html = fs.readFileSync(indexPath, 'utf8');
+    const record = await getGiftRecord(req.params.slug);
+    if (record && record.giftData) {
+      const r = escapeHtml(record.giftData.recipient || 'You');
+      const s = escapeHtml(record.giftData.sender || 'Someone special');
+      const title = `A little surprise for ${r} 🎁 — HeartlyGift`;
+      const desc = `${s} made a private interactive digital gift just for you. Tap to unwrap!`;
+      html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
+      html = html.replace(/content="HeartlyGift — Personalized Digital Gifts That Feel Real"/g, `content="${title}"`);
+      html = html.replace(/content="Someone made a personalized interactive digital gift just for you\. Tap to unwrap!"/g, `content="${desc}"`);
+    }
+    res.send(html);
+  } catch (err) {
+    res.sendFile(indexPath);
+  }
+});
+
+app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.get('/health', (req, res) => res.json({ status: 'ok', brand: 'HeartlyGift', priceInr: PRICE_INR }));
+app.get('/health', (req, res) => res.json({ status: 'ok', brand: 'HeartlyGift', priceInr: PRICE_INR, razorpayConnected: Boolean(razorpay) }));
 
 app.listen(PORT, () => {
-  console.log(`[HeartlyGift] Live on ${BASE_URL} (₹${PRICE_INR} flat · ${TTL_DAYS}-day links)`);
+  console.log(`[HeartlyGift] Live on ${BASE_URL} (₹${PRICE_INR} flat · ${TTL_DAYS}-day links · Admin /admin)`);
 });
+```
