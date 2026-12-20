@@ -891,27 +891,21 @@
 
     <!-- 1. HERO: WHO IS IT FOR? + HANGING ANANYA TAG + STARRY DARK PHONE (EXACT EDITORIAL STYLE) -->
     <section class="relative overflow-hidden py-12 sm:py-20 bg-[#FFF8FA]">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 grid grid-cols-12 gap-3 sm:gap-10 items-center">
         <!-- Left Column -->
-        <div class="lg:col-span-6 space-y-5">
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight text-[#1C1829] leading-[1.06]">
+        <div class="col-span-6 space-y-3 sm:space-y-5">
+          <h1 class="font-serif text-2xl sm:text-5xl lg:text-[58px] font-bold tracking-tight text-[#1C1829] leading-[1.06]">
             Who is it for?
           </h1>
 
-          <div class="grid sm:grid-cols-2 gap-5 max-w-md pt-1">
-            <div>
-              <label for="hero-recipient-input" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8A7B86] mb-1">THEIR NAME</label>
-              <input id="hero-recipient-input" type="text" value="Ananya" maxlength="24" placeholder="Ananya"
-                class="w-full bg-transparent border-b border-dashed border-[#E91E63]/40 focus:border-[#E91E63] py-1 text-xl font-cute-sans font-bold text-[#1C1829] focus:outline-none transition-colors" />
-            </div>
-            <div>
-              <label for="hero-sender-input" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8A7B86] mb-1">YOUR NAME</label>
-              <input id="hero-sender-input" type="text" value="Rahul" maxlength="24" placeholder="Rahul"
-                class="w-full bg-transparent border-b border-dashed border-[#E91E63]/30 focus:border-[#E91E63] py-1 text-xl font-cute-sans font-bold text-[#1C1829] focus:outline-none transition-colors" />
-            </div>
+          <div class="max-w-sm pt-1">
+            <label for="hero-recipient-input" class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8A7B86] mb-1">THEIR NAME</label>
+            <input id="hero-recipient-input" type="text" value="Ananya" maxlength="24" placeholder="Ananya"
+              class="w-full bg-transparent border-b border-dashed border-[#E91E63]/40 focus:border-[#E91E63] py-1 text-base sm:text-2xl font-cute-sans font-bold text-[#1C1829] focus:outline-none transition-colors" />
+            <input id="hero-sender-input" type="hidden" value="Rahul" />
           </div>
 
-          <p class="text-sm sm:text-[15px] text-[#5B5260] leading-relaxed max-w-md">
+          <p class="text-[11px] sm:text-[15px] text-[#5B5260] leading-snug sm:leading-relaxed max-w-md">
             Their name goes on the tag. Inside: a bow to pull, a cake, your photos and a letter in your words.
           </p>
 
@@ -927,19 +921,19 @@
 
           <!-- Primary Cherry-Pink CTA + Watch Demo -->
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button type="button" id="hero-start-btn" class="bg-[#E91E63] hover:bg-[#D81B60] text-white font-semibold text-sm px-7 py-3.5 rounded-xl shadow-[0_12px_26px_-6px_rgba(233,30,99,0.45)] hover:shadow-[0_14px_30px_-6px_rgba(233,30,99,0.55)] transition-all">
+            <button type="button" id="hero-start-btn" class="bg-[#E91E63] hover:bg-[#D81B60] text-white font-semibold text-[11px] sm:text-sm px-3.5 sm:px-7 py-2.5 sm:py-3.5 rounded-xl shadow-[0_12px_26px_-6px_rgba(233,30,99,0.45)] hover:shadow-[0_14px_30px_-6px_rgba(233,30,99,0.55)] transition-all">
               Make the rest of the gift
             </button>
-            <button type="button" id="hero-demo-btn" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E91E63] hover:text-[#C2185B] px-3 py-2.5 rounded-xl hover:bg-[#FCE4EC]/70 transition-colors">
+            <button type="button" id="hero-demo-btn" class="hidden inline-flex items-center gap-1.5 text-sm font-semibold text-[#E91E63] hover:text-[#C2185B] px-3 py-2.5 rounded-xl hover:bg-[#FCE4EC]/70 transition-colors">
               <i data-lucide="play-circle" class="w-4 h-4"></i>
               <span>Watch live demo</span>
             </button>
           </div>
         </div>
 
-        <!-- Right Column: Hanging Ananya Tag + Tilted Starry Dark Phone -->
-        <div class="lg:col-span-6 flex justify-center items-center relative py-6">
-          <div class="relative w-[330px] sm:w-[395px] h-[365px] sm:h-[400px] flex items-center justify-end">
+        <!-- Right Column: Hanging Ananya Tag + Tilted Starry Dark Phone (ALWAYS RIGHT SIDE) -->
+        <div class="col-span-6 flex justify-center items-center relative py-2 sm:py-6 overflow-visible">
+          <div class="relative w-[330px] sm:w-[395px] h-[365px] sm:h-[400px] flex items-center justify-end origin-center scale-[0.52] sm:scale-100 -my-20 sm:my-0">
 
             <!-- Tilted Dark Starry Phone Mockup -->
             <div id="hero-phone-preview" class="w-[220px] sm:w-[248px] h-[348px] sm:h-[382px] rounded-[34px] border-[5px] border-[#261E31] shadow-[0_28px_60px_-14px_rgba(28,24,41,0.38)] transform rotate-[3.5deg] p-5 flex flex-col justify-between text-center text-white relative overflow-hidden cursor-pointer" style="background:radial-gradient(circle at 30% 25%,rgba(120,60,110,0.35),transparent 50%),radial-gradient(circle at 75% 78%,rgba(195,88,66,0.32),transparent 55%),linear-gradient(180deg,#1B1423 0%,#221524 55%,#1A121D 100%);">
@@ -1022,67 +1016,79 @@
       </div>
     </section>
 
-    <!-- 3. THREE STEPS, ALL ON YOUR PHONE (INTERACTIVE LIST + LIVE PHONE MOCKUP) -->
-    <section id="section-how" class="py-16 sm:py-22 reveal bg-[#FFF8FA] border-t-2 border-dotted border-[#E91E63]/15">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-6 space-y-6">
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight">Three steps, all<br />on your phone</h2>
+    <!-- 3. THREE STEPS, ALL ON YOUR PHONE (EXACT 1000477813.PNG STYLE) -->
+    <section id="section-how" class="py-16 sm:py-22 bg-[#FFF8FA] border-t-2 border-dotted border-[#E91E63]/15">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 grid grid-cols-12 gap-3 sm:gap-12 items-center">
+        <div class="col-span-6 space-y-3 sm:space-y-6">
+          <h2 class="font-serif text-xl sm:text-[44px] font-bold text-[#1C1829] leading-[1.08]">Three steps, all<br />on your phone</h2>
 
-          <div class="space-y-3" id="how-steps-list">
-            <button type="button" data-how-step="1" class="how-step-btn w-full text-left p-4 rounded-2xl border border-transparent hover:bg-white/70 transition-all flex gap-4 items-start">
-              <span class="font-serif text-sm font-bold text-burgundy/55 mt-0.5">1</span>
-              <div>
-                <p class="font-semibold text-sm text-ink">Fill it in</p>
-                <p class="text-xs text-muted mt-0.5">Their name, a few photos, animated sticker/GIF, and a letter.</p>
-              
-              <div class="w-full bg-ink/8 rounded-full overflow-hidden mt-2.5 h-[2px]"><div class="how-step-progress"></div></div>
+          <div class="space-y-2.5" id="how-steps-list">
+            <button type="button" data-how-step="1" class="how-step-btn w-full text-left p-2.5 sm:p-5 rounded-2xl border border-transparent hover:bg-white/60 transition-all flex gap-2.5 sm:gap-5 items-start">
+              <span class="font-serif text-xl font-bold text-[#F4B6C8] leading-none mt-0.5">1</span>
+              <div class="flex-1">
+                <p class="font-bold text-[15px] text-[#1C1829]">Fill it in</p>
+                <p class="text-xs text-[#6B6170] mt-1">Their name, a few photos and a letter.</p>
+                <div class="w-full bg-transparent rounded-full overflow-hidden mt-3 h-[2.5px]"><div class="how-step-progress"></div></div>
               </div>
             </button>
 
-            <button type="button" data-how-step="2" class="how-step-btn w-full text-left p-4 rounded-2xl bg-white border-b-2 border-burgundy shadow-sm transition-all flex gap-4 items-start">
-              <span class="font-serif text-sm font-bold text-burgundy mt-0.5">2</span>
-              <div>
-                <p class="font-semibold text-sm text-ink">Watch it free, then pay ₹149</p>
-                <p class="text-xs text-muted mt-0.5">Walk through the whole gift first. Pay by UPI only if you like it.</p>
-              
-              <div class="w-full bg-ink/8 rounded-full overflow-hidden mt-2.5 h-[2px]"><div class="how-step-progress"></div></div>
+            <button type="button" data-how-step="2" class="how-step-btn active w-full text-left p-2.5 sm:p-5 rounded-2xl bg-white shadow-[0_16px_38px_-12px_rgba(233,30,99,0.16)] border border-pink-100/80 transition-all flex gap-2.5 sm:gap-5 items-start">
+              <span class="font-serif text-xl font-bold text-[#E91E63] leading-none mt-0.5">2</span>
+              <div class="flex-1">
+                <p class="font-bold text-[15px] text-[#1C1829]">Watch it free, then pay ₹149</p>
+                <p class="text-xs text-[#6B6170] mt-1 leading-relaxed">Walk through the whole gift first. Pay by UPI only if you like it.</p>
+                <div class="w-full bg-pink-100/70 rounded-full overflow-hidden mt-3 h-[2.5px]"><div class="how-step-progress"></div></div>
               </div>
             </button>
 
-            <button type="button" data-how-step="3" class="how-step-btn w-full text-left p-4 rounded-2xl border border-transparent hover:bg-white/70 transition-all flex gap-4 items-start">
-              <span class="font-serif text-sm font-bold text-burgundy/55 mt-0.5">3</span>
-              <div>
-                <p class="font-semibold text-sm text-ink">Send the link</p>
-                <p class="text-xs text-muted mt-0.5">On WhatsApp or anywhere. It stays live for 90 days.</p>
-              
-              <div class="w-full bg-ink/8 rounded-full overflow-hidden mt-2.5 h-[2px]"><div class="how-step-progress"></div></div>
+            <button type="button" data-how-step="3" class="how-step-btn w-full text-left p-2.5 sm:p-5 rounded-2xl border border-transparent hover:bg-white/60 transition-all flex gap-2.5 sm:gap-5 items-start">
+              <span class="font-serif text-xl font-bold text-[#F4B6C8] leading-none mt-0.5">3</span>
+              <div class="flex-1">
+                <p class="font-bold text-[15px] text-[#1C1829]">Send the link</p>
+                <p class="text-xs text-[#6B6170] mt-1">On WhatsApp or anywhere. It stays live for 90 days.</p>
+                <div class="w-full bg-transparent rounded-full overflow-hidden mt-3 h-[2.5px]"><div class="how-step-progress"></div></div>
               </div>
             </button>
           </div>
         </div>
 
-        <!-- Right Column: Live Interactive Phone Screen ("a little something, for you") -->
-        <div class="lg:col-span-6 flex justify-center">
-          <div class="w-[265px] sm:w-[290px] h-[465px] rounded-[42px] bg-[#1C1829] p-2.5 shadow-[0_26px_60px_-14px_rgba(28,24,41,0.35)] border-[3px] border-[#2C263B]">
-            <div id="how-phone-screen" class="w-full h-full rounded-[30px] bg-gradient-to-b from-[#F5ECE2] via-[#FAF2E8] to-[#F3E7DA] p-4 flex flex-col justify-between text-center relative overflow-hidden">
-              <div class="flex items-center justify-between text-[10px]">
-                <span class="bg-ink/80 text-white px-2.5 py-1 rounded-full font-medium">← Back</span>
-                <span id="how-phone-pill" class="bg-amber-300/90 text-ink px-2.5 py-1 rounded-full font-bold tracking-wide">✦ PREVIEW MODE</span>
-                <span class="w-6 h-6 rounded-full bg-ink/10 text-ink flex items-center justify-center">🔊</span>
+        <!-- Right Column: Exact 1000477813.png Sleek Phone Mockup (ALWAYS RIGHT SIDE) -->
+        <div class="col-span-6 flex justify-center items-center overflow-visible">
+          <div class="w-[270px] sm:w-[292px] h-[490px] rounded-[42px] bg-[#1C1829] p-[6px] shadow-[0_28px_64px_-16px_rgba(28,24,41,0.34)] origin-center scale-[0.58] sm:scale-100 -my-24 sm:my-0 shrink-0">
+            <div id="how-phone-screen" class="w-full h-full rounded-[36px] flex flex-col justify-between text-center relative overflow-hidden" style="background:linear-gradient(180deg,#FFFBF6 0%,#FDF2EC 100%);">
+              <!-- Dark Gradient Top Scrim matching 1000477813.png -->
+              <div class="px-4 pt-4 pb-8 flex items-center justify-between text-[10px] relative z-10" style="background:linear-gradient(180deg,rgba(28,24,41,0.92) 0%,rgba(28,24,41,0.45) 55%,transparent 100%);">
+                <span class="bg-white/15 backdrop-blur-sm text-white px-2.5 py-1 rounded-full font-medium">← Back</span>
+                <span id="how-phone-pill" class="bg-[#F6C851] text-[#1C1829] px-3 py-1 rounded-full font-bold tracking-wide text-[9px] shadow-sm">✦ PREVIEW MODE</span>
+                <span class="w-6 h-6 rounded-full bg-white/15 text-white flex items-center justify-center text-[10px]">🔇</span>
               </div>
 
-              <div id="how-phone-body" class="my-auto space-y-5">
-                <p class="font-serif italic text-xs text-muted">a little something, for you</p>
-                <div class="w-24 h-24 mx-auto rounded-full bg-pink-200/45 flex items-center justify-center">
-                  <span class="text-5xl phone-glow-heart">💗</span>
+              <div id="how-phone-body" class="flex-1 flex flex-col items-center justify-between px-5 pb-6 pt-1">
+                <p class="font-serif italic text-xs text-[#A87586]">a little something, for you</p>
+                <div class="relative w-36 h-36 flex items-center justify-center rounded-full" style="background:radial-gradient(circle,rgba(255,105,155,0.36) 0%,rgba(255,190,170,0.22) 48%,transparent 74%);">
+                  <svg viewBox="0 0 100 92" class="w-20 h-20 drop-shadow-[0_12px_22px_rgba(233,30,99,0.38)] phone-glow-heart" fill="none">
+                    <defs>
+                      <radialGradient id="h3d" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#FF9CC2"/>
+                        <stop offset="48%" stop-color="#FF4F8E"/>
+                        <stop offset="100%" stop-color="#D81B60"/>
+                      </radialGradient>
+                    </defs>
+                    <path d="M50 86 C50 86 8 59 8 29 C8 14 20 4 33 4 C42 4 47 9 50 15 C53 9 58 4 67 4 C80 4 92 14 92 29 C92 59 50 86 50 86 Z" fill="url(#h3d)"/>
+                    <ellipse cx="30" cy="23" rx="9" ry="5" transform="rotate(-32 30 23)" fill="white" fill-opacity="0.45"/>
+                  </svg>
                 </div>
-                <div class="pt-6 space-y-2">
-                  <div class="w-px h-10 bg-ink/20 mx-auto"></div>
-                  <p class="text-[9px] uppercase tracking-[0.24em] text-muted font-semibold">Pull &amp; Release</p>
+                <div class="w-full flex flex-col items-center gap-2">
+                  <div class="self-start ml-5"><svg viewBox="0 0 74 74" class="w-16 h-16" fill="none">
+                    <path d="M14 44 C26 62, 48 64, 60 50" stroke="#7A4E38" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M14 44 L60 50" stroke="#C4A693" stroke-width="1.2"/>
+                    <line x1="36" y1="53" x2="45" y2="18" stroke="#D4A373" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M45 14 C47 18, 49 20, 44 22 C40 20, 42 18, 45 14 Z" fill="#E91E63"/>
+                    <path d="M33 50 L39 51 M32 54 L38 55" stroke="#E91E63" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg></div>
+                  <p class="text-[9px] uppercase tracking-[0.26em] text-[#A88F96] font-semibold">PULL &amp; RELEASE</p>
                 </div>
               </div>
-
-              <div class="w-20 h-1 bg-ink/15 rounded-full mx-auto"></div>
             </div>
           </div>
         </div>
@@ -2649,28 +2655,31 @@
           </div>`;
         } else if (String(stepStr) === '2') {
           if (screen) screen.style.background = 'linear-gradient(180deg, #FFFDF9 0%, #FDF2F5 100%)';
-          pill.textContent = '✦ FREE PREVIEW';
-          body.innerHTML = `<div class="space-y-4 text-center py-2">
-            <p class="font-serif italic text-xs text-muted">a little something, for you</p>
-            <div class="relative w-28 h-28 mx-auto flex items-center justify-center">
-              <div class="absolute inset-0 rounded-full bg-rose-300/35 blur-xl animate-pulse"></div>
-              <svg class="w-20 h-20 heart-3d-pulse relative z-10" viewBox="0 0 64 64" fill="none">
-                <defs>
-                  <radialGradient id="hgHeart3D" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#FF9EB5"/>
-                    <stop offset="55%" stop-color="#E11D5A"/>
-                    <stop offset="100%" stop-color="#881337"/>
-                  </radialGradient>
-                </defs>
-                <path d="M32 56C32 56 8 41 8 22.5C8 14.5 14.2 8.5 21.5 8.5C26.2 8.5 30.2 11.1 32 15C33.8 11.1 37.8 8.5 42.5 8.5C49.8 8.5 56 14.5 56 22.5C56 41 32 56 32 56Z" fill="url(#hgHeart3D)"/>
-                <ellipse cx="22" cy="19" rx="4.5" ry="2.5" transform="rotate(-25 22 19)" fill="rgba(255,255,255,0.45)"/>
-              </svg>
+          pill.textContent = '✦ PREVIEW MODE';
+          body.innerHTML = `<p class="font-serif italic text-xs text-[#A87586]">a little something, for you</p>
+            <div class="relative w-36 h-36 flex items-center justify-center rounded-full" style="background:radial-gradient(circle,rgba(255,105,155,0.36) 0%,rgba(255,190,170,0.22) 48%,transparent 74%);">
+              <svg viewBox="0 0 100 92" class="w-20 h-20 drop-shadow-[0_12px_22px_rgba(233,30,99,0.38)] phone-glow-heart" fill="none">
+                    <defs>
+                      <radialGradient id="h3d" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#FF9CC2"/>
+                        <stop offset="48%" stop-color="#FF4F8E"/>
+                        <stop offset="100%" stop-color="#D81B60"/>
+                      </radialGradient>
+                    </defs>
+                    <path d="M50 86 C50 86 8 59 8 29 C8 14 20 4 33 4 C42 4 47 9 50 15 C53 9 58 4 67 4 C80 4 92 14 92 29 C92 59 50 86 50 86 Z" fill="url(#h3d)"/>
+                    <ellipse cx="30" cy="23" rx="9" ry="5" transform="rotate(-32 30 23)" fill="white" fill-opacity="0.45"/>
+                  </svg>
             </div>
-            <div class="pt-3 space-y-1.5">
-              <div class="w-px h-9 bg-burgundy/25 mx-auto"></div>
-              <p class="text-[9px] uppercase tracking-[0.26em] text-burgundy/75 font-bold">Tap to Unwrap</p>
-            </div>
-          </div>`;
+            <div class="w-full flex flex-col items-center gap-2">
+              <div class="self-start ml-5"><svg viewBox="0 0 74 74" class="w-16 h-16" fill="none">
+                    <path d="M14 44 C26 62, 48 64, 60 50" stroke="#7A4E38" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M14 44 L60 50" stroke="#C4A693" stroke-width="1.2"/>
+                    <line x1="36" y1="53" x2="45" y2="18" stroke="#D4A373" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M45 14 C47 18, 49 20, 44 22 C40 20, 42 18, 45 14 Z" fill="#E91E63"/>
+                    <path d="M33 50 L39 51 M32 54 L38 55" stroke="#E91E63" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg></div>
+              <p class="text-[9px] uppercase tracking-[0.26em] text-[#A88F96] font-semibold">PULL &amp; RELEASE</p>
+            </div>`;
         } else {
           if (screen) screen.style.background = '#0B141A';
           pill.textContent = '✓ WHATSAPP LINK';
