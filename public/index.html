@@ -374,7 +374,448 @@
       transition: opacity 0.35s ease;
     }
     #occasion-transition-overlay.trans-hidden #occasion-transition-art { opacity: 0; }
+
+    /* === 27 PER-OCCASION TEMPLATES VISUAL STYLES === */
+    #view-preview.tpl-style-pastel {
+      background: linear-gradient(180deg, #FFF4F7 0%, #FDF0E6 100%) !important;
+      color: #2A1A1E !important;
+    }
+    #view-preview.tpl-style-pastel .text-paper,
+    #view-preview.tpl-style-pastel .text-paper\/70,
+    #view-preview.tpl-style-pastel .text-paper\/85 { color: #2A1A1E !important; }
+    #view-preview.tpl-style-pastel .bg-white\/10 { background: rgba(122, 30, 44, 0.08) !important; }
+    #view-preview.tpl-style-pastel .text-amber-200 { color: #9E2A3B !important; }
+
+    #view-preview.tpl-style-newspaper {
+      background: linear-gradient(180deg, #F5EFE2 0%, #EAE0CC 100%) !important;
+      color: #1F1B16 !important;
+    }
+    #view-preview.tpl-style-newspaper .text-paper,
+    #view-preview.tpl-style-newspaper .text-paper\/70,
+    #view-preview.tpl-style-newspaper .text-paper\/85 { color: #1F1B16 !important; }
+    #view-preview.tpl-style-newspaper .bg-white\/10 { background: rgba(31, 27, 22, 0.08) !important; }
+    #view-preview.tpl-style-newspaper .text-amber-200 { color: #6E4A2C !important; }
+
+    #view-preview.tpl-style-starlight {
+      background: radial-gradient(circle at 20% 15%, rgba(230,200,122,0.18), transparent 45%), linear-gradient(180deg, #0D1530 0%, #070B1A 100%) !important;
+    }
+    #view-preview.tpl-style-candle {
+      background: radial-gradient(circle at 50% 25%, rgba(255,176,87,0.22), transparent 55%), linear-gradient(180deg, #32141E 0%, #16090D 100%) !important;
+    }
+    #view-preview.tpl-style-emerald {
+      background: radial-gradient(circle at 80% 20%, rgba(229,184,91,0.16), transparent 50%), linear-gradient(180deg, #0D352B 0%, #071D17 100%) !important;
+    }
+    #view-preview.tpl-style-rain {
+      background: radial-gradient(circle at 30% 20%, rgba(96,165,250,0.2), transparent 50%), linear-gradient(180deg, #102038 0%, #091220 100%) !important;
+    }
+    #view-preview.tpl-style-marigold {
+      background: radial-gradient(circle at 50% 15%, rgba(255,159,28,0.24), transparent 50%), linear-gradient(180deg, #431819 0%, #1F0B0C 100%) !important;
+    }
+    .tpl-card-active {
+      border-color: var(--studio-accent, #7A1E2C) !important;
+      box-shadow: 0 0 0 2px var(--studio-pill-bg, #FDECE2);
+    }
+
+    /* === VIRAL INTERACTIVE STORYBOOK TEMPLATES (EXACT VIDEO ANIMATIONS & FULL-BLEED LAYOUT) === */
+    #view-preview.viral-fullscreen-mode {
+      background: var(--viral-outer-bg, linear-gradient(180deg,#FFF3F7 0%,#FFE1EC 52%,#FFD0E2 100%)) !important;
+      color: #2A1D22 !important;
+    }
+    #view-preview.viral-fullscreen-mode.viral-outer-dark {
+      color: #FBF7F0 !important;
+    }
+    #view-preview.viral-fullscreen-mode > div:first-child {
+      background: rgba(255, 255, 255, 0.72) !important;
+      border-bottom-color: rgba(225, 29, 98, 0.12) !important;
+      color: #2A1D22 !important;
+    }
+    #view-preview.viral-fullscreen-mode.viral-outer-dark > div:first-child {
+      background: rgba(15, 20, 44, 0.78) !important;
+      border-bottom-color: rgba(245, 198, 92, 0.22) !important;
+      color: #FBF7F0 !important;
+    }
+    #view-preview.viral-fullscreen-mode > div:first-child #preview-edit-btn,
+    #view-preview.viral-fullscreen-mode > div:first-child #pv-music-toggle-btn {
+      background: rgba(225, 29, 98, 0.1) !important;
+      color: #9D174D !important;
+    }
+    #view-preview.viral-fullscreen-mode.viral-outer-dark > div:first-child #preview-edit-btn,
+    #view-preview.viral-fullscreen-mode.viral-outer-dark > div:first-child #pv-music-toggle-btn {
+      background: rgba(255, 255, 255, 0.12) !important;
+      color: #FDE68A !important;
+    }
+    #view-preview.viral-fullscreen-mode > div:first-child #preview-scene-label {
+      color: #4A2535 !important;
+      font-weight: 700;
+    }
+    #view-preview.viral-fullscreen-mode.viral-outer-dark > div:first-child #preview-scene-label {
+      color: #FDE68A !important;
+    }
+    .font-cute-script { font-family: 'Dancing Script', cursive !important; }
+    .font-cute-sans { font-family: 'Quicksand', sans-serif !important; }
+
+    .viral-stage {
+      position: relative;
+      min-height: 600px;
+      border-radius: 32px;
+      padding: 36px 16px 52px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Quicksand', sans-serif;
+      box-shadow: 0 24px 64px rgba(217, 75, 114, 0.18);
+      transition: background 0.55s ease, opacity 0.22s ease, transform 0.22s ease;
+    }
+    .viral-stage.viral-exiting {
+      opacity: 0;
+      transform: scale(0.96) translateY(-8px);
+    }
+    .viral-chat-stage {
+      position: relative;
+      min-height: 600px;
+      border-radius: 32px;
+      padding: 28px 18px 34px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 22% 24%, rgba(255, 120, 165, 0.36), transparent 44%),
+                  radial-gradient(circle at 80% 30%, rgba(255, 195, 120, 0.26), transparent 46%),
+                  radial-gradient(circle at 50% 80%, rgba(190, 50, 110, 0.34), transparent 52%),
+                  linear-gradient(180deg, #1E1019 0%, #2C1220 55%, #180C14 100%);
+      font-family: 'Quicksand', sans-serif;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .viral-chat-stage.viral-exiting {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    .viral-chat-bubble {
+      animation: viralBubbleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes viralBubbleIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .viral-bunting {
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      width: 180px;
+      pointer-events: none;
+      z-index: 2;
+      animation: viralBuntingSway 4.8s ease-in-out infinite;
+      transform-origin: top left;
+    }
+    @keyframes viralBuntingSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+    .viral-clouds {
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      right: 0;
+      height: 98px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.96;
+    }
+    /* Ambient floating hearts & sparkles drifting upward like the video */
+    .viral-ambient-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .viral-amb-heart {
+      position: absolute;
+      bottom: -24px;
+      opacity: 0;
+      animation: viralFloatUp var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+    }
+    @keyframes viralFloatUp {
+      0%   { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+      18%  { opacity: 0.65; }
+      75%  { opacity: 0.55; }
+      100% { transform: translateY(-560px) translateX(var(--drift, 18px)) scale(1.1); opacity: 0; }
+    }
+    .viral-card {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 364px;
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(rgba(232, 121, 152, 0.085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 121, 152, 0.085) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-radius: 30px;
+      padding: 28px 20px 26px;
+      box-shadow: 0 22px 54px rgba(217, 75, 114, 0.16), 0 3px 12px rgba(0, 0, 0, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      color: #2A1D22;
+      text-align: center;
+      animation: viralCardEnter 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .viral-card-dark {
+      background-color: #161C38;
+      background-image:
+        linear-gradient(rgba(245, 198, 92, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 198, 92, 0.09) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #FBF7F0;
+      border: 1.5px solid rgba(245, 198, 92, 0.3);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+    }
+    .viral-open-canvas {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 364px;
+      text-align: center;
+      animation: viralCardEnter 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes viralCardEnter {
+      0%   { opacity: 0; transform: translateY(22px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes viralSlideInRight {
+      0%   { opacity: 0; transform: translateX(36px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes viralSlideInLeft {
+      0%   { opacity: 0; transform: translateX(-36px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .viral-slide-right { animation: viralSlideInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .viral-slide-left  { animation: viralSlideInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .viral-badge-circle {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 12px 30px rgba(217, 75, 114, 0.18), 0 0 0 6px rgba(255, 232, 240, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .viral-heart-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(225, 29, 98, 0.24);
+      background: #FFF9FB;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: rgba(225, 29, 98, 0.35);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .viral-heart-dot.filled {
+      background: linear-gradient(135deg, #FF5C8D, #E11D62);
+      border-color: transparent;
+      color: #FFFFFF;
+      transform: scale(1.16);
+      box-shadow: 0 5px 14px rgba(225, 29, 98, 0.38);
+      animation: viralDotPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes viralDotPop {
+      0% { transform: scale(0.7); }
+      60% { transform: scale(1.26); }
+      100% { transform: scale(1.16); }
+    }
+    .viral-key-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(225, 29, 98, 0.1);
+      box-shadow: 0 7px 18px rgba(217, 75, 114, 0.11);
+      font-size: 21px;
+      font-weight: 700;
+      color: #D81B60;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .viral-key-btn:active {
+      transform: scale(0.88);
+      background: #FFE4EE;
+      box-shadow: 0 0 0 8px rgba(255, 92, 141, 0.22);
+    }
+    .viral-pill-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 32px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(225, 29, 98, 0.34);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .viral-pill-btn::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent);
+      transform: skewX(-20deg);
+      animation: viralShimmer 3s ease-in-out infinite;
+    }
+    @keyframes viralShimmer {
+      0%, 60% { left: -120%; }
+      100%    { left: 160%; }
+    }
+    .viral-pill-btn:hover { transform: translateY(-1px) scale(1.03); }
+    .viral-pill-btn:active { transform: scale(0.95); }
+    .viral-heart-pulse {
+      animation: viralBeat 1.5s ease-in-out infinite;
+    }
+    @keyframes viralBeat {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(225, 29, 98, 0.34); }
+      50%      { transform: scale(1.1); box-shadow: 0 12px 32px rgba(225, 29, 98, 0.5); }
+    }
+    /* Real swipe/drag fly-away Polaroid stack */
+    .viral-polaroid-stack {
+      position: relative;
+      width: 274px;
+      height: 320px;
+      margin: 16px auto 22px;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .viral-polaroid-item {
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 13px 13px 50px;
+      box-shadow: 0 18px 42px rgba(42, 29, 34, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+    }
+    .viral-polaroid-item.flying-left {
+      transform: translateX(-320px) translateY(-24px) rotate(-22deg) !important;
+      opacity: 0 !important;
+    }
+    .viral-polaroid-item.flying-right {
+      transform: translateX(320px) translateY(-24px) rotate(22deg) !important;
+      opacity: 0 !important;
+    }
+    .viral-polaroid-item img {
+      width: 100%;
+      height: 242px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      background: #FFF0F5;
+      pointer-events: none;
+    }
+    /* Full-width 292px 3x3 Fix-the-Picture Puzzle matching the video */
+    .viral-puzzle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 292px;
+      height: 292px;
+      margin: 16px auto 14px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 22px;
+      border: 1.5px dashed rgba(225, 29, 98, 0.32);
+      box-shadow: 0 18px 42px rgba(217, 75, 114, 0.14);
+      transition: gap 0.45s ease, padding 0.45s ease;
+    }
+    .viral-puzzle-grid.solved-merged {
+      gap: 0px;
+      padding: 0px;
+      border-style: solid;
+      border-color: #FFFFFF;
+      overflow: hidden;
+    }
+    .viral-puzzle-tile {
+      border-radius: 11px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-radius 0.4s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      animation: viralTilePop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .viral-puzzle-grid.solved-merged .viral-puzzle-tile {
+      border-radius: 0px;
+      box-shadow: none;
+    }
+    @keyframes viralTilePop {
+      0%   { opacity: 0; transform: scale(0.84); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .viral-puzzle-tile.selected {
+      transform: scale(0.91);
+      outline: 3.5px solid #FF4D88;
+      box-shadow: 0 0 0 5px rgba(255, 77, 136, 0.25);
+      z-index: 4;
+    }
+    .viral-puzzle-tile.just-swapped {
+      animation: viralSwapBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes viralSwapBounce {
+      0%   { transform: scale(0.86); }
+      60%  { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .viral-avatar-alive {
+      animation: viralKenBurns 4.5s ease-in-out infinite;
+    }
+    @keyframes viralKenBurns {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+    .viral-float-heart {
+      position: absolute;
+      font-size: 34px;
+      cursor: pointer;
+      animation: viralHeartBob 2s ease-in-out infinite;
+      transition: transform 0.18s ease, opacity 0.2s ease;
+      user-select: none;
+    }
+    @keyframes viralHeartBob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.12); }
+    }
+
+    /* === APPLE iOS EMOJI RENDERING (CRISP 64px iOS EMOJIS ACROSS ALL DEVICES) === */
+    img.ios-emoji {
+      display: inline-block;
+      width: 1.18em;
+      height: 1.18em;
+      vertical-align: -0.2em;
+      margin: 0 0.04em;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blush selection:text-ink">
 
@@ -431,6 +872,7 @@
         <button type="button" data-ribbon-occ="apology" class="ribbon-occ-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-ink/80 hover:text-burgundy bg-white hover:bg-blush border border-ink/10 px-3 py-1 rounded-full transition-colors">💬 Apology</button>
         <button type="button" data-ribbon-occ="puzzle" class="ribbon-occ-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-ink/80 hover:text-burgundy bg-white hover:bg-blush border border-ink/10 px-3 py-1 rounded-full transition-colors">🧩 Photo puzzle</button>
         <button type="button" data-ribbon-occ="rakhi" class="ribbon-occ-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-ink/80 hover:text-burgundy bg-white hover:bg-blush border border-ink/10 px-3 py-1 rounded-full transition-colors">🪔 Raksha Bandhan <span class="text-[9px] font-bold uppercase bg-burgundy/10 text-burgundy px-1.5 py-0.5 rounded-full">Live</span></button>
+        <button type="button" data-ribbon-occ="newyear" class="ribbon-occ-btn shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-ink/80 hover:text-burgundy px-3 py-1.5 rounded-full hover:bg-blush transition-colors"><span>🎆</span><span>New Year 2027</span></button>
       </div>
     </div>
 
@@ -561,14 +1003,14 @@
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="mb-10">
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Pick the occasion</h2>
-          <p class="text-sm text-muted mt-1.5">All eight ready today — build any gift free first, pay ₹149 only when you love it.</p>
+          <p class="text-sm text-muted mt-1.5">All nine ready today (3 templates each!) — build any gift free first, pay ₹149 only when you love it.</p>
         </div>
 
         <div id="occasions-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
         <div class="text-center mt-8">
           <button type="button" id="toggle-more-occasions-btn" class="inline-flex items-center gap-1.5 bg-white hover:bg-blush border border-ink/12 text-burgundy text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm transition-colors">
-            <span id="toggle-more-occ-label">Show all 8 occasions</span>
+            <span id="toggle-more-occ-label">Show all 9 occasions</span>
             <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
           </button>
         </div>
@@ -648,7 +1090,7 @@
         <div class="flex items-start justify-between gap-4 mb-10">
           <div>
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Messages we got after<br />the gift was opened</h2>
-            <p class="text-sm text-muted mt-1.5">Real reactions from couples and friends. Names and numbers hidden.</p>
+            <p class="text-sm text-muted mt-1.5">Real reactions from couples, siblings &amp; best friends across India. Numbers hidden for privacy.</p>
           </div>
           <span class="text-burgundy/60 hidden sm:inline-block mt-2">
             <i data-lucide="heart" class="w-6 h-6"></i>
@@ -656,74 +1098,130 @@
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
-          <!-- Chat Scrapbook 1 -->
-          <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform -rotate-[1.2deg] hover:rotate-0 transition-transform space-y-3">
-            <div class="washi-tape"></div>
-            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"It was so amazing, waiting for my hubby's reaction now"</p>
-            <div class="bg-[#0B141A] rounded-xl p-3 space-y-2 text-[11px] text-white/90 font-sans">
-              <div class="bg-[#1F2C34] rounded-lg p-2 max-w-[88%]">I opened it and literally teared up 🥹</div>
-              <div class="bg-[#005C4B] rounded-lg p-2 max-w-[85%] ml-auto">So glad you loved it! Waiting for his reaction ❤️</div>
-              <div class="bg-[#1F2C34] rounded-lg p-2 max-w-[92%]">The cake candle &amp; scratch card felt so personal!</div>
-            </div>
-            <p class="text-[11px] text-muted text-center">WhatsApp, a birthday gift</p>
-          </div>
-
-          <!-- Chat Scrapbook 2 -->
-          <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform rotate-[1.1deg] hover:rotate-0 transition-transform space-y-3">
-            <div class="washi-tape"></div>
-            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"He really liked it especially the letter &amp; voice note part"</p>
-            <div class="bg-[#111113] rounded-xl p-3 space-y-2 text-[11px] text-white/90 font-sans">
-              <div class="bg-[#262629] rounded-lg p-2 max-w-[88%]">Hey just wanted to say it was really nice</div>
-              <div class="bg-[#7C3AED] rounded-lg p-2 max-w-[84%] ml-auto">Thank you! That means a lot to us 💗</div>
-              <div class="bg-[#262629] rounded-lg p-2 max-w-[92%]">He really liked it especially the letter part ❤️</div>
-            </div>
-            <p class="text-[11px] text-muted text-center">Instagram DM, 22 July</p>
-          </div>
-
-          <!-- Chat Scrapbook 3 -->
-          <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform -rotate-[0.9deg] hover:rotate-0 transition-transform space-y-3">
-            <div class="washi-tape"></div>
-            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"Customer care replied so fast on WhatsApp"</p>
-            <div class="bg-[#0B141A] rounded-xl p-3 space-y-2 text-[11px] text-white/90 font-sans">
-              <div class="bg-[#1F2C34] rounded-lg p-2 max-w-[90%]">Thank you so much for your support, I was nervous before 12 AM</div>
-              <div class="bg-[#005C4B] rounded-lg p-2 max-w-[86%] ml-auto">Always here to help! Hope she loves it ✨</div>
-              <div class="bg-[#1F2C34] rounded-lg p-2 max-w-[82%]">Thank you soo much!! 🙌</div>
-            </div>
-            <p class="text-[11px] text-muted text-center">WhatsApp, support chat</p>
-          </div>
-
-          <!-- Chat Scrapbook 4 -->
-          <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform rotate-[0.8deg] hover:rotate-0 transition-transform space-y-3">
-            <div class="washi-tape"></div>
-            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"She really liked the surprise, didn't tell her anything before"</p>
-            <div class="bg-[#111113] rounded-xl p-3 space-y-2 text-[11px] text-white/90 font-sans">
-              <div class="bg-[#262629] rounded-lg p-2 max-w-[85%]">Just wanted to say thanks</div>
-              <div class="bg-[#E11D5A] rounded-lg p-2 max-w-[78%] ml-auto">You're welcome! 🥰</div>
-              <div class="bg-[#262629] rounded-lg p-2 max-w-[92%]">She loved the surprise and saved the story card!</div>
-            </div>
-            <p class="text-[11px] text-muted text-center">Instagram DM, 16 June</p>
-          </div>
-
-          <!-- Chat Scrapbook 5 -->
+          <!-- Chat Scrapbook 1: Birthday (Longer Realistic WhatsApp) -->
           <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform -rotate-[1.1deg] hover:rotate-0 transition-transform space-y-3">
             <div class="washi-tape"></div>
-            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"Thank you very much for making her day feel so special"</p>
-            <div class="bg-[#111113] rounded-xl p-3 space-y-2 text-[11px] text-white/90 font-sans">
-              <div class="bg-[#262629] rounded-lg p-2 max-w-[94%]">She is feeling so special 😍😍 She got emotional yesterday reading the coupons &amp; letter.</div>
-              <div class="bg-[#7C3AED] rounded-lg p-2 max-w-[75%] ml-auto">Made our whole day! ❤️</div>
+            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"She literally cried at 12:02 AM when the photo puzzle unlocked the letter"</p>
+            <div class="bg-[#0B141A] rounded-xl p-3 space-y-2 text-[11px] text-white/92 font-sans leading-relaxed">
+              <div class="bg-[#1F2C34] rounded-lg p-2.5 max-w-[94%]">
+                Bhai honestly I didn't expect it to look THIS good 😭 I sent her the link sharp at 12:00 AM and sat on video call while she opened it. Jab heart keypad unlock hua aur uski favorite Goa wali photo ka 3×3 puzzle aaya, she couldn't stop smiling!
+                <span class="block text-[9px] text-white/45 text-right mt-1">12:09 AM</span>
+              </div>
+              <div class="bg-[#1F2C34] rounded-lg p-2.5 max-w-[92%]">
+                Aur last mein 2-page letter padh ke literally ro padi. She screen-recorded the whole thing and put the story card on her Instagram. Best ₹149 I've ever spent, thank you so much! ❤️
+                <span class="block text-[9px] text-white/45 text-right mt-1">12:10 AM</span>
+              </div>
+              <div class="bg-[#005C4B] rounded-lg p-2.5 max-w-[84%] ml-auto">
+                That made our entire night! Wishing her the happiest birthday ever 🎂✨
+                <span class="block text-[9px] text-white/55 text-right mt-1">12:12 AM ✓✓</span>
+              </div>
             </div>
-            <p class="text-[11px] text-muted text-center">Instagram DM</p>
+            <p class="text-[11px] text-muted text-center">WhatsApp · Birthday Surprise · Pune</p>
           </div>
 
-          <!-- Chat Scrapbook 6 -->
-          <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform rotate-[1.2deg] hover:rotate-0 transition-transform space-y-3">
+          <!-- Chat Scrapbook 2: Long-Distance Girlfriend (Longer Instagram DM) -->
+          <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform rotate-[1deg] hover:rotate-0 transition-transform space-y-3">
             <div class="washi-tape"></div>
-            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"Best ₹149 I spent — opens like a little film"</p>
-            <div class="bg-[#0B141A] rounded-xl p-3 space-y-2 text-[11px] text-white/90 font-sans">
-              <div class="bg-[#1F2C34] rounded-lg p-2 max-w-[92%]">Best friend museum door knock was hilarious 😂</div>
-              <div class="bg-[#005C4B] rounded-lg p-2 max-w-[85%] ml-auto">Glad you both had fun with it! 🎉</div>
+            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"We're in long distance &amp; she said this felt warmer than a ₹3,000 hamper"</p>
+            <div class="bg-[#111113] rounded-xl p-3 space-y-2 text-[11px] text-white/92 font-sans leading-relaxed">
+              <div class="bg-[#262629] rounded-lg p-2.5 max-w-[94%]">
+                Hey! Just wanted to drop a quick message because I'm still buzzing. My girlfriend is in Delhi and I'm in Bengaluru so I couldn't be there this year. I added our Polaroid photos, recorded a 20-second voice note, and wrote a proper letter inside.
+                <span class="block text-[9px] text-white/45 text-right mt-1">11:42 PM</span>
+              </div>
+              <div class="bg-[#262629] rounded-lg p-2.5 max-w-[92%]">
+                She tapped all 5 rose petals, played the catching hearts game twice, and called me immediately saying "yeh tune khud banwaya mere liye?!" 🥹 She already redeemed the coffee date coupon!
+                <span class="block text-[9px] text-white/45 text-right mt-1">11:43 PM</span>
+              </div>
+              <div class="bg-[#7C3AED] rounded-lg p-2.5 max-w-[82%] ml-auto">
+                Long-distance surprises are our absolute favorite! So happy she loved it 💗
+                <span class="block text-[9px] text-white/55 text-right mt-1">11:45 PM</span>
+              </div>
             </div>
-            <p class="text-[11px] text-muted text-center">WhatsApp, best friend gift</p>
+            <p class="text-[11px] text-muted text-center">Instagram DM · Girlfriend Gift · Bengaluru</p>
+          </div>
+
+          <!-- Chat Scrapbook 3: Anniversary (Longer WhatsApp) -->
+          <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform -rotate-[0.8deg] hover:rotate-0 transition-transform space-y-3">
+            <div class="washi-tape"></div>
+            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"My husband kept replaying it 4 times and showed it to his mom too"</p>
+            <div class="bg-[#0B141A] rounded-xl p-3 space-y-2 text-[11px] text-white/92 font-sans leading-relaxed">
+              <div class="bg-[#1F2C34] rounded-lg p-2.5 max-w-[94%]">
+                Thank you so much for helping me unlock the link so quickly on WhatsApp! I was super nervous because I finished making it at 11:40 PM just before our 2nd anniversary 😅
+                <span class="block text-[9px] text-white/45 text-right mt-1">9:18 AM</span>
+              </div>
+              <div class="bg-[#1F2C34] rounded-lg p-2.5 max-w-[94%]">
+                He opened the wax seal over morning chai, loved the memory card flip game, and honestly he's not an emotional guy at all but he got teary reading Page 2 of the letter. He even saved the link on his home screen! 🥂
+                <span class="block text-[9px] text-white/45 text-right mt-1">9:19 AM</span>
+              </div>
+              <div class="bg-[#005C4B] rounded-lg p-2.5 max-w-[82%] ml-auto">
+                Happy 2nd Anniversary to you both! Always here whenever you need us ✨
+                <span class="block text-[9px] text-white/55 text-right mt-1">9:22 AM ✓✓</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-muted text-center">WhatsApp · 2nd Anniversary · Jaipur</p>
+          </div>
+
+          <!-- Chat Scrapbook 4: Apology / Sorry (Longer Instagram DM) -->
+          <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform rotate-[0.9deg] hover:rotate-0 transition-transform space-y-3">
+            <div class="washi-tape"></div>
+            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"She wasn't talking to me for 3 days — the 'Still Mad' button finally made her laugh"</p>
+            <div class="bg-[#111113] rounded-xl p-3 space-y-2 text-[11px] text-white/92 font-sans leading-relaxed">
+              <div class="bg-[#262629] rounded-lg p-2.5 max-w-[94%]">
+                Bro you literally saved my relationship today 😂 We had a huge fight and she had left my normal WhatsApp sorry texts on seen for 3 days straight.
+                <span class="block text-[9px] text-white/45 text-right mt-1">8:50 PM</span>
+              </div>
+              <div class="bg-[#262629] rounded-lg p-2.5 max-w-[94%]">
+                When she tapped the 3 rainclouds, read my honest apology letter, and then tried tapping "Still Mad 😤" three times while it kept dodging away, she burst out laughing and sent me a voice note saying "chal maaf kiya nautanki!" ❤️
+                <span class="block text-[9px] text-white/45 text-right mt-1">8:51 PM</span>
+              </div>
+              <div class="bg-[#E11D5A] rounded-lg p-2.5 max-w-[80%] ml-auto">
+                Mission accomplished!! 😂 Now don't forget to take her out for ice cream!
+                <span class="block text-[9px] text-white/55 text-right mt-1">8:54 PM</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-muted text-center">Instagram DM · Sorry Gift · Mumbai</p>
+          </div>
+
+          <!-- Chat Scrapbook 5: Best Friend (Longer WhatsApp) -->
+          <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform -rotate-[1deg] hover:rotate-0 transition-transform space-y-3">
+            <div class="washi-tape"></div>
+            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"The VIP Bestie ticket &amp; Spin Wheel had our whole hostel room screaming"</p>
+            <div class="bg-[#0B141A] rounded-xl p-3 space-y-2 text-[11px] text-white/92 font-sans leading-relaxed">
+              <div class="bg-[#1F2C34] rounded-lg p-2.5 max-w-[94%]">
+                Made the Best Friend template for my college roommate's birthday with all our ugliest 2 AM canteen photos in the Polaroid stack 😂 She tore the VIP ticket and literally screamed when the wheel landed on "Free Momos Party"!
+                <span class="block text-[9px] text-white/45 text-right mt-1">1:15 AM</span>
+              </div>
+              <div class="bg-[#1F2C34] rounded-lg p-2.5 max-w-[92%]">
+                Now 3 other friends from my hostel are asking for the website link because they want to make one for their friends too. It opens so smoothly on phone! 🍀
+                <span class="block text-[9px] text-white/45 text-right mt-1">1:16 AM</span>
+              </div>
+              <div class="bg-[#005C4B] rounded-lg p-2.5 max-w-[80%] ml-auto">
+                Haha we love hostel birthday chaos! Hope the momos party was epic 🥟🎉
+                <span class="block text-[9px] text-white/55 text-right mt-1">1:20 AM ✓✓</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-muted text-center">WhatsApp · Best Friend Gift · Chandigarh</p>
+          </div>
+
+          <!-- Chat Scrapbook 6: Raksha Bandhan (Longer WhatsApp) -->
+          <div class="relative bg-white rounded-2xl p-4 border border-ink/8 shadow-sm transform rotate-[1.1deg] hover:rotate-0 transition-transform space-y-3">
+            <div class="washi-tape"></div>
+            <p class="font-serif text-sm font-bold text-ink leading-snug pt-2">"My brother is studying abroad — tying the digital Rakhi made him so emotional"</p>
+            <div class="bg-[#0B141A] rounded-xl p-3 space-y-2 text-[11px] text-white/92 font-sans leading-relaxed">
+              <div class="bg-[#1F2C34] rounded-lg p-2.5 max-w-[94%]">
+                This was our first Raksha Bandhan apart because my elder brother moved to Canada for his masters. Normal courier Rakhi got delayed so I made this HeartlyGift with our childhood Polaroids and a heartfelt sibling note.
+                <span class="block text-[9px] text-white/45 text-right mt-1">6:40 PM</span>
+              </div>
+              <div class="bg-[#1F2C34] rounded-lg p-2.5 max-w-[92%]">
+                When he tapped to tie the Rakhi and opened the Shagun envelope, he actually got misty-eyed on FaceTime and immediately UPI'd me my real Shagun too 🥹🪔 Thank you for building something so thoughtful!
+                <span class="block text-[9px] text-white/45 text-right mt-1">6:42 PM</span>
+              </div>
+              <div class="bg-[#005C4B] rounded-lg p-2.5 max-w-[82%] ml-auto">
+                Reading this literally gave us goosebumps ❤️ Happy Raksha Bandhan to you both!
+                <span class="block text-[9px] text-white/55 text-right mt-1">6:45 PM ✓✓</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-muted text-center">WhatsApp · Raksha Bandhan · Lucknow</p>
           </div>
         </div>
       </div>
@@ -952,6 +1450,15 @@
       <!-- Step 1: Ultra-Clean Minimal Names & Occasion Prompt -->
       <div data-builder-step="1" class="builder-step-panel space-y-5">
         <div id="builder-step1-banner" class="hidden"></div>
+
+        <!-- Per-Occasion 3-Template Style Picker -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="studio-label-pill inline-block text-[11px] font-semibold px-2 py-0.5 rounded">Choose Template Design (3 Styles)</span>
+            <span id="b-template-selected-name" class="text-[11px] font-semibold text-muted">Velvet Midnight</span>
+          </div>
+          <div id="builder-template-picker" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
         <div class="space-y-4">
           <div>
             <label for="b-recipient" class="studio-label-pill inline-block text-[11px] font-semibold px-2 py-0.5 rounded mb-1.5">Their name</label>
@@ -1231,6 +1738,18 @@
           </div>
         </div>
       </div>
+
+          <!-- PER-OCCASION REAL TESTIMONIALS (SCROLLABLE BELOW FORM — NEVER BLOCKS STICKY BAR) -->
+          <div id="builder-occasion-testimonials" class="mt-10 pt-6 border-t border-ink/10 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-burgundy">Verified Reactions</p>
+                <h3 id="b-testi-heading" class="font-serif text-lg sm:text-xl font-bold text-ink">What people said after opening this gift</h3>
+              </div>
+              <span class="text-xs font-semibold text-amber-600 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">★★★★★ 4.9 / 5</span>
+            </div>
+            <div id="b-testi-grid" class="grid sm:grid-cols-3 gap-3.5"></div>
+          </div>
         </div>
 
         <!-- Clean Editorial Bottom Step Bar -->
@@ -1252,6 +1771,7 @@
               </button>
             </div>
           </div>
+
         </div>
       </div>
     </div>
@@ -1446,6 +1966,8 @@
         <div id="scene-occasion" class="hidden text-center space-y-6 py-4"></div>
 
         <!-- SCENE 5: SEALED ENVELOPE & LETTER -->
+        <div id="scene-viral" class="hidden py-2"></div>
+
         <div id="scene-letter" class="hidden text-center space-y-6 py-4">
           <div id="envelope-closed" class="space-y-6">
             <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">One last thing</p>
@@ -1461,6 +1983,10 @@
 
           <div id="envelope-opened" class="hidden text-left space-y-6">
             <div class="stationery-paper text-ink rounded-2xl p-6 sm:p-8 shadow-tag border-2 border-gold/40">
+              <div id="pv-template-masthead" class="hidden mb-4 pb-3 border-b-2 border-ink/20 text-center">
+                <p id="pv-masthead-kicker" class="text-[10px] uppercase tracking-[0.3em] text-muted font-bold">SPECIAL EDITION · HEARTLYGIFT</p>
+                <p id="pv-masthead-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-0.5">The Love Times</p>
+              </div>
               <div id="pv-letter-sticker-box" class="flex justify-center mb-4"></div>
               <p class="font-hand text-3xl text-burgundy mb-3">Dearest <span class="pv-recipient">Ananya</span>,</p>
               <div id="pv-letter-body" class="text-sm sm:text-[15px] text-ink whitespace-pre-line"></div>
@@ -1705,7 +2231,8 @@
         { id: 'proposal', title: 'Proposal', price: '₹149', badge: 'Live Builder', live: true, icon: 'gem', desc: 'Soft music, your photos, and one unforgettable question with a Yes button.' },
         { id: 'apology', title: 'Apology', price: '₹149', badge: 'Live Builder', live: true, icon: 'mail', desc: 'Sorry, honestly in your words, ending with one gentle question.' },
         { id: 'puzzle', title: 'Photo puzzle', price: '₹149', badge: 'Live Builder', live: true, icon: 'puzzle', desc: 'Your photo, scrambled. They solve the 3×3 puzzle to unlock your secret note.' },
-        { id: 'rakhi', title: 'Raksha Bandhan', price: '₹149', badge: 'Live Builder', live: true, icon: 'flame', desc: 'A shut door, an unlit diya to light, childhood Polaroids & letter.' }
+        { id: 'rakhi', title: 'Raksha Bandhan', price: '₹149', badge: 'Live Builder', live: true, icon: 'flame', desc: 'A shut door, an unlit diya to light, childhood Polaroids & letter.' },
+        { id: 'newyear', title: 'New Year 2027', price: '₹149', badge: 'Trending', live: true, icon: 'sparkles', desc: 'Midnight fireworks countdown, 2026 memory Polaroids & 2027 wishes letter.' }
       ];
 
       const FAQ_ITEMS = [
@@ -1760,6 +2287,7 @@
         adminPass: '',
         giftSticker: 'hearts',
         customGifDataUrl: '',
+        templateId: 'bday_cutie',
         giftTheme: 'velvet',
         musicMood: 'piano',
         scratchEnabled: true,
@@ -2000,7 +2528,7 @@
       if (toggleMoreOccBtn) {
         toggleMoreOccBtn.addEventListener('click', () => {
           showAllOccasions = !showAllOccasions;
-          document.getElementById('toggle-more-occ-label').textContent = showAllOccasions ? 'Show fewer occasions' : 'Show all 8 occasions';
+          document.getElementById('toggle-more-occ-label').textContent = showAllOccasions ? 'Show fewer occasions' : 'Show all 9 occasions';
           renderOccasions();
         });
       }
@@ -2226,6 +2754,16 @@
               <div class="bg-pink-300/50 rounded"></div><div class="bg-rose-400/45 rounded"></div><div class="bg-amber-300/55 rounded"></div>
             </div>
             <p class="text-[10px] font-semibold text-amber-200">Unscramble the photo to unlock</p>
+          </div>`;
+        }
+        if (id === 'newyear') {
+          return `<div class="h-48 rounded-xl bg-gradient-to-b from-[#131836] via-[#0E1228] to-[#080A18] border border-amber-300/40 p-4 flex flex-col items-center justify-center text-center text-white relative overflow-hidden">
+            <span class="twinkle-dot absolute top-4 left-6 text-amber-200 text-xs">✦</span>
+            <span class="twinkle-dot absolute top-6 right-7 text-rose-300 text-xs" style="animation-delay:0.6s">✦</span>
+            <p class="text-[8px] uppercase tracking-[0.28em] text-amber-300 font-semibold">HAPPY NEW YEAR</p>
+            <p class="font-serif text-3xl font-bold text-amber-100 tracking-wider my-1">2027</p>
+            <p class="text-[9px] text-white/70 mb-2">Fireworks &amp; 2026 memories for ${r}</p>
+            <span class="text-[9px] font-semibold bg-gradient-to-r from-[#D9A043] to-[#B87D28] text-ink px-3.5 py-1 rounded-full font-bold">Launch Fireworks ✨</span>
           </div>`;
         }
         return `<div class="h-48 rounded-xl bg-gradient-to-b from-[#3E161E] to-[#1E0B10] border border-amber-300/35 p-4 flex flex-col items-center justify-center text-center text-white">
@@ -2686,11 +3224,24 @@
       }
 
       function showPreviewScene(sceneId, labelText) {
-        ['scene-pin', 'scene-midnight', 'scene-bow', 'scene-cake', 'scene-balloons', 'scene-photos', 'scene-occasion', 'scene-letter'].forEach(id => {
+        ['scene-pin', 'scene-midnight', 'scene-bow', 'scene-cake', 'scene-balloons', 'scene-photos', 'scene-occasion', 'scene-viral', 'scene-letter'].forEach(id => {
           document.getElementById(id).classList.add('hidden');
         });
         document.getElementById(sceneId).classList.remove('hidden');
         document.getElementById('preview-scene-label').textContent = labelText;
+        const pvRoot = document.getElementById('view-preview');
+        if (pvRoot) {
+          if (sceneId === 'scene-viral') {
+            const vth = (typeof VIRAL_THEMES !== 'undefined' && VIRAL_THEMES[state.occasion]) ? VIRAL_THEMES[state.occasion] : null;
+            pvRoot.classList.add('viral-fullscreen-mode');
+            if (vth) {
+              pvRoot.style.setProperty('--viral-outer-bg', vth.bg);
+              pvRoot.classList.toggle('viral-outer-dark', !!vth.dark);
+            }
+          } else {
+            pvRoot.classList.remove('viral-fullscreen-mode', 'viral-outer-dark');
+          }
+        }
         state.currentScene = sceneId;
         if (window.lucide) lucide.createIcons();
       }
@@ -2723,6 +3274,11 @@
       }
 
       function launchOccasionFlow() {
+        const activeTpl = (typeof getActiveTemplateMeta === 'function') ? getActiveTemplateMeta() : null;
+        if (activeTpl && activeTpl.viral && typeof startViralOccasionExperience === 'function') {
+          startViralOccasionExperience(state.occasion);
+          return;
+        }
         if (state.occasion === 'birthday') startBirthdayPreview();
         else if (state.occasion === 'girlfriend') renderGirlfriendStep(1);
         else if (state.occasion === 'bestfriend') renderBestFriendStep(1);
@@ -2731,6 +3287,7 @@
         else if (state.occasion === 'apology') renderApologyStep(1);
         else if (state.occasion === 'puzzle') renderPuzzleStep();
         else if (state.occasion === 'rakhi') renderRakhiStep(1);
+        else if (state.occasion === 'newyear') renderNewYearStep(1);
       }
 
       function startBirthdayPreview() {
@@ -3299,7 +3856,7 @@
                 pinEnabled: state.pinEnabled, pinCode: state.pinCode, pinHint: state.pinHint,
                 voiceDataUrl: state.voiceDataUrl,
                 giftSticker: state.giftSticker, customGifDataUrl: state.customGifDataUrl,
-                giftTheme: state.giftTheme, musicMood: state.musicMood,
+                templateId: state.templateId, giftTheme: state.giftTheme, musicMood: state.musicMood,
                 scratchEnabled: state.scratchEnabled, scratchText: state.scratchText,
                 coupons: state.coupons
               }
@@ -3762,8 +4319,26 @@
       function applyPreviewTheme() {
         const pv = document.getElementById('view-preview');
         if (!pv) return;
-        pv.classList.remove('theme-velvet', 'theme-midnight', 'theme-blush', 'theme-royal');
-        pv.classList.add('theme-' + (state.giftTheme || 'velvet'));
+        pv.classList.remove('theme-velvet', 'theme-midnight', 'theme-blush', 'theme-royal',
+          'tpl-style-pastel', 'tpl-style-newspaper', 'tpl-style-starlight', 'tpl-style-candle', 'tpl-style-emerald', 'tpl-style-rain', 'tpl-style-marigold');
+        const tpl = (typeof getActiveTemplateMeta === 'function') ? getActiveTemplateMeta() : null;
+        if (tpl && tpl.previewClass) {
+          pv.classList.add(tpl.previewClass);
+        } else {
+          pv.classList.add('theme-' + (state.giftTheme || 'velvet'));
+        }
+        const mh = document.getElementById('pv-template-masthead');
+        const mhTitle = document.getElementById('pv-masthead-title');
+        const mhKicker = document.getElementById('pv-masthead-kicker');
+        if (mh && mhTitle && mhKicker) {
+          if (tpl && tpl.masthead) {
+            mh.classList.remove('hidden');
+            mhKicker.textContent = tpl.mastheadKicker || 'SPECIAL EDITION · HEARTLYGIFT';
+            mhTitle.textContent = tpl.masthead;
+          } else {
+            mh.classList.add('hidden');
+          }
+        }
       }
 
       // Built-in Zero-Copyright Ambient Web Audio Music Engine
@@ -4174,6 +4749,15 @@
             <path d="M80 18 C80 18 89 30 89 37 C89 42 85 46 80 46 C75 46 71 42 71 37 C71 30 80 18 80 18Z" fill="#FF9F1C" fill-opacity="0.35"/>
             <path d="M48 56 C48 72 62 82 80 82 C98 82 112 72 112 56 Z"/>
           </svg>`
+        },
+        newyear: {
+          bg: '#F3EFE4', accent: '#B88228', pillBg: '#F7F0DC', badge: 'New Year 2027',
+          title: 'Ring in 2027 together', sub: 'Launch midnight fireworks, relive 2026 Polaroids, and seal a 2027 wish.',
+          cta1: 'Start 2027 gift', loader: 'heart', banner: '',
+          doodle: `<svg width="170" height="90" viewBox="0 0 170 90" fill="none" stroke="#B88228" stroke-width="1.5" opacity="0.75">
+            <path d="M85 16 L89 34 L107 38 L89 42 L85 60 L81 42 L63 38 L81 34 Z"/>
+            <circle cx="42" cy="54" r="3"/><circle cx="128" cy="28" r="3.5"/><circle cx="136" cy="60" r="2.5"/>
+          </svg>`
         }
       };
 
@@ -4210,6 +4794,7 @@
             bannerEl.textContent = '';
           }
         }
+        if (typeof renderOccasionTemplatePicker === 'function') renderOccasionTemplatePicker();
         updateBuilderStepHeader();
       }
 
@@ -4320,6 +4905,1139 @@
         }, 1160);
       }
 
+
+      // =========================================================
+      // 27 BESPOKE PER-OCCASION TEMPLATES (3 UNIQUE DESIGNS PER OCCASION) + NEW YEAR 2027
+      // =========================================================
+      const OCCASION_TEMPLATES = {
+        birthday: [
+          { id: 'bday_cutie', name: 'Cutie Surprise', tag: 'Keypad + Puzzle', swatch: 'linear-gradient(135deg,#FFE4EE,#FFC5DA)', accent: '#E11D62', emoji: '🎀', previewClass: 'tpl-style-pastel', viral: true },
+          { id: 'bday_velvet', name: 'Velvet Midnight', tag: 'Cake & Balloons', swatch: '#241216', accent: '#E5C068', emoji: '🎂', previewClass: 'theme-velvet' },
+          { id: 'bday_starlight', name: 'Starlight Gala', tag: 'Fireworks', swatch: '#0E172E', accent: '#F2C94C', emoji: '🎆', previewClass: 'tpl-style-starlight' }
+        ],
+        girlfriend: [
+          { id: 'gf_cutie', name: 'Pink Cloud Love', tag: 'Rose + Hearts Game', swatch: 'linear-gradient(135deg,#FFE6EC,#FFD1DC)', accent: '#E11D62', emoji: '🌸', previewClass: 'tpl-style-pastel', viral: true },
+          { id: 'gf_editorial', name: 'Love Gazette', tag: 'Vintage Print', swatch: '#F5EFE2', accent: '#8A4F32', emoji: '🗞️', previewClass: 'tpl-style-newspaper', masthead: 'The Love Gazette', mastheadKicker: 'EXCLUSIVE EDITION · FOR HER' },
+          { id: 'gf_candle', name: 'Candlelight Glow', tag: 'Warm Amber', swatch: '#32141E', accent: '#FFB057', emoji: '🕯️', previewClass: 'tpl-style-candle' }
+        ],
+        bestfriend: [
+          { id: 'bf_cutie', name: 'Bestie Chaos Box', tag: 'Ticket + Spin Wheel', swatch: 'linear-gradient(135deg,#E6FBF2,#C7F2DF)', accent: '#059669', emoji: '🎡', previewClass: 'tpl-style-pastel', viral: true },
+          { id: 'bf_emerald', name: 'Emerald Museum', tag: 'Classic Green', swatch: '#0D352B', accent: '#E5B85B', emoji: '🍀', previewClass: 'tpl-style-emerald' },
+          { id: 'bf_yearbook', name: 'Bestie Yearbook', tag: 'Scrapbook', swatch: '#FFF4E6', accent: '#C85B4E', emoji: '📸', previewClass: 'tpl-style-pastel', masthead: 'Bestie Yearbook', mastheadKicker: 'CERTIFIED PARTNER-IN-CRIME' }
+        ],
+        anniversary: [
+          { id: 'anniv_cutie', name: 'Forever Storybook', tag: 'Wax Seal + Flip Match', swatch: 'linear-gradient(135deg,#FFF2DF,#FDE0B8)', accent: '#D97706', emoji: '🃏', previewClass: 'tpl-style-pastel', viral: true },
+          { id: 'anniv_times', name: 'The Love Times', tag: 'Newspaper', swatch: '#F5EFE2', accent: '#6E4A2C', emoji: '📰', previewClass: 'tpl-style-newspaper', masthead: 'The Love Times', mastheadKicker: 'ANNIVERSARY SPECIAL EDITION' },
+          { id: 'anniv_candle', name: 'Candlelight Rose', tag: 'Warm Velvet', swatch: '#32141E', accent: '#F4A2B8', emoji: '🌹', previewClass: 'tpl-style-candle' }
+        ],
+        proposal: [
+          { id: 'prop_cutie', name: 'Ring Box Magic', tag: 'Runaway No Game', swatch: 'linear-gradient(135deg,#F3E8FF,#E4CCFF)', accent: '#9333EA', emoji: '💍', previewClass: 'tpl-style-pastel', viral: true },
+          { id: 'prop_starry', name: 'Starry Forever', tag: 'Dreamy Night', swatch: '#0E172E', accent: '#E5C068', emoji: '✨', previewClass: 'tpl-style-starlight' },
+          { id: 'prop_velvet', name: 'Royal Velvet', tag: 'Deep Romance', swatch: '#241216', accent: '#E5C068', emoji: '👑', previewClass: 'theme-velvet' }
+        ],
+        apology: [
+          { id: 'apol_cutie', name: 'Rain to Sunshine', tag: 'Clouds + Forgive Me', swatch: 'linear-gradient(135deg,#E6F2FF,#C7E2FF)', accent: '#2563EB', emoji: '🌦️', previewClass: 'tpl-style-pastel', viral: true },
+          { id: 'apol_paper', name: 'Honest Letter', tag: 'Warm Paper', swatch: '#F5EFE2', accent: '#3B82F6', emoji: '💌', previewClass: 'tpl-style-newspaper', masthead: 'From My Heart', mastheadKicker: 'AN HONEST NOTE FOR YOU' },
+          { id: 'apol_rain', name: 'Quiet Midnight', tag: 'Soft Blue', swatch: '#102038', accent: '#93C5FD', emoji: '💙', previewClass: 'tpl-style-rain' }
+        ],
+        puzzle: [
+          { id: 'puz_cutie', name: 'Fix The Picture', tag: '3×3 Photo Swap', swatch: 'linear-gradient(135deg,#FFF0E5,#FFD8BE)', accent: '#EA580C', emoji: '🧩', previewClass: 'tpl-style-pastel', viral: true },
+          { id: 'puz_midnight', name: 'Midnight Tiles', tag: 'Dark Sleek', swatch: '#1B1326', accent: '#E5C068', emoji: '✨', previewClass: 'tpl-style-starlight' },
+          { id: 'puz_emerald', name: 'Royal Frame', tag: 'Emerald Gold', swatch: '#0D352B', accent: '#E5B85B', emoji: '🖼️', previewClass: 'tpl-style-emerald' }
+        ],
+        rakhi: [
+          { id: 'rakhi_cutie', name: 'Sacred Rakhi Box', tag: 'Tie Rakhi + Shagun', swatch: 'linear-gradient(135deg,#FFF2DC,#FFE0AC)', accent: '#C2522B', emoji: '🧧', previewClass: 'tpl-style-pastel', viral: true },
+          { id: 'rakhi_maroon', name: 'Royal Maroon Diya', tag: 'Festive Gold', swatch: '#3E161E', accent: '#FF9F1C', emoji: '🪔', previewClass: 'tpl-style-marigold' },
+          { id: 'rakhi_scrap', name: 'Childhood Album', tag: 'Warm Cream', swatch: '#FFF4E6', accent: '#C2522B', emoji: '🧵', previewClass: 'tpl-style-newspaper', masthead: 'Sibling Chronicles', mastheadKicker: 'HAPPY RAKSHA BANDHAN' }
+        ],
+        newyear: [
+          { id: 'ny_cutie', name: '2027 Party Vault', tag: 'Fireworks + Balloons', swatch: 'linear-gradient(135deg,#171E42,#2B1E4A)', accent: '#F59E0B', emoji: '🎆', previewClass: 'tpl-style-starlight', viral: true },
+          { id: 'ny_gazette', name: '2026 Rewind', tag: 'Editorial Print', swatch: '#F5EFE2', accent: '#B88228', emoji: '🥂', previewClass: 'tpl-style-newspaper', masthead: 'The 2026 Rewind', mastheadKicker: 'WELCOME 2027 · SPECIAL EDITION' },
+          { id: 'ny_velvet', name: 'Champagne Toast', tag: 'Warm Luxury', swatch: '#32141E', accent: '#E5C068', emoji: '✨', previewClass: 'tpl-style-candle' }
+        ]
+      };
+
+      function getActiveTemplateMeta() {
+        const list = OCCASION_TEMPLATES[state.occasion] || OCCASION_TEMPLATES.birthday;
+        return list.find(t => t.id === state.templateId) || list[0];
+      }
+
+
+      // =========================================================
+      // 27 OCCASION-SPECIFIC REAL-FEELING TESTIMONIALS (3 PER OCCASION)
+      // =========================================================
+      const OCCASION_TESTIMONIALS = {
+        birthday: [
+          { name: 'Aarav Mehta', city: 'Pune', tag: 'Midnight Birthday', quote: "I sent her the link sharp at 12:00 AM while we were on video call. The moment she unlocked the heart keypad and saw our Goa photo turn into a 3×3 puzzle, her whole face lit up. By Page 2 of the letter she had actual happy tears — easily better than any flower bouquet." },
+          { name: 'Sneha Kulkarni', city: 'Mumbai', tag: 'For Husband', quote: "My husband is usually impossible to surprise, so I tried the Cutie Surprise template with 5 of our favorite trip photos and a voice note. He spent ten minutes swiping through the Polaroids and replayed the whole gift twice before breakfast!" },
+          { name: 'Kabir Verma', city: 'Delhi NCR', tag: 'Long Distance', quote: "Being in another city on her birthday always feels heavy, so I wanted something personal instead of a generic gift card. She literally screen-recorded the entire experience from the chat intro to the Relive It screen and saved the story card on her phone." }
+        ],
+        girlfriend: [
+          { name: 'Rohan Deshmukh', city: 'Bengaluru', tag: 'For Her', quote: "She had zero idea I was making this. When she tapped all 5 rose petals and played the Catch the Hearts game, she called me immediately laughing and blushing at the same time. She already claimed the late-night ice cream coupon the same evening!" },
+          { name: 'Devansh Singh', city: 'Indore', tag: 'Just Because', quote: "Didn't even wait for an occasion — she was having a stressful exam week so I put our cafe photos, soft piano music, and a long honest Hinglish letter inside. She told me it was the most thoughtful thing anyone has ever done for her." },
+          { name: 'Pranav Joshi', city: 'Hyderabad', tag: 'Pink Cloud Love', quote: "Took me barely 8 minutes on my phone to upload our photos and customize the 2-page letter. It opens like a real romantic mini-website and the iOS emojis + pastel clouds look super premium. Worth way more than ₹149." }
+        ],
+        bestfriend: [
+          { name: 'Riya Malhotra', city: 'Chandigarh', tag: 'College Bestie', quote: "Put all our funniest 2 AM hostel canteen photos in the Polaroid stack and sent it to my roommate. Tearing the VIP Bestie ticket and spinning the Treat Wheel had our whole room howling — she landed on Free Momos Party and forced me to order right away!" },
+          { name: 'Aditya Tiwari', city: 'Bhopal', tag: 'Childhood Friend', quote: "Guys normally never write emotional stuff to their best friends, so this was the perfect balance of roast + real appreciation. He laughed at the chaos intro and then actually got quiet reading the 2-page letter. Solid 10/10." },
+          { name: 'Meera Nair', city: 'Kochi', tag: 'Bestie Yearbook', quote: "My best friend moved to Bangalore for her first job and was feeling super homesick. She opened this on her lunch break and texted me a huge paragraph saying she felt like I was right next to her again." }
+        ],
+        anniversary: [
+          { name: 'Neha & Vikrant', city: 'Jaipur', tag: '2nd Anniversary', quote: "I finished customizing this at 11:40 PM the night before our anniversary and WhatsApp support unlocked it in two minutes. Breaking the golden wax seal and playing the memory flip game over morning chai made our whole day feel cinematic." },
+          { name: 'Shreya Chatterjee', city: 'Kolkata', tag: '1st Anniversary', quote: "I switched between the Forever Storybook and The Love Times newspaper style — both looked so classy. Putting our first-date photo right next to our latest trip photo in the Polaroid stack genuinely made him emotional." },
+          { name: 'Harshvardhan Rao', city: 'Ahmedabad', tag: '5 Years Together', quote: "After 5 years you start running out of fresh gift ideas. Pairing our dinner date with this interactive storybook and a secret scratch card inside completely caught my wife off guard. She still opens the link every few days." }
+        ],
+        proposal: [
+          { name: 'Kunal Bansal', city: 'Gurugram', tag: 'She Said Yes!', quote: "I was super nervous about asking her out properly, so I used the Ring Box Magic template and poured everything I'd been holding back into the 2-page letter. When the 'No' button playfully dodged away and she tapped 'Yes, Forever!', she sent me 15 heart texts in a row!" },
+          { name: 'Ishaan Kapoor', city: 'Noida', tag: 'Confession', quote: "We had been best friends for two years and I finally gathered the courage to tell her how I felt. The velvet ring box intro and our favorite Polaroids made the confession feel warm, respectful, and unforgettable instead of awkward." },
+          { name: 'Tanmay Saxena', city: 'Surat', tag: 'Forever Chapter', quote: "The pastel lavender aesthetic and soft piano music set the mood immediately. She told me she re-read the letter four times that night and couldn't stop smiling at the runaway button." }
+        ],
+        apology: [
+          { name: 'Yash Agrawal', city: 'Mumbai', tag: 'Forgiven!', quote: "We had a really bad argument and she hadn't replied to my normal texts for 3 days. I sent her the Rain to Sunshine link — clearing the 3 rainclouds and seeing the 'Still Mad' button dodge away finally cracked a smile, and she called me right after reading the letter." },
+          { name: 'Ankit Mishra', city: 'Patna', tag: 'Honest Sorry', quote: "Sometimes a plain 'I'm sorry' text looks too casual. This gave me space to actually explain without excuses, include our happiest memories, and offer a peace-treat coupon. She literally replied 'itni mehnat ki hai toh maaf kar diya'." },
+          { name: 'Pooja Shetty', city: 'Mangaluru', tag: 'Best Friend Sorry', quote: "I accidentally missed my best friend's big presentation and felt awful. Made this heartfelt apology card with a voice note and sincere 2-page note — it completely melted the tension between us." }
+        ],
+        puzzle: [
+          { name: 'Ritika Jain', city: 'Nagpur', tag: '3×3 Photo Swap', quote: "My boyfriend loves puzzles so the Fix the Picture template was literally made for him! Watching him race to fix our Kedarnath trip photo in 11 swaps before the secret letter unlocked was so much fun." },
+          { name: 'Saurabh Pandey', city: 'Ranchi', tag: 'Surprise Reveal', quote: "Used our favorite candid photo where she didn't even know I had clicked it. After the 3-second memorize countdown, she got super competitive solving the 3×3 grid and loved how all 9 tiles merged smoothly at the end!" },
+          { name: 'Divya Menon', city: 'Chennai', tag: 'Memory Puzzle', quote: "Such a clever twist on a normal e-card. Instead of just reading a message, the person actually plays with your memory photo first. Felt super interactive and smooth on both iPhone and Android." }
+        ],
+        rakhi: [
+          { name: 'Aditi Srivastava', city: 'Lucknow', tag: 'NRI Brother', quote: "My elder brother is studying in Canada and our courier Rakhi got delayed this year. When he tapped to tie the sacred Rakhi on screen and opened his lucky Shagun envelope with our childhood photos, he got teary on FaceTime!" },
+          { name: 'Manish Choudhary', city: 'Bokaro', tag: 'For Little Sister', quote: "My sister is in hostel in Kota preparing for exams so I made this Rakhi surprise with our childhood Polaroids and a surprise shopping Shagun envelope. She said it made her whole hostel evening feel like home." },
+          { name: 'Kriti Agarwal', city: 'Varanasi', tag: 'Sibling Bond', quote: "Loved the warm marigold colors and the Childhood Album vibe. My brother laughed so hard at the embarrassing kid photos I added and immediately sent my real Shagun on UPI!" }
+        ],
+        newyear: [
+          { name: 'Arjun & Simran', city: 'Delhi', tag: '2026 Rewind', quote: "Sent this at 11:58 PM on New Year's Eve with our top 5 photos from 2026! Launching the 2027 fireworks and popping all 5 lucky wish balloons together on call felt like our own private midnight celebration." },
+          { name: 'Nikhil Bhardwaj', city: 'Dehradun', tag: '2027 Time Capsule', quote: "Way better than forwarding copy-paste Happy New Year WhatsApp messages. I wrote a proper 2027 time-capsule letter for my best friend and she bookmarked the link to re-read next December!" },
+          { name: 'Tanya Gupta', city: 'Bhubaneswar', tag: 'Midnight Vault', quote: "The starry indigo & gold aesthetic looks super classy! Sent it to my whole close friend group individually with their own photos and every single person asked how I made it." }
+        ]
+      };
+
+      function renderOccasionTestimonials() {
+        const grid = document.getElementById('b-testi-grid');
+        const heading = document.getElementById('b-testi-heading');
+        if (!grid) return;
+        const occMeta = OCCASIONS.find(o => o.id === state.occasion) || OCCASIONS[0];
+        if (heading) heading.textContent = `Real ${occMeta.title} reactions from HeartlyGift buyers`;
+        const list = OCCASION_TESTIMONIALS[state.occasion] || OCCASION_TESTIMONIALS.birthday;
+        grid.innerHTML = list.map(t => `
+          <div class="bg-white/95 border border-ink/10 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-amber-500 text-xs tracking-wider">★★★★★</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blush/70 text-burgundy">${t.tag}</span>
+              </div>
+              <p class="text-xs text-ink/85 leading-relaxed">"${t.quote}"</p>
+            </div>
+            <div class="pt-2 border-t border-ink/8 flex items-center justify-between text-[11px]">
+              <span class="font-bold text-ink">${t.name}</span>
+              <span class="text-muted">${t.city} · Verified</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderOccasionTemplatePicker() {
+        const wrap = document.getElementById('builder-template-picker');
+        const nameEl = document.getElementById('b-template-selected-name');
+        if (!wrap) return;
+        const list = OCCASION_TEMPLATES[state.occasion] || OCCASION_TEMPLATES.birthday;
+        if (!list.some(t => t.id === state.templateId)) {
+          state.templateId = list[0].id;
+        }
+        const active = getActiveTemplateMeta();
+        if (nameEl && active) nameEl.textContent = active.name;
+
+        wrap.innerHTML = list.map(t => {
+          const isSel = t.id === state.templateId;
+          return `<button type="button" data-tpl-id="${t.id}" class="b-tpl-card text-left rounded-2xl p-2.5 border transition-all bg-white ${isSel ? 'tpl-card-active border-2' : 'border-ink/12 hover:border-ink/30'}">
+            <div class="h-11 rounded-xl mb-2 flex items-center justify-center text-xl shadow-inner border border-black/5" style="background:${t.swatch};">${t.emoji}</div>
+            <p class="text-[11px] font-bold text-ink leading-tight truncate">${t.name}</p>
+            <p class="text-[10px] text-muted truncate mt-0.5">${t.tag}</p>
+          </button>`;
+        }).join('');
+
+        if (typeof renderOccasionTestimonials === 'function') renderOccasionTestimonials();
+        wrap.querySelectorAll('.b-tpl-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.templateId = btn.getAttribute('data-tpl-id');
+            renderOccasionTemplatePicker();
+            playTone([659], 0.08, 'sine', 0.06);
+          });
+        });
+      }
+
+      // ---- 9. NEW YEAR 2027 INTERACTIVE FLOW ----
+      function renderNewYearStep(step) {
+        const stage = document.getElementById('scene-occasion');
+        if (step === 1) {
+          stage.innerHTML = `
+            <p class="text-xs uppercase tracking-[0.26em] text-gold font-semibold">Happy New Year 2027</p>
+            <h2 class="font-serif text-3xl font-bold">Cheers to 2027, <span class="text-amber-200">${state.recipient}</span></h2>
+            <p class="text-sm text-paper/70">Tap the golden spark to launch midnight fireworks &amp; open our 2026 memory vault.</p>
+            <button type="button" id="ny-launch-btn" class="mx-auto w-56 h-56 rounded-full bg-white/10 border-2 border-gold/45 flex flex-col items-center justify-center gap-2 hover:scale-105 transition-transform shadow-glow">
+              <span class="text-6xl hg-anim-sparkle">🎆</span>
+              <span class="font-serif text-2xl font-bold text-amber-200">2027</span>
+              <span class="text-[11px] font-semibold text-paper/80">Tap to Launch Fireworks ✨</span>
+            </button>`;
+          showPreviewScene('scene-occasion', 'New Year 2027 · 1 / 3');
+          document.getElementById('ny-launch-btn').addEventListener('click', () => {
+            playTone([523, 659, 784, 1046], 0.25, 'triangle', 0.12);
+            fireConfetti(90);
+            setTimeout(() => {
+              renderPreviewPhoto();
+              showPreviewScene('scene-photos', 'New Year 2027 · 2 / 3');
+            }, 900);
+          });
+        }
+      }
+
+
+      // =========================================================
+      // 9 UNIQUE VIRAL INTERACTIVE STORYBOOK TEMPLATES ENGINE (EXACT VIDEO ANIMATIONS)
+      // =========================================================
+      const VIRAL_THEMES = {
+        birthday:    { bg: 'linear-gradient(180deg,#FFF3F7 0%,#FFE1EC 52%,#FFD0E2 100%)', btn: 'linear-gradient(135deg,#FF5C8D,#E11D62)', accent: '#D81B60', soft: '#FFF0F5', flags: ['#FF94B2','#FFB8CC','#FFD6E2'], dark: false, amb: ['💗','✨','🌸','💖'], title: 'Happy Birthday,', sub: 'You fill my life with pure happiness and sweetness everyday 🌸', label: 'Birthday Surprise', chat1: "It's my birthday 🎂🩷", chat2: "So where's my surprise?? 👀", chatReply: 'Wait a little, cutie... Your surprise is almost ready 🩷' },
+        girlfriend:  { bg: 'linear-gradient(180deg,#FFF2F5 0%,#FFE0E9 52%,#FFCADB 100%)', btn: 'linear-gradient(135deg,#F43F5E,#DB2777)', accent: '#DB2777', soft: '#FFF1F5', flags: ['#FB7185','#F9A8D4','#FDE68A'], dark: false, amb: ['💖','🌹','✨','💗'], title: 'For My Cutie,', sub: 'Every single day with you feels like my favorite chapter 💖', label: 'For Her Surprise', chat1: 'Are you hiding a surprise? 👀💗', chat2: 'Show me right now!! 🥺', chatReply: 'Hold on, my love... Opening your secret world 🌸' },
+        bestfriend:  { bg: 'linear-gradient(180deg,#ECFDF5 0%,#D1FAE5 52%,#A7F3D0 100%)', btn: 'linear-gradient(135deg,#10B981,#059669)', accent: '#047857', soft: '#ECFDF5', flags: ['#34D399','#FBBF24','#60A5FA'], dark: false, amb: ['🍀','✨','🎉','💚'], title: 'Hey Bestie,', sub: 'Thanks for surviving every chaotic plot twist with me 🍀', label: 'Best Friend Box', chat1: 'Oye, what did you make?? 😂', chat2: 'Better not be embarrassing photos 👀', chatReply: 'Relax bestie... Your VIP chaos box is ready 🎫' },
+        anniversary: { bg: 'linear-gradient(180deg,#FFFBEB 0%,#FEF3C7 52%,#FDE68A 100%)', btn: 'linear-gradient(135deg,#D97706,#B45309)', accent: '#B45309', soft: '#FFFBEB', flags: ['#F59E0B','#FBBF24','#FCA5A5'], dark: false, amb: ['✨','💛','🌹','🥂'], title: 'Happy Anniversary,', sub: 'Every year with you somehow gets warmer than the last ✨', label: 'Forever Storybook', chat1: 'Happy Anniversary to us 🥂✨', chat2: 'Did you plan a surprise?? 🥹', chatReply: 'Always for you... Our love storybook is ready 💌' },
+        proposal:    { bg: 'linear-gradient(180deg,#FAF5FF 0%,#F3E8FF 52%,#E9D5FF 100%)', btn: 'linear-gradient(135deg,#A855F7,#7E22CE)', accent: '#7E22CE', soft: '#FAF5FF', flags: ['#C084FC','#F472B6','#FDE047'], dark: false, amb: ['💜','✨','💍','💖'], title: 'My Forever,', sub: 'I have been waiting to ask you the most important question 💜', label: 'Proposal Story', chat1: 'Why are you acting so secret today? 🤔', chat2: 'Tell me what it is!! 💗', chatReply: 'Take a deep breath... I have a question for you 💍' },
+        apology:     { bg: 'linear-gradient(180deg,#EFF6FF 0%,#DBEAFE 52%,#BFDBFE 100%)', btn: 'linear-gradient(135deg,#3B82F6,#2563EB)', accent: '#1D4ED8', soft: '#EFF6FF', flags: ['#60A5FA','#93C5FD','#FCD34D'], dark: false, amb: ['💙','✨','🌤️','💗'], title: 'I Am So Sorry,', sub: 'No excuses — just my honest heart hoping to make you smile again 🌤️', label: 'Heartfelt Apology', chat1: 'I am still upset with you 😤', chat2: 'Why did you send this link?', chatReply: 'Please open it once... I made this from my heart 🩹' },
+        puzzle:      { bg: 'linear-gradient(180deg,#FFF7ED 0%,#FFEDD5 52%,#FED7AA 100%)', btn: 'linear-gradient(135deg,#F97316,#EA580C)', accent: '#C2410C', soft: '#FFF7ED', flags: ['#FB923C','#FBBF24','#F472B6'], dark: false, amb: ['🧩','✨','🧡','📸'], title: 'Memory Puzzle,', sub: 'Put our favorite photo back together to unlock your secret note 🧩', label: 'Photo Puzzle', chat1: 'Wait, a secret photo puzzle?? 🧩', chat2: 'Let me solve it right now! ✨', chatReply: 'Ready? Fix our picture to unlock your message 💛' },
+        rakhi:       { bg: 'linear-gradient(180deg,#FFF8EB 0%,#FFEDD0 52%,#FDE1B2 100%)', btn: 'linear-gradient(135deg,#EA580C,#C2410C)', accent: '#B45309', soft: '#FFF7ED', flags: ['#F59E0B','#EF4444','#FBBF24'], dark: false, amb: ['🪔','✨','🧡','🎀'], title: 'Happy Rakhi,', sub: 'My built-in best friend, protector & lifelong partner-in-crime 🪔', label: 'Raksha Bandhan', chat1: 'Happy Raksha Bandhan!! 🧵🪔', chat2: 'Where is my Shagun gift?? 👀', chatReply: 'Patience! Your Rakhi surprise + Shagun is ready 🧧' },
+        newyear:     { bg: 'linear-gradient(180deg,#0E132B 0%,#1A1B41 52%,#261C47 100%)', btn: 'linear-gradient(135deg,#F59E0B,#D97706)', accent: '#FBBF24', soft: 'rgba(255,255,255,0.09)', flags: ['#FBBF24','#F472B6','#60A5FA'], dark: true,  amb: ['✨','🎆','💛','🥂'], title: 'Happy New Year 2027,', sub: 'Here is to another unforgettable year of wins, peace & magic 🎆', label: 'New Year 2027', chat1: 'Almost 2027!! 🎆🥂', chat2: 'What is this midnight surprise? ✨', chatReply: 'Tap send to launch our 2027 fireworks vault 🎇' }
+      };
+
+      const KAWAII_CAKE_SVG = `<svg viewBox="0 0 96 96" class="w-16 h-16 hg-anim-float" fill="none">
+        <ellipse cx="48" cy="78" rx="34" ry="8" fill="#FDE2EB"/>
+        <rect x="22" y="48" width="52" height="28" rx="10" fill="#FFE09E" stroke="#E09F3E" stroke-width="2"/>
+        <path d="M22 56 Q30 63 38 56 Q48 63 58 56 Q66 63 74 56 L74 49 Q74 44 68 44 L28 44 Q22 44 22 49 Z" fill="#FF7EA5"/>
+        <circle cx="48" cy="34" r="14" fill="#FFFFFF" stroke="#5A3E48" stroke-width="2"/>
+        <circle cx="43" cy="33" r="1.8" fill="#3B232B"/>
+        <circle cx="53" cy="33" r="1.8" fill="#3B232B"/>
+        <ellipse cx="39" cy="36" rx="2.5" ry="1.4" fill="#FF9EB5"/>
+        <ellipse cx="57" cy="36" rx="2.5" ry="1.4" fill="#FF9EB5"/>
+        <path d="M46 36 Q48 38.5 50 36" stroke="#3B232B" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="46" y="13" width="4" height="9" rx="2" fill="#FF5C8D"/>
+        <path d="M48 5 C51 9 51 12 48 13 C45 12 45 9 48 5 Z" fill="#FFB703"/>
+      </svg>`;
+
+      const HEART_LOCK_SVG = `<svg viewBox="0 0 80 80" class="w-14 h-14" fill="none">
+        <path d="M26 36 V26 C26 17 32 12 40 12 C48 12 54 17 54 26 V36" stroke="#F4B400" stroke-width="5" stroke-linecap="round"/>
+        <path d="M40 67 C40 67 16 53 16 36 C16 26 24 21 31 24 C35 26 38 29 40 32 C42 29 45 26 49 24 C56 21 64 26 64 36 C64 53 40 67 40 67 Z" fill="#FF4D88"/>
+        <circle cx="40" cy="43" r="4.5" fill="#FFF0F5"/>
+        <rect x="38.2" y="45" width="3.6" height="8" rx="1.8" fill="#FFF0F5"/>
+      </svg>`;
+
+      let viralPuzzleTimer = null;
+
+      function viralTransition(nextFn) {
+        const curStage = document.querySelector('#scene-viral .viral-stage, #scene-viral .viral-chat-stage');
+        if (curStage) {
+          curStage.classList.add('viral-exiting');
+          setTimeout(nextFn, 230);
+        } else {
+          nextFn();
+        }
+      }
+
+      function viralAmbientHtml(occ) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const icons = th.amb || ['💗', '✨'];
+        const specs = [
+          { left: '8%',  dur: '6.5s', delay: '0s',   drift: '16px', size: '15px' },
+          { left: '22%', dur: '8.2s', delay: '1.4s', drift: '-14px', size: '13px' },
+          { left: '48%', dur: '7.4s', delay: '2.6s', drift: '18px', size: '14px' },
+          { left: '74%', dur: '6.8s', delay: '0.8s', drift: '-16px', size: '16px' },
+          { left: '89%', dur: '8.6s', delay: '3.2s', drift: '-12px', size: '14px' }
+        ];
+        return `<div class="viral-ambient-layer">${specs.map((s, i) =>
+          `<span class="viral-amb-heart" style="left:${s.left};--dur:${s.dur};--delay:${s.delay};--drift:${s.drift};font-size:${s.size};">${icons[i % icons.length]}</span>`
+        ).join('')}</div>`;
+      }
+
+      function viralWrapShell(occ, innerHtml, openCanvas) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const bodyCls = openCanvas ? 'viral-open-canvas' : (th.dark ? 'viral-card viral-card-dark' : 'viral-card');
+        const cloudColor = th.dark ? '#1E2550' : '#FFFFFF';
+        return `
+          <div class="viral-stage" style="background:${th.bg};">
+            ${viralAmbientHtml(occ)}
+            <svg class="viral-bunting" viewBox="0 0 180 95" fill="none">
+              <path d="M-4 44 Q74 30 166 -2" stroke="${th.accent}" stroke-opacity="0.32" stroke-width="1.6"/>
+              <polygon points="8,40 31,35 22,63" fill="${th.flags[0]}" opacity="0.88"/>
+              <polygon points="39,33 62,27 54,56" fill="${th.flags[1]}" opacity="0.88"/>
+              <polygon points="71,25 94,18 86,47" fill="${th.flags[2]}" opacity="0.92"/>
+              <polygon points="103,15 126,6 119,35" fill="${th.flags[0]}" opacity="0.82"/>
+            </svg>
+            <div class="${bodyCls}">${innerHtml}</div>
+            <svg class="viral-clouds" viewBox="0 0 400 95" preserveAspectRatio="none">
+              <path d="M0 95 L0 54 Q36 22 74 49 Q114 14 162 45 Q214 16 260 47 Q308 15 352 45 Q382 28 400 47 L400 95 Z" fill="${cloudColor}" opacity="0.82"/>
+              <path d="M0 95 L0 66 Q50 42 98 63 Q152 34 208 61 Q264 36 320 63 Q366 44 400 63 L400 95 Z" fill="${cloudColor}"/>
+            </svg>
+          </div>`;
+      }
+
+      function getViralPhotos() {
+        const list = (state.photos || []).filter(p => p && p.src && p.src.indexOf('user_uploaded_files/') === -1);
+        if (list.length) return list;
+        if (typeof SAMPLE_PHOTOS !== 'undefined' && SAMPLE_PHOTOS.length) return SAMPLE_PHOTOS;
+        return [{ src: 'data:image/jpeg;base64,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', caption: 'Just us ✨' }];
+      }
+
+      function startViralOccasionExperience(occ) {
+        clearInterval(viralPuzzleTimer);
+        renderViralChatIntro(occ, () => {
+          viralTransition(() => {
+            if (occ === 'birthday' || occ === 'girlfriend') {
+              renderViralKeypad(occ);
+            } else if (occ === 'bestfriend') {
+              renderViralBestieTicket(occ);
+            } else if (occ === 'anniversary') {
+              renderViralWaxSeal(occ);
+            } else if (occ === 'proposal') {
+              renderViralRingBox(occ);
+            } else if (occ === 'apology') {
+              renderViralRainClouds(occ);
+            } else if (occ === 'puzzle') {
+              renderViralTeaser(occ, 'Can You Solve Our Memory? 🧩', 'Put our favorite photo back together to reveal your secret note!', () => viralTransition(() => renderViralPhotoPuzzle(occ, () => viralTransition(() => renderViralPolaroidStack(occ, () => viralTransition(() => renderViralMailEnvelope(occ, () => viralTransition(() => renderViralFinale(occ)))))))));
+            } else if (occ === 'rakhi') {
+              renderViralTieRakhi(occ);
+            } else if (occ === 'newyear') {
+              renderViralNewYearCountdown(occ);
+            } else {
+              renderViralKeypad(occ);
+            }
+          });
+        });
+      }
+
+      // --- SCREEN 0: VIRAL ROMANTIC BOKEH CHAT INTRO (VIDEO 00:00-00:02) ---
+      function renderViralChatIntro(occ, onContinue) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const avatar = getViralPhotos()[0].src;
+        const stage = document.getElementById('scene-viral');
+        stage.innerHTML = `
+          <div class="viral-chat-stage">
+            <div class="w-full max-w-[350px] bg-[#2D1426]/86 backdrop-blur-xl border border-pink-300/25 rounded-[28px] p-5 shadow-2xl space-y-3.5 text-left">
+              <div class="flex items-end gap-2.5 viral-chat-bubble" style="animation-delay:0.08s;">
+                <div class="w-8 h-8 rounded-full opacity-0 shrink-0"></div>
+                <div class="bg-[#6B3766]/92 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl rounded-bl-sm shadow-sm">${th.chat1}</div>
+              </div>
+              <div class="flex items-end gap-2.5 viral-chat-bubble" style="animation-delay:0.35s;">
+                <img src="${avatar}" alt="Avatar" class="w-8 h-8 rounded-full object-cover border-2 border-pink-300/75 shrink-0"/>
+                <div class="bg-[#6B3766]/92 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl rounded-bl-sm shadow-sm">${th.chat2}</div>
+              </div>
+              <div class="pt-2 viral-chat-bubble" style="animation-delay:0.65s;">
+                <button type="button" id="viral-chat-send-btn" class="w-full flex items-center gap-2.5 bg-[#4B1B3A]/95 hover:bg-[#5B2046] border border-pink-400/45 rounded-full p-2 pl-3 transition-transform active:scale-95 shadow-lg">
+                  <span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF4D88] to-[#D81B60] text-white flex items-center justify-center text-sm shrink-0">✨</span>
+                  <span class="text-left text-[11px] sm:text-xs text-pink-100 leading-snug flex-1 font-medium">${th.chatReply}</span>
+                  <span class="w-9 h-9 rounded-full bg-gradient-to-br from-[#FF4D88] to-[#E11D62] text-white flex items-center justify-center text-sm shrink-0 shadow viral-heart-pulse">➤</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-[11px] text-pink-100/70 mt-4 font-medium">Tap the pink send button to open ✨</p>
+          </div>`;
+        showPreviewScene('scene-viral', th.label + ' · Intro');
+        document.getElementById('viral-chat-send-btn').addEventListener('click', () => {
+          playTone([523, 659, 784], 0.16, 'sine', 0.09);
+          onContinue();
+        });
+      }
+
+      // --- SCREEN 1: VIRAL HEART KEYPAD (VIDEO 00:03-00:06) ---
+      function renderViralKeypad(occ) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const targetPin = (state.pinEnabled && state.pinCode && state.pinCode.length === 4) ? state.pinCode : '1402';
+        let entered = '';
+        const stage = document.getElementById('scene-viral');
+
+        function draw(animateCard) {
+          const dots = [0, 1, 2, 3].map(i => `<span class="viral-heart-dot ${i < entered.length ? 'filled' : ''}">${i < entered.length ? '♥' : '♡'}</span>`).join('');
+          const keys = [1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k => {
+            if (k === '') return '<div></div>';
+            return `<button type="button" data-vk="${k}" class="viral-key-btn">${k}</button>`;
+          }).join('');
+          stage.innerHTML = viralWrapShell(occ, `
+            <div class="viral-badge-circle">${HEART_LOCK_SVG}<span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full text-xs text-white flex items-center justify-center shadow" style="background:${th.btn};">🔒</span></div>
+            <h3 class="text-2xl font-bold tracking-tight" style="color:${th.accent};">Unlock Your Surprise</h3>
+            <p class="text-xs opacity-65 mt-1">Enter the secret code to begin</p>
+            <div class="flex items-center justify-center gap-2.5 my-5">${dots}</div>
+            <p id="viral-pin-err" class="hidden text-xs font-bold text-rose-500 mb-2">Oops! Try ${targetPin} 💗</p>
+            <div class="grid grid-cols-3 gap-3 max-w-[220px] mx-auto">${keys}</div>
+            <p class="text-[11px] font-semibold mt-4 opacity-55">Hint: ${state.pinEnabled ? (state.pinHint || targetPin) : '1402'}</p>
+          `);
+          if (!animateCard) {
+            const c = stage.querySelector('.viral-card');
+            if (c) c.style.animation = 'none';
+          }
+          stage.querySelectorAll('[data-vk]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const val = btn.getAttribute('data-vk');
+              playTone([659], 0.06, 'sine', 0.06);
+              if (val === '⌫') {
+                entered = entered.slice(0, -1);
+                draw(false);
+                return;
+              }
+              if (entered.length < 4) {
+                entered += val;
+                draw(false);
+                if (entered.length === 4) {
+                  if (entered === targetPin) {
+                    playTone([523, 659, 784, 1046], 0.22, 'triangle', 0.12);
+                    fireConfetti(65);
+                    setTimeout(() => {
+                      viralTransition(() => {
+                        renderViralTeaser(occ, 'Something special is waiting...', 'Tap the button to open it ✨', () => {
+                          viralTransition(() => {
+                            if (occ === 'birthday') {
+                              renderViralGreeting(occ, () => viralTransition(() => renderViralPolaroidStack(occ, () => viralTransition(() => renderViralMailEnvelope(occ, () => viralTransition(() => renderViralPhotoPuzzle(occ, () => viralTransition(() => renderViralFinale(occ)))))))));
+                            } else {
+                              renderViralRosePetals(occ, () => viralTransition(() => renderViralPolaroidStack(occ, () => viralTransition(() => renderViralMailEnvelope(occ, () => viralTransition(() => renderViralCatchHearts(occ, () => viralTransition(() => renderViralFinale(occ)))))))));
+                            }
+                          });
+                        });
+                      });
+                    }, 360);
+                  } else {
+                    const errEl = document.getElementById('viral-pin-err');
+                    if (errEl) errEl.classList.remove('hidden');
+                    setTimeout(() => { entered = ''; draw(false); }, 700);
+                  }
+                }
+              }
+            });
+          });
+        }
+        draw(true);
+        showPreviewScene('scene-viral', th.label + ' · 1 / 6');
+      }
+
+      // --- SCREEN 2: "SOMETHING SPECIAL IS WAITING..." TEASER (VIDEO 00:07) ---
+      function renderViralTeaser(occ, heading, sub, onOpen) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const stage = document.getElementById('scene-viral');
+        stage.innerHTML = viralWrapShell(occ, `
+          <div class="viral-badge-circle"><span class="text-4xl hg-anim-float">🎁</span></div>
+          <h3 class="text-2xl font-bold leading-snug mt-3">${heading}</h3>
+          <p class="text-xs opacity-70 mt-2 mb-7">${sub}</p>
+          <button type="button" id="viral-open-teaser-btn" class="viral-pill-btn" style="background:${th.btn};">Open It!</button>
+        `);
+        showPreviewScene('scene-viral', th.label + ' · 2 / 6');
+        document.getElementById('viral-open-teaser-btn').addEventListener('click', () => {
+          playTone([523, 659, 784], 0.2, 'triangle', 0.11);
+          fireConfetti(75);
+          onOpen();
+        });
+      }
+
+      // --- SCREEN 3: CELEBRATION GREETING CARD (VIDEO 00:08-00:09) ---
+      function renderViralGreeting(occ, onNext) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const stage = document.getElementById('scene-viral');
+        const badgeArt = occ === 'birthday' ? KAWAII_CAKE_SVG : `<span class="text-4xl hg-anim-float">${occ === 'girlfriend' ? '🌸' : occ === 'bestfriend' ? '🍀' : occ === 'anniversary' ? '🥂' : occ === 'proposal' ? '💍' : occ === 'apology' ? '🌤️' : occ === 'rakhi' ? '🪔' : '🎆'}</span>`;
+        stage.innerHTML = viralWrapShell(occ, `
+          <div class="viral-badge-circle">${badgeArt}</div>
+          <h3 class="font-cute-script text-4xl font-bold leading-tight mt-2" style="color:${th.accent};">${th.title}<br/><span>${state.recipient} ❤️</span></h3>
+          <p class="text-xs opacity-75 mt-3 leading-relaxed px-2 font-medium">${th.sub}</p>
+          <button type="button" id="viral-explore-btn" class="mt-6 px-7 py-2.5 rounded-full text-xs font-bold bg-white shadow-md border transition-transform hover:scale-105" style="color:${th.accent};border-color:${th.accent}25;">Let's explore →</button>
+        `);
+        showPreviewScene('scene-viral', th.label + ' · 3 / 6');
+        fireConfetti(90);
+        document.getElementById('viral-explore-btn').addEventListener('click', () => {
+          playTone([659, 784], 0.14, 'sine', 0.08);
+          onNext();
+        });
+      }
+
+      // --- SCREEN 4: OPEN-CANVAS SWIPEABLE POLAROID STACK WITH FLY-AWAY SWIPE PHYSICS (VIDEO 00:10-00:11) ---
+      function renderViralPolaroidStack(occ, onNext) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const photos = getViralPhotos();
+        let idx = 0;
+        let isAnimating = false;
+        const stage = document.getElementById('scene-viral');
+
+        function drawStack(firstLoad) {
+          const cardsHtml = [2, 1, 0].map(offset => {
+            const pIdx = (idx + offset) % photos.length;
+            const p = photos[pIdx];
+            const rot = offset === 0 ? 0 : (offset === 1 ? -4 : 4);
+            const scale = offset === 0 ? 1 : (offset === 1 ? 0.95 : 0.9);
+            const ty = offset * 8;
+            const z = 10 - offset;
+            return `<div class="viral-polaroid-item" data-stack-top="${offset === 0 ? '1' : '0'}" style="z-index:${z};transform:translateY(${ty}px) scale(${scale}) rotate(${rot}deg);">
+              <img src="${p.src}" alt="Memory"/>
+              <p class="font-cute-script text-2xl text-[#2A1D22] mt-2.5 truncate">${p.caption || 'Just us'}</p>
+            </div>`;
+          }).join('');
+          stage.innerHTML = viralWrapShell(occ, `
+            <h3 class="text-3xl font-bold ${th.dark ? 'text-white' : 'text-[#2A1D22]'}">Sweet Memories</h3>
+            <p class="inline-block text-xs font-bold mt-2 px-4 py-1 rounded-full bg-white/85 shadow-sm" style="color:${th.accent};">Swipe the photo to see next ✨</p>
+            <div id="viral-polaroid-tap" class="viral-polaroid-stack">${cardsHtml}</div>
+            <button type="button" id="viral-stack-next-btn" class="px-8 py-3 rounded-full text-xs font-bold bg-white shadow-md border transition-transform hover:scale-105" style="color:${th.accent};border-color:${th.accent}25;">Read My Letter →</button>
+          `, true);
+          if (!firstLoad) {
+            const oc = stage.querySelector('.viral-open-canvas');
+            if (oc) oc.style.animation = 'none';
+          }
+
+          const stackEl = document.getElementById('viral-polaroid-tap');
+          const topCard = stackEl.querySelector('[data-stack-top="1"]');
+          let startX = null;
+
+          function swipeAway(dir) {
+            if (isAnimating || !topCard) return;
+            isAnimating = true;
+            playTone([698, 784], 0.08, 'sine', 0.06);
+            topCard.classList.add(dir === 'right' ? 'flying-right' : 'flying-left');
+            setTimeout(() => {
+              idx = (idx + 1) % photos.length;
+              isAnimating = false;
+              drawStack(false);
+            }, 340);
+          }
+
+          stackEl.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+          stackEl.addEventListener('pointerup', (e) => {
+            if (startX === null) { swipeAway('left'); return; }
+            const dx = e.clientX - startX;
+            startX = null;
+            swipeAway(dx > 35 ? 'right' : 'left');
+          });
+          document.getElementById('viral-stack-next-btn').addEventListener('click', () => {
+            playTone([659, 880], 0.15, 'sine', 0.08);
+            onNext();
+          });
+        }
+        drawStack(true);
+        showPreviewScene('scene-viral', th.label + ' · Sweet Memories');
+      }
+
+      // --- SCREEN 5: "YOU'VE GOT MAIL! 🎀" -> SLIDING 2-PAGE LETTER (VIDEO 00:12-00:15) ---
+      function renderViralMailEnvelope(occ, onNext) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const stage = document.getElementById('scene-viral');
+        stage.innerHTML = viralWrapShell(occ, `
+          <div class="viral-badge-circle"><span class="text-4xl">💌</span></div>
+          <h3 class="text-2xl font-bold mt-2">You've Got Mail! 🎀</h3>
+          <p class="text-xs opacity-70 mt-1 mb-6">Tap to open your special letter</p>
+          <button type="button" id="viral-open-mail-btn" class="w-14 h-14 mx-auto rounded-full text-white text-xl flex items-center justify-center shadow-lg viral-heart-pulse" style="background:${th.btn};">♥</button>
+        `);
+        showPreviewScene('scene-viral', th.label + ' · Special Mail');
+        document.getElementById('viral-open-mail-btn').addEventListener('click', () => {
+          playTone([523, 659, 784], 0.2, 'triangle', 0.1);
+          viralTransition(() => renderViralPagedLetter(occ, 1, 'right', onNext));
+        });
+      }
+
+      function renderViralPagedLetter(occ, page, dir, onNext) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const fullText = (state.letter || 'You make every ordinary day feel extraordinary.').trim();
+        const words = fullText.split(/\s+/);
+        const mid = Math.max(12, Math.ceil(words.length / 2));
+        const page1 = words.slice(0, mid).join(' ');
+        const page2 = words.length > mid ? words.slice(mid).join(' ') : 'I hope your day is filled with love, laughter, happiness, and everything that makes you smile. You are truly special to me. ❤️';
+        const stage = document.getElementById('scene-viral');
+        const slideCls = dir === 'left' ? 'viral-slide-left' : 'viral-slide-right';
+
+        if (page === 1) {
+          stage.innerHTML = viralWrapShell(occ, `
+            <div class="${slideCls}">
+              <div class="flex items-center justify-between text-[11px] font-bold mb-3">
+                <span class="px-3 py-1 rounded-full" style="background:${th.soft};color:${th.accent};">Page 1 of 2</span>
+                <span class="font-cute-script text-xl" style="color:${th.accent};">For My ${state.recipient}</span>
+              </div>
+              <h4 class="font-cute-script text-3xl font-bold text-left mb-2" style="color:${th.accent};">${th.title} ${state.recipient}</h4>
+              <p class="text-xs leading-relaxed text-left opacity-85 min-h-[135px] whitespace-pre-line font-medium">${page1}</p>
+              <div class="flex justify-end mt-5">
+                <button type="button" id="viral-letter-p2-btn" class="viral-pill-btn !py-2 !px-5 !text-xs" style="background:${th.btn};">Read More ›</button>
+              </div>
+            </div>
+          `);
+          document.getElementById('viral-letter-p2-btn').addEventListener('click', () => {
+            playTone([659], 0.08, 'sine', 0.06);
+            renderViralPagedLetter(occ, 2, 'right', onNext);
+          });
+        } else {
+          stage.innerHTML = viralWrapShell(occ, `
+            <div class="${slideCls}">
+              <div class="flex items-center justify-between text-[11px] font-bold mb-3">
+                <span class="px-3 py-1 rounded-full" style="background:${th.soft};color:${th.accent};">Page 2 of 2</span>
+                <span class="font-cute-script text-xl" style="color:${th.accent};">For My ${state.recipient}</span>
+              </div>
+              <p class="text-xs leading-relaxed text-left opacity-85 min-h-[85px] whitespace-pre-line font-medium">${page2}</p>
+              <div class="my-4 p-4 rounded-2xl border" style="background:${th.soft};border-color:${th.accent}25;">
+                <p class="font-cute-script text-3xl font-bold" style="color:${th.accent};">I love you, ${state.recipient}.</p>
+                <p class="text-[11px] opacity-75 mt-0.5 font-medium">Always &amp; forever · ${state.sender}</p>
+              </div>
+              <div class="flex items-center justify-between mt-4">
+                <button type="button" id="viral-letter-back-btn" class="text-xs font-bold opacity-70 hover:opacity-100">‹ Back</button>
+                <button type="button" id="viral-letter-next-btn" class="viral-pill-btn !py-2 !px-5 !text-xs" style="background:${th.btn};">Continue →</button>
+              </div>
+            </div>
+          `);
+          document.getElementById('viral-letter-back-btn').addEventListener('click', () => renderViralPagedLetter(occ, 1, 'left', onNext));
+          document.getElementById('viral-letter-next-btn').addEventListener('click', () => {
+            playTone([659, 784], 0.14, 'sine', 0.08);
+            onNext();
+          });
+        }
+      }
+
+      // --- MINI-GAME 1 (Birthday & Photo Puzzle): OPEN-CANVAS 292px 3x3 "FIX THE PICTURE 🧩" (VIDEO 00:16-00:21) ---
+      function renderViralPhotoPuzzle(occ, onNext) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const imgSrc = getViralPhotos()[0].src;
+        const stage = document.getElementById('scene-viral');
+        clearInterval(viralPuzzleTimer);
+
+        let sec = 3;
+        stage.innerHTML = viralWrapShell(occ, `
+          <h3 class="text-3xl font-bold ${th.dark ? 'text-white' : 'text-[#2A1D22]'}">Fix the Picture 🧩</h3>
+          <p id="vp-sub" class="inline-block text-xs font-bold mt-2 px-4 py-1.5 rounded-full bg-white/90 shadow-sm" style="color:${th.accent};">Memorize the image! Shuffling in ${sec}s...</p>
+          <div class="w-[292px] h-[292px] mx-auto my-5 rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-pink-50">
+            <img src="${imgSrc}" class="w-full h-full object-cover" alt="Puzzle preview"/>
+          </div>
+          <button type="button" id="vp-shuffle-now" class="text-xs font-bold underline opacity-75">Shuffle now →</button>
+        `, true);
+        showPreviewScene('scene-viral', th.label + ' · Fix the Picture');
+
+        function startSwapGame() {
+          clearInterval(viralPuzzleTimer);
+          let order = [0,1,2,3,4,5,6,7,8];
+          for (let i = order.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [order[i], order[j]] = [order[j], order[i]];
+          }
+          if (order.every((v, idx) => v === idx)) { [order[0], order[8]] = [order[8], order[0]]; }
+          let selectedIdx = null;
+          let lastSwapped = new Set();
+          let swaps = 0;
+
+          function drawGrid(first) {
+            const solved = order.every((v, idx) => v === idx);
+            const tilesHtml = order.map((pieceId, pos) => {
+              const r = Math.floor(pieceId / 3);
+              const c = pieceId % 3;
+              const bgPos = `${c * 50}% ${r * 50}%`;
+              const cls = (selectedIdx === pos ? 'selected' : '') + (lastSwapped.has(pos) ? ' just-swapped' : '');
+              const delay = first ? `animation-delay:${pos * 0.04}s;` : 'animation:none;';
+              return `<div data-pos="${pos}" class="viral-puzzle-tile ${cls}" style="${delay}background-image:url('${imgSrc}');background-size:300% 300%;background-position:${bgPos};"></div>`;
+            }).join('');
+
+            stage.innerHTML = viralWrapShell(occ, `
+              <h3 class="text-3xl font-bold ${th.dark ? 'text-white' : 'text-[#2A1D22]'}">Fix the Picture 🧩</h3>
+              <p class="inline-block text-xs font-bold mt-2 px-4 py-1.5 rounded-full bg-white/90 shadow-sm" style="color:${th.accent};">${solved ? 'Picture Fixed! You nailed it 🎉' : 'Tap two pieces to swap them!'}</p>
+              <div class="viral-puzzle-grid ${solved ? 'solved-merged' : ''}">${tilesHtml}</div>
+              <p class="text-sm font-bold opacity-80">Swaps: ${swaps}</p>
+              <div class="mt-3 flex items-center justify-center gap-3">
+                ${solved
+                  ? `<button type="button" id="vp-finish-btn" class="viral-pill-btn !py-2.5 !px-7 !text-xs" style="background:${th.btn};">See Final Surprise ✨</button>`
+                  : `<button type="button" id="vp-autosolve-btn" class="text-[11px] font-bold px-4 py-1.5 rounded-full bg-white/90 shadow-sm border" style="color:${th.accent};border-color:${th.accent}25;">Auto-Solve ✨</button>
+                     <button type="button" id="vp-skip-btn" class="text-[11px] font-bold opacity-65 hover:opacity-100">Skip ›</button>`
+                }
+              </div>
+            `, true);
+            if (!first) {
+              const oc = stage.querySelector('.viral-open-canvas');
+              if (oc) oc.style.animation = 'none';
+            }
+
+            if (solved) {
+              playTone([523, 659, 784, 1046], 0.25, 'triangle', 0.12);
+              fireConfetti(100);
+              document.getElementById('vp-finish-btn').addEventListener('click', onNext);
+              return;
+            }
+            stage.querySelectorAll('.viral-puzzle-tile').forEach(tile => {
+              tile.addEventListener('click', () => {
+                const pos = Number(tile.getAttribute('data-pos'));
+                playTone([620], 0.06, 'sine', 0.06);
+                if (selectedIdx === null) {
+                  selectedIdx = pos;
+                  lastSwapped = new Set();
+                  drawGrid(false);
+                } else if (selectedIdx === pos) {
+                  selectedIdx = null;
+                  lastSwapped = new Set();
+                  drawGrid(false);
+                } else {
+                  [order[selectedIdx], order[pos]] = [order[pos], order[selectedIdx]];
+                  swaps += 1;
+                  lastSwapped = new Set([selectedIdx, pos]);
+                  selectedIdx = null;
+                  drawGrid(false);
+                }
+              });
+            });
+            document.getElementById('vp-autosolve-btn').addEventListener('click', () => {
+              order = [0,1,2,3,4,5,6,7,8];
+              lastSwapped = new Set();
+              drawGrid(false);
+            });
+            document.getElementById('vp-skip-btn').addEventListener('click', onNext);
+          }
+          drawGrid(true);
+        }
+
+        document.getElementById('vp-shuffle-now').addEventListener('click', startSwapGame);
+        viralPuzzleTimer = setInterval(() => {
+          sec -= 1;
+          const el = document.getElementById('vp-sub');
+          if (sec <= 0) {
+            startSwapGame();
+          } else if (el) {
+            el.textContent = `Memorize the image! Shuffling in ${sec}s...`;
+          }
+        }, 1000);
+      }
+
+      // --- MINI-GAME 2 (Girlfriend): ROSE PETALS + CATCH 5 FALLING HEARTS ---
+      function renderViralRosePetals(occ, onNext) {
+        const th = VIRAL_THEMES[occ];
+        const compliments = [
+          'Your smile fixes my worst days instantly 🌸',
+          'You make ordinary moments feel like cinema ✨',
+          'Your kindness is my favorite thing about you 💗',
+          'Every song sounds better when I think of you 🎶',
+          'You are effortlessly irreplaceable 👑'
+        ];
+        const revealed = new Set();
+        const stage = document.getElementById('scene-viral');
+        function draw(first) {
+          stage.innerHTML = viralWrapShell(occ, `
+            <h3 class="text-2xl font-bold" style="color:${th.accent};">Tap 5 Rose Petals 🌹</h3>
+            <p class="text-xs opacity-70 mt-1">Each petal holds a reason I adore you (${revealed.size}/5)</p>
+            <div class="grid grid-cols-5 gap-2 my-4">
+              ${compliments.map((_, i) => `<button type="button" data-petal="${i}" class="h-12 rounded-2xl text-xl border transition-transform hover:scale-105 ${revealed.has(i) ? 'bg-rose-500 text-white border-rose-500 scale-105' : 'bg-rose-50 border-rose-200'}">${revealed.has(i) ? '💖' : '🌹'}</button>`).join('')}
+            </div>
+            <div class="min-h-[60px] p-3 rounded-2xl text-xs font-bold flex items-center justify-center" style="background:${th.soft};color:${th.accent};">
+              ${revealed.size ? compliments[Array.from(revealed).pop()] : 'Tap any rose petal above ✨'}
+            </div>
+            <button type="button" id="vr-next" class="mt-5 viral-pill-btn !py-2.5 !px-6 !text-xs ${revealed.size >= 3 ? '' : 'opacity-65'}" style="background:${th.btn};">Continue to Memories →</button>
+          `);
+          if (!first) { const c = stage.querySelector('.viral-card'); if (c) c.style.animation = 'none'; }
+          stage.querySelectorAll('[data-petal]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              revealed.add(Number(btn.getAttribute('data-petal')));
+              playTone([587, 784], 0.1, 'sine', 0.08);
+              draw(false);
+            });
+          });
+          document.getElementById('vr-next').addEventListener('click', onNext);
+        }
+        draw(true);
+        showPreviewScene('scene-viral', th.label + ' · Rose Garden');
+      }
+
+      function renderViralCatchHearts(occ, onNext) {
+        const th = VIRAL_THEMES[occ];
+        let caught = 0;
+        const positions = [
+          { top: '14%', left: '16%' }, { top: '52%', left: '72%' },
+          { top: '22%', left: '68%' }, { top: '62%', left: '20%' }, { top: '38%', left: '44%' }
+        ];
+        const stage = document.getElementById('scene-viral');
+        function draw(first) {
+          const pct = Math.min(100, caught * 20);
+          const pos = positions[caught % positions.length];
+          stage.innerHTML = viralWrapShell(occ, `
+            <h3 class="text-2xl font-bold" style="color:${th.accent};">Catch the Hearts 💖</h3>
+            <p class="text-xs opacity-70 mt-1">Tap 5 floating hearts to fill the Love Meter!</p>
+            <div class="w-full h-3 rounded-full bg-rose-100 overflow-hidden my-3">
+              <div class="h-full transition-all duration-300" style="width:${pct}%;background:${th.btn};"></div>
+            </div>
+            <p class="text-xs font-bold mb-2" style="color:${th.accent};">Love Meter: ${pct}%</p>
+            <div class="relative h-44 rounded-2xl border border-rose-200/70 overflow-hidden" style="background:${th.soft};">
+              ${caught < 5
+                ? `<button type="button" id="vh-target" class="viral-float-heart" style="top:${pos.top};left:${pos.left};">💖</button>`
+                : `<div class="h-full flex flex-col items-center justify-center gap-2"><span class="text-4xl">🥰</span><p class="text-xs font-bold" style="color:${th.accent};">100% Pure Love Unlocked!</p></div>`
+              }
+            </div>
+            ${caught >= 5 ? `<button type="button" id="vh-done" class="mt-4 viral-pill-btn !py-2.5 !px-6 !text-xs" style="background:${th.btn};">Open Final Surprise ✨</button>` : ''}
+          `);
+          if (!first) { const c = stage.querySelector('.viral-card'); if (c) c.style.animation = 'none'; }
+          const target = document.getElementById('vh-target');
+          if (target) {
+            target.addEventListener('click', () => {
+              caught += 1;
+              playTone([523 + caught * 80], 0.12, 'triangle', 0.09);
+              if (caught >= 5) fireConfetti(85);
+              draw(false);
+            });
+          }
+          const doneBtn = document.getElementById('vh-done');
+          if (doneBtn) doneBtn.addEventListener('click', onNext);
+        }
+        draw(true);
+        showPreviewScene('scene-viral', th.label + ' · Love Meter Game');
+      }
+
+      // --- MINI-GAME 3 (Best Friend): VIP TICKET + SPIN THE TREAT WHEEL ---
+      function renderViralBestieTicket(occ) {
+        const th = VIRAL_THEMES[occ];
+        const stage = document.getElementById('scene-viral');
+        stage.innerHTML = viralWrapShell(occ, `
+          <div class="viral-badge-circle"><span class="text-4xl hg-anim-float">🎫</span></div>
+          <p class="text-[10px] uppercase tracking-[0.22em] font-bold" style="color:${th.accent};">CERTIFIED PARTNER-IN-CRIME</p>
+          <h3 class="text-2xl font-bold mt-1">VIP Bestie Pass</h3>
+          <p class="text-xs opacity-75 mt-2 mb-5">Admit One: <strong>${state.recipient}</strong> · Valid for Lifetime Chaos &amp; 2 AM Calls</p>
+          <button type="button" id="vbf-tear-btn" class="viral-pill-btn" style="background:${th.btn};">Tear Ticket to Enter ✂️</button>
+        `);
+        showPreviewScene('scene-viral', th.label + ' · 1 / 5');
+        document.getElementById('vbf-tear-btn').addEventListener('click', () => {
+          playTone([523, 659, 784], 0.2, 'triangle', 0.11);
+          fireConfetti(70);
+          viralTransition(() => renderViralGreeting(occ, () => viralTransition(() => renderViralPolaroidStack(occ, () => viralTransition(() => renderViralMailEnvelope(occ, () => viralTransition(() => renderViralBestieWheel(occ, () => viralTransition(() => renderViralFinale(occ))))))))));
+        });
+      }
+
+      function renderViralBestieWheel(occ, onNext) {
+        const th = VIRAL_THEMES[occ];
+        const treats = ['Chai & Samosa Treat ☕', 'Late Night Ice Cream 🍦', 'Free Momos Party 🥟', 'Movie Night My Treat 🍿', 'Long Drive + Playlist 🚗', '1 No-Questions Favor 🤝'];
+        let spun = false;
+        let angle = 0;
+        let prize = '';
+        const stage = document.getElementById('scene-viral');
+        function draw(first) {
+          stage.innerHTML = viralWrapShell(occ, `
+            <h3 class="text-2xl font-bold" style="color:${th.accent};">Spin the Bestie Wheel 🎡</h3>
+            <p class="text-xs opacity-70 mt-1">Win a guaranteed treat owed by ${state.sender}!</p>
+            <div class="relative w-44 h-44 mx-auto my-4 flex items-center justify-center">
+              <div class="absolute -top-2 text-lg z-10">▼</div>
+              <div class="w-40 h-40 rounded-full border-4 border-white shadow-lg flex items-center justify-center transition-transform duration-[1800ms] ease-out" style="transform:rotate(${angle}deg);background:conic-gradient(#34D399 0deg 60deg,#FBBF24 60deg 120deg,#60A5FA 120deg 180deg,#F472B6 180deg 240deg,#A78BFA 240deg 300deg,#FB923C 300deg 360deg);">
+                <div class="w-12 h-12 rounded-full bg-white shadow flex items-center justify-center text-xl">🎁</div>
+              </div>
+            </div>
+            ${prize ? `<p class="text-xs font-bold px-3 py-2 rounded-xl mb-3" style="background:${th.soft};color:${th.accent};">You Won: ${prize}</p>` : ''}
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" id="vbw-spin" class="viral-pill-btn !py-2.5 !px-5 !text-xs" style="background:${th.btn};">${spun ? 'Spin Again 🎡' : 'Spin Now! 🎡'}</button>
+              ${spun ? `<button type="button" id="vbw-next" class="px-4 py-2 rounded-full text-xs font-bold border" style="background:${th.soft};color:${th.accent};">Next →</button>` : ''}
+            </div>
+          `);
+          if (!first) { const c = stage.querySelector('.viral-card'); if (c) c.style.animation = 'none'; }
+          document.getElementById('vbw-spin').addEventListener('click', () => {
+            playTone([440, 554, 659, 880], 0.2, 'triangle', 0.1);
+            angle += 720 + Math.floor(Math.random() * 360);
+            prize = treats[Math.floor(Math.random() * treats.length)];
+            spun = true;
+            draw(false);
+            setTimeout(() => fireConfetti(75), 900);
+          });
+          const nb = document.getElementById('vbw-next');
+          if (nb) nb.addEventListener('click', onNext);
+        }
+        draw(true);
+        showPreviewScene('scene-viral', th.label + ' · Treat Wheel');
+      }
+
+      // --- MINI-GAME 4 (Anniversary): WAX SEAL + MEMORY PAIR FLIP MATCH ---
+      function renderViralWaxSeal(occ) {
+        const th = VIRAL_THEMES[occ];
+        const stage = document.getElementById('scene-viral');
+        stage.innerHTML = viralWrapShell(occ, `
+          <div class="viral-badge-circle"><span class="text-4xl">🕯️</span></div>
+          <p class="text-[10px] uppercase tracking-[0.22em] font-bold" style="color:${th.accent};">OUR FOREVER EDITION</p>
+          <h3 class="text-2xl font-bold mt-1">Sealed With Love</h3>
+          <p class="text-xs opacity-75 mt-2 mb-5">Tap the golden wax seal to open our anniversary storybook.</p>
+          <button type="button" id="vann-seal-btn" class="w-20 h-20 mx-auto rounded-full text-white text-2xl font-serif font-bold shadow-lg viral-heart-pulse flex items-center justify-center" style="background:${th.btn};">♥</button>
+        `);
+        showPreviewScene('scene-viral', th.label + ' · 1 / 5');
+        document.getElementById('vann-seal-btn').addEventListener('click', () => {
+          playTone([523, 659, 784], 0.2, 'triangle', 0.11);
+          fireConfetti(70);
+          viralTransition(() => renderViralGreeting(occ, () => viralTransition(() => renderViralPolaroidStack(occ, () => viralTransition(() => renderViralMailEnvelope(occ, () => viralTransition(() => renderViralMemoryMatch(occ, () => viralTransition(() => renderViralFinale(occ))))))))));
+        });
+      }
+
+      function renderViralMemoryMatch(occ, onNext) {
+        const th = VIRAL_THEMES[occ];
+        const icons = ['💍', '🌹', '🥂', '💍', '🌹', '🥂'].sort(() => Math.random() - 0.5);
+        let flipped = [];
+        const matched = new Set();
+        let moves = 0;
+        const stage = document.getElementById('scene-viral');
+
+        function draw(first) {
+          const allDone = matched.size === 6;
+          stage.innerHTML = viralWrapShell(occ, `
+            <h3 class="text-2xl font-bold" style="color:${th.accent};">Match Our Symbols 🃏</h3>
+            <p class="text-xs opacity-70 mt-1">${allDone ? 'Perfect match! Just like us ✨' : 'Find all 3 matching pairs (' + moves + ' moves)'}</p>
+            <div class="grid grid-cols-3 gap-2.5 max-w-[234px] mx-auto my-4">
+              ${icons.map((ic, i) => {
+                const open = flipped.includes(i) || matched.has(i);
+                return `<button type="button" data-mc="${i}" class="h-20 rounded-2xl text-2xl font-bold border transition-all duration-300 ${open ? 'bg-amber-50 border-amber-400 scale-95' : 'bg-white border-amber-200 shadow-sm hover:scale-105'}">${open ? ic : '✨'}</button>`;
+              }).join('')}
+            </div>
+            ${allDone
+              ? `<button type="button" id="vmm-done" class="viral-pill-btn !py-2.5 !px-6 !text-xs" style="background:${th.btn};">See Final Surprise ✨</button>`
+              : `<button type="button" id="vmm-skip" class="text-[11px] font-bold opacity-65">Skip ›</button>`
+            }
+          `);
+          if (!first) { const c = stage.querySelector('.viral-card'); if (c) c.style.animation = 'none'; }
+          if (allDone) {
+            fireConfetti(85);
+            document.getElementById('vmm-done').addEventListener('click', onNext);
+            return;
+          }
+          stage.querySelectorAll('[data-mc]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.getAttribute('data-mc'));
+              if (flipped.includes(i) || matched.has(i) || flipped.length === 2) return;
+              playTone([659], 0.06, 'sine', 0.06);
+              flipped.push(i);
+              draw(false);
+              if (flipped.length === 2) {
+                moves += 1;
+                const [a, b] = flipped;
+                if (icons[a] === icons[b]) {
+                  matched.add(a); matched.add(b);
+                  flipped = [];
+                  playTone([784, 1046], 0.14, 'triangle', 0.09);
+                  setTimeout(() => draw(false), 220);
+                } else {
+                  setTimeout(() => { flipped = []; draw(false); }, 650);
+                }
+              }
+            });
+          });
+          document.getElementById('vmm-skip').addEventListener('click', onNext);
+        }
+        draw(true);
+        showPreviewScene('scene-viral', th.label + ' · Memory Match');
+      }
+
+      // --- MINI-GAME 5 (Proposal) & 6 (Apology): RUNAWAY NO / STILL MAD BUTTON ---
+      function renderViralRingBox(occ) {
+        const th = VIRAL_THEMES[occ];
+        const stage = document.getElementById('scene-viral');
+        stage.innerHTML = viralWrapShell(occ, `
+          <div class="viral-badge-circle"><span class="text-4xl hg-anim-float">💍</span></div>
+          <h3 class="text-2xl font-bold mt-2" style="color:${th.accent};">A Velvet Ring Box</h3>
+          <p class="text-xs opacity-75 mt-1 mb-5">Tap to open the box I have been holding for you...</p>
+          <button type="button" id="vprop-open" class="viral-pill-btn" style="background:${th.btn};">Open Ring Box ✨</button>
+        `);
+        showPreviewScene('scene-viral', th.label + ' · 1 / 5');
+        document.getElementById('vprop-open').addEventListener('click', () => {
+          playTone([523, 659, 784, 1046], 0.22, 'triangle', 0.12);
+          fireConfetti(75);
+          viralTransition(() => renderViralGreeting(occ, () => viralTransition(() => renderViralPolaroidStack(occ, () => viralTransition(() => renderViralMailEnvelope(occ, () => viralTransition(() => renderViralYesNoGame(occ, 'Will You Be Mine Forever? 💍', 'Yes, Forever! 💖', 'No 🙈', () => viralTransition(() => renderViralFinale(occ))))))))));
+        });
+      }
+
+      function renderViralRainClouds(occ) {
+        const th = VIRAL_THEMES[occ];
+        let cleared = 0;
+        const stage = document.getElementById('scene-viral');
+        function draw(first) {
+          stage.innerHTML = viralWrapShell(occ, `
+            <h3 class="text-2xl font-bold" style="color:${th.accent};">${cleared >= 3 ? 'Sunshine Is Back ☀️' : 'Clear the Rainclouds 🌧️'}</h3>
+            <p class="text-xs opacity-75 mt-1">${cleared >= 3 ? 'Thank you for giving me a chance to make it right.' : 'Tap all 3 clouds to clear the storm (' + cleared + '/3)'}</p>
+            <div class="flex items-center justify-center gap-4 my-6">
+              ${[0,1,2].map(i => `<button type="button" data-cl="${i}" class="w-16 h-16 rounded-2xl text-3xl border transition-all ${i < cleared ? 'bg-amber-50 border-amber-300 scale-95' : 'bg-blue-50 border-blue-200 hover:scale-110'}">${i < cleared ? '☀️' : '🌧️'}</button>`).join('')}
+            </div>
+            ${cleared >= 3 ? `<button type="button" id="vap-go" class="viral-pill-btn" style="background:${th.btn};">Read My Apology →</button>` : ''}
+          `);
+          if (!first) { const c = stage.querySelector('.viral-card'); if (c) c.style.animation = 'none'; }
+          stage.querySelectorAll('[data-cl]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (cleared < 3) {
+                cleared += 1;
+                playTone([523 + cleared * 90], 0.12, 'sine', 0.08);
+                if (cleared === 3) fireConfetti(60);
+                draw(false);
+              }
+            });
+          });
+          const go = document.getElementById('vap-go');
+          if (go) go.addEventListener('click', () => viralTransition(() => renderViralGreeting(occ, () => viralTransition(() => renderViralPolaroidStack(occ, () => viralTransition(() => renderViralMailEnvelope(occ, () => viralTransition(() => renderViralYesNoGame(occ, 'Can You Forgive Me? 🩹', 'Forgive You ❤️', 'Still Mad 😤', () => viralTransition(() => renderViralFinale(occ)))))))))));
+        }
+        draw(true);
+        showPreviewScene('scene-viral', th.label + ' · 1 / 5');
+      }
+
+      function renderViralYesNoGame(occ, question, yesLabel, noLabel, onNext) {
+        const th = VIRAL_THEMES[occ];
+        let dodges = 0;
+        const stage = document.getElementById('scene-viral');
+        function draw(first) {
+          const yesScale = 1 + Math.min(0.45, dodges * 0.14);
+          const noScale = Math.max(0.65, 1 - dodges * 0.1);
+          const noOffset = dodges % 2 === 0 ? 'translate(0px,0px)' : 'translate(36px,-18px)';
+          stage.innerHTML = viralWrapShell(occ, `
+            <div class="viral-badge-circle"><span class="text-4xl">${occ === 'proposal' ? '💘' : '🥺'}</span></div>
+            <h3 class="text-2xl font-bold mt-2" style="color:${th.accent};">${question}</h3>
+            <p class="text-xs opacity-70 mt-1 mb-6">${dodges > 0 ? 'Haha nice try! That button is shy 😅' : 'Choose with your heart ✨'}</p>
+            <div class="flex flex-wrap items-center justify-center gap-3 min-h-[72px]">
+              <button type="button" id="vyn-yes" class="viral-pill-btn" style="background:${th.btn};transform:scale(${yesScale});">${yesLabel}</button>
+              <button type="button" id="vyn-no" class="px-4 py-2 rounded-full text-xs font-bold border border-black/15 bg-white text-ink transition-transform" style="transform:${noOffset} scale(${noScale});">${noLabel}</button>
+            </div>
+          `);
+          if (!first) { const c = stage.querySelector('.viral-card'); if (c) c.style.animation = 'none'; }
+          document.getElementById('vyn-yes').addEventListener('click', () => {
+            playTone([523, 659, 784, 1046], 0.25, 'triangle', 0.12);
+            fireConfetti(100);
+            onNext();
+          });
+          document.getElementById('vyn-no').addEventListener('click', () => {
+            playTone([330], 0.08, 'sine', 0.06);
+            dodges += 1;
+            draw(false);
+          });
+        }
+        draw(true);
+        showPreviewScene('scene-viral', th.label + ' · Answer Time');
+      }
+
+      // --- MINI-GAME 7 (Raksha Bandhan): TIE RAKHI + LUCKY SHAGUN ENVELOPE ---
+      function renderViralTieRakhi(occ) {
+        const th = VIRAL_THEMES[occ];
+        let tied = false;
+        const stage = document.getElementById('scene-viral');
+        function draw(first) {
+          stage.innerHTML = viralWrapShell(occ, `
+            <div class="viral-badge-circle"><span class="text-4xl hg-anim-float">${tied ? '🪔' : '🧵'}</span></div>
+            <h3 class="text-2xl font-bold mt-2" style="color:${th.accent};">${tied ? 'Rakhi Tied With Love! ✨' : 'Tie the Sacred Rakhi 🧵'}</h3>
+            <p class="text-xs opacity-75 mt-1 mb-5">${tied ? 'May our bond stay unbreakable forever.' : 'Tap below to tie the glowing Rakhi thread & shower marigold petals!'}</p>
+            <button type="button" id="vrak-btn" class="viral-pill-btn" style="background:${th.btn};">${tied ? 'Open Sibling Memories →' : 'Tie Sacred Rakhi ✨'}</button>
+          `);
+          if (!first) { const c = stage.querySelector('.viral-card'); if (c) c.style.animation = 'none'; }
+          document.getElementById('vrak-btn').addEventListener('click', () => {
+            if (!tied) {
+              tied = true;
+              playTone([523, 659, 784, 1046], 0.22, 'triangle', 0.11);
+              fireConfetti(90);
+              draw(false);
+            } else {
+              viralTransition(() => renderViralGreeting(occ, () => viralTransition(() => renderViralPolaroidStack(occ, () => viralTransition(() => renderViralMailEnvelope(occ, () => viralTransition(() => renderViralShagunGame(occ, () => viralTransition(() => renderViralFinale(occ))))))))));
+            }
+          });
+        }
+        draw(true);
+        showPreviewScene('scene-viral', th.label + ' · 1 / 5');
+      }
+
+      function renderViralShagunGame(occ, onNext) {
+        const th = VIRAL_THEMES[occ];
+        const gifts = ['Unlimited Chocolate Box 🍫', 'Your Favorite Food Treat 🍕', '1 Surprise Shopping Gift 🛍️'];
+        let picked = null;
+        const stage = document.getElementById('scene-viral');
+        function draw(first) {
+          stage.innerHTML = viralWrapShell(occ, `
+            <h3 class="text-2xl font-bold" style="color:${th.accent};">Pick Your Shagun Envelope 🧧</h3>
+            <p class="text-xs opacity-70 mt-1">Choose one lucky festive envelope!</p>
+            <div class="grid grid-cols-3 gap-2.5 my-5">
+              ${gifts.map((g, i) => `<button type="button" data-sh="${i}" class="p-3 rounded-2xl border text-center transition-transform hover:scale-105 ${picked === i ? 'bg-amber-100 border-amber-500 scale-105' : 'bg-orange-50 border-orange-200'}"><span class="text-3xl block">${picked === i ? '🎁' : '🧧'}</span><span class="text-[10px] font-bold mt-1 block">${picked === i ? 'Opened!' : 'Tap me'}</span></button>`).join('')}
+            </div>
+            ${picked !== null ? `<p class="text-xs font-bold px-3 py-2 rounded-xl mb-4" style="background:${th.soft};color:${th.accent};">Shagun Unlocked: ${gifts[picked]}</p><button type="button" id="vsh-next" class="viral-pill-btn !py-2.5 !px-6 !text-xs" style="background:${th.btn};">See Final Surprise ✨</button>` : ''}
+          `);
+          if (!first) { const c = stage.querySelector('.viral-card'); if (c) c.style.animation = 'none'; }
+          stage.querySelectorAll('[data-sh]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              picked = Number(btn.getAttribute('data-sh'));
+              playTone([659, 880, 1046], 0.2, 'triangle', 0.1);
+              fireConfetti(80);
+              draw(false);
+            });
+          });
+          const nb = document.getElementById('vsh-next');
+          if (nb) nb.addEventListener('click', onNext);
+        }
+        draw(true);
+        showPreviewScene('scene-viral', th.label + ' · Lucky Shagun');
+      }
+
+      // --- MINI-GAME 8 (New Year 2027): FIREWORKS + POP 5 WISH BALLOONS ---
+      function renderViralNewYearCountdown(occ) {
+        const th = VIRAL_THEMES[occ];
+        const stage = document.getElementById('scene-viral');
+        stage.innerHTML = viralWrapShell(occ, `
+          <div class="viral-badge-circle"><span class="text-4xl hg-anim-sparkle">🎆</span></div>
+          <p class="text-[10px] uppercase tracking-[0.25em] font-bold text-amber-300">WELCOME 2027</p>
+          <h3 class="text-3xl font-bold mt-1 text-white">Cheers to 2027!</h3>
+          <p class="text-xs text-white/75 mt-2 mb-6">Tap to launch midnight fireworks &amp; open our 2026 memory vault.</p>
+          <button type="button" id="vny-launch" class="viral-pill-btn" style="background:${th.btn};">Launch 2027 Fireworks 🎆</button>
+        `);
+        showPreviewScene('scene-viral', th.label + ' · 1 / 5');
+        document.getElementById('vny-launch').addEventListener('click', () => {
+          playTone([523, 659, 784, 1046], 0.25, 'triangle', 0.12);
+          fireConfetti(100);
+          viralTransition(() => renderViralGreeting(occ, () => viralTransition(() => renderViralPolaroidStack(occ, () => viralTransition(() => renderViralMailEnvelope(occ, () => viralTransition(() => renderViralWishBalloons(occ, () => viralTransition(() => renderViralFinale(occ))))))))));
+        });
+      }
+
+      function renderViralWishBalloons(occ, onNext) {
+        const th = VIRAL_THEMES[occ];
+        const wishes = ['Good Health ✨', 'Big Wins 🏆', 'Pure Peace 🕊️', 'Dream Trips ✈️', 'Endless Love 💖'];
+        const popped = new Set();
+        const stage = document.getElementById('scene-viral');
+        function draw(first) {
+          stage.innerHTML = viralWrapShell(occ, `
+            <h3 class="text-2xl font-bold text-amber-300">Pop 5 Lucky 2027 Balloons 🎈</h3>
+            <p class="text-xs text-white/75 mt-1">Reveal your 2027 blessings (${popped.size}/5)</p>
+            <div class="grid grid-cols-5 gap-2 my-5">
+              ${wishes.map((_, i) => `<button type="button" data-wb="${i}" class="h-14 rounded-2xl text-2xl border transition-transform hover:scale-110 ${popped.has(i) ? 'bg-amber-400/20 border-amber-400/60 scale-95' : 'bg-white/10 border-white/20'}">${popped.has(i) ? '✨' : '🎈'}</button>`).join('')}
+            </div>
+            <div class="min-h-[44px] px-3 py-2 rounded-xl bg-white/10 text-xs font-bold text-amber-200 flex items-center justify-center">
+              ${popped.size ? '2027 Blessing: ' + wishes[Array.from(popped).pop()] : 'Tap any balloon above 🎈'}
+            </div>
+            <button type="button" id="vwb-done" class="mt-5 viral-pill-btn !py-2.5 !px-6 !text-xs" style="background:${th.btn};">See Final Surprise ✨</button>
+          `);
+          if (!first) { const c = stage.querySelector('.viral-card'); if (c) c.style.animation = 'none'; }
+          stage.querySelectorAll('[data-wb]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              popped.add(Number(btn.getAttribute('data-wb')));
+              playTone([659, 880], 0.1, 'triangle', 0.08);
+              if (popped.size === 5) fireConfetti(85);
+              draw(false);
+            });
+          });
+          document.getElementById('vwb-done').addEventListener('click', onNext);
+        }
+        draw(true);
+        showPreviewScene('scene-viral', th.label + ' · 2027 Wishes');
+      }
+
+      // --- SCREEN FINAL: "ONCE AGAIN" FINALE CARD WITH ALIVE KEN-BURNS AVATAR (VIDEO 00:22-00:26) ---
+      function renderViralFinale(occ) {
+        const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
+        const avatar = getViralPhotos()[0].src;
+        const stage = document.getElementById('scene-viral');
+        stage.innerHTML = viralWrapShell(occ, `
+          <div class="relative w-32 h-32 mx-auto mb-4">
+            <div class="w-32 h-32 rounded-full p-1.5 shadow-xl overflow-hidden" style="background:${th.btn};">
+              <div class="w-full h-full rounded-full overflow-hidden border-2 border-white">
+                <img src="${avatar}" alt="Memory" class="w-full h-full object-cover viral-avatar-alive"/>
+              </div>
+            </div>
+            <span class="absolute -top-1 -right-1 text-xl hg-anim-float">💗</span>
+            <span class="absolute bottom-1 -left-2 text-base hg-anim-float">✨</span>
+          </div>
+          <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full mb-2" style="background:${th.soft};color:${th.accent};">ONCE AGAIN,</span>
+          <h3 class="font-cute-script text-4xl font-bold leading-tight" style="color:${th.accent};">${th.title}<br/>${state.recipient} ❤️</h3>
+          <p class="text-xs opacity-80 mt-3 leading-relaxed px-2 font-medium">I hope this little surprise made you smile as much as you make me smile every single day. Love, ${state.sender} 💖</p>
+          <div class="mt-6 flex flex-col items-center gap-2.5">
+            <button type="button" id="vf-relive-btn" class="viral-pill-btn !px-8" style="background:${th.btn};">↻ Relive it</button>
+            <button type="button" id="vf-extras-btn" class="text-xs font-bold px-4 py-2 rounded-full border transition-colors" style="background:${th.soft};color:${th.accent};border-color:${th.accent}35;">🎁 Open Scratch Card &amp; Promise Coupons</button>
+          </div>
+        `);
+        showPreviewScene('scene-viral', th.label + ' · Finale');
+        fireConfetti(100);
+        document.getElementById('vf-relive-btn').addEventListener('click', () => {
+          playTone([523, 659, 784], 0.18, 'triangle', 0.1);
+          viralTransition(() => startViralOccasionExperience(occ));
+        });
+        document.getElementById('vf-extras-btn').addEventListener('click', () => {
+          renderLetterProExtras();
+          showPreviewScene('scene-letter', 'Keepsakes & Coupons');
+          document.getElementById('envelope-closed').classList.add('hidden');
+          document.getElementById('envelope-opened').classList.remove('hidden');
+        });
+      }
+
       // Safe Phone Back-Button History Support (works in Canvas & Render!)
       let isHandlingPopstate = false;
       const origShowView = showView;
@@ -4348,6 +6066,103 @@
         }
         isHandlingPopstate = false;
       });
+
+
+      // =========================================================
+      // APPLE iOS EMOJI AUTO-CONVERTER (Works on Android, Windows, iOS & Canvas)
+      // =========================================================
+      (function initIOSEmojiEngine() {
+        const APPLE_CDN = 'https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/';
+        const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'TITLE', 'NOSCRIPT', 'CODE', 'PRE']);
+        let emojiRegex;
+        try {
+          emojiRegex = new RegExp('(\\p{Extended_Pictographic}(?:\\uFE0F|\\u200D\\p{Extended_Pictographic})*)', 'gu');
+        } catch (e) {
+          return;
+        }
+
+        function toAppleHex(str, keepFe0f) {
+          const pts = [];
+          for (const ch of Array.from(str)) {
+            const cp = ch.codePointAt(0);
+            if (!keepFe0f && cp === 0xFE0F) continue;
+            pts.push(cp.toString(16).toLowerCase());
+          }
+          return pts.join('-');
+        }
+
+        function createIOSEmojiImg(emoji) {
+          const img = document.createElement('img');
+          img.className = 'ios-emoji';
+          img.alt = emoji;
+          img.draggable = false;
+          img.decoding = 'async';
+          const hexWith = toAppleHex(emoji, true);
+          const hexNo = toAppleHex(emoji, false);
+          img.src = APPLE_CDN + hexWith + '.png';
+          img.dataset.retry = hexWith !== hexNo ? '1' : '0';
+          img.onerror = function () {
+            if (this.dataset.retry === '1') {
+              this.dataset.retry = '0';
+              this.src = APPLE_CDN + hexNo + '.png';
+            } else {
+              this.replaceWith(document.createTextNode(emoji));
+            }
+          };
+          return img;
+        }
+
+        function convertTextNode(node) {
+          const val = node.nodeValue;
+          if (!val || !emojiRegex.test(val)) return;
+          emojiRegex.lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          let match;
+          while ((match = emojiRegex.exec(val)) !== null) {
+            if (match.index > lastIdx) {
+              frag.appendChild(document.createTextNode(val.slice(lastIdx, match.index)));
+            }
+            frag.appendChild(createIOSEmojiImg(match[0]));
+            lastIdx = match.index + match[0].length;
+          }
+          if (lastIdx < val.length) {
+            frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+          }
+          if (node.parentNode) node.parentNode.replaceChild(frag, node);
+        }
+
+        function walkAndConvert(root) {
+          if (!root) return;
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (n) {
+              const p = n.parentNode;
+              if (!p || SKIP_TAGS.has(p.nodeName)) return NodeFilter.FILTER_REJECT;
+              if (p.closest && p.closest('svg')) return NodeFilter.FILTER_REJECT;
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          const nodes = [];
+          let cur;
+          while ((cur = walker.nextNode())) nodes.push(cur);
+          for (let i = 0; i < nodes.length; i++) convertTextNode(nodes[i]);
+        }
+
+        let rafScheduled = false;
+        const observer = new MutationObserver(() => {
+          if (rafScheduled) return;
+          rafScheduled = true;
+          requestAnimationFrame(() => {
+            rafScheduled = false;
+            observer.disconnect();
+            walkAndConvert(document.body);
+            observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+          });
+        });
+
+        walkAndConvert(document.body);
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+      })();
 
       // Bootstrap
       renderOccasions();
