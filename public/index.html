@@ -318,6 +318,62 @@
       background-color: #F0F7FF;
       background-image: repeating-linear-gradient(transparent, transparent 17px, rgba(59, 130, 246, 0.14) 18px);
     }
+
+    /* === SIGNATURE PAGE-TRANSITION LOADER & SPLIT-SCREEN EDITORIAL BUILDER === */
+    #occasion-transition-overlay {
+      position: fixed; inset: 0; z-index: 90;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.4s ease;
+    }
+    #occasion-transition-overlay.trans-hidden { opacity: 0; pointer-events: none; }
+    @keyframes drawHeartLine {
+      0% { stroke-dashoffset: 620; }
+      78% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .heart-ribbon-path {
+      stroke-dasharray: 620;
+      stroke-dashoffset: 620;
+    }
+    .play-draw .heart-ribbon-path {
+      animation: drawHeartLine 1.05s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+    }
+    @keyframes cloverSpin {
+      0% { transform: scale(0.65) rotate(0deg); opacity: 0; }
+      35% { transform: scale(1.08) rotate(135deg); opacity: 1; }
+      100% { transform: scale(1) rotate(360deg); opacity: 1; }
+    }
+    .play-clover { animation: cloverSpin 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes stepFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .builder-step-panel:not(.hidden) { animation: stepFadeIn 0.32s ease-out; }
+    .builder-step-nav-btn.is-current { color: #1A1312; font-weight: 700; }
+    .builder-step-nav-btn.is-current .step-nav-num { color: #7A1E2C; font-weight: 800; }
+
+    /* === DYNAMIC PER-OCCASION STUDIO ACCENT & 2-STAGE HEART-LINE REVEAL === */
+    #view-builder {
+      --studio-accent: #D96B43;
+      --studio-pill-bg: #FDECE2;
+    }
+    #view-builder .studio-accent-text { color: var(--studio-accent) !important; }
+    #view-builder .studio-accent-bg { background: var(--studio-accent) !important; }
+    #view-builder .studio-label-pill { background: var(--studio-pill-bg) !important; color: var(--studio-accent) !important; }
+    #view-builder .builder-step-nav-btn.is-current .step-nav-num { color: var(--studio-accent) !important; }
+    #view-builder input:focus, #view-builder textarea:focus, #view-builder select:focus { border-color: var(--studio-accent) !important; }
+
+    #occasion-transition-bg {
+      position: absolute; inset: 0;
+      transition: opacity 0.45s ease;
+    }
+    #occasion-transition-overlay.bg-dissolved #occasion-transition-bg { opacity: 0; }
+    #occasion-transition-art {
+      position: relative; z-index: 2;
+      transition: opacity 0.35s ease;
+    }
+    #occasion-transition-overlay.trans-hidden #occasion-transition-art { opacity: 0; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blush selection:text-ink">
@@ -842,110 +898,80 @@
   <!-- =========================================================
        VIEW 2: UNIFIED GIFT BUILDER (ALL 7 OCCASIONS)
        ========================================================= -->
-  <section id="view-builder" class="hidden flex-1 pb-28">
-    <div class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-gold/25">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <button type="button" id="builder-back-btn" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          <span>HeartlyGift</span>
-        </button>
-        <div class="text-center">
-          <p id="builder-title" class="font-serif font-bold text-sm sm:text-base text-ink">Birthday Gift Builder</p>
-          <p class="text-[11px] text-muted">Free preview · Unlock link for ₹149</p>
-        </div>
-        <button type="button" id="builder-top-preview-btn" class="bg-gradient-to-r from-burgundy to-rosewood hover:opacity-95 text-paper text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 rounded-full transition-all flex items-center gap-1.5">
-          <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
-          <span>Preview</span>
-        </button>
-      </div>
-    </div>
+  <section id="view-builder" class="hidden flex-1 min-h-screen bg-white">
+    <div class="min-h-screen flex flex-row">
 
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
-      <!-- Occasion Switcher Pill Row -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="builder-occasion-pills"></div>
+      <!-- LEFT OCCASION-THEMED PASTEL EDITORIAL SIDEBAR (Always Side-by-Side, Exact Match to Video!) -->
+      <aside id="builder-sidebar" class="w-[40%] max-w-[380px] min-w-[142px] shrink-0 p-4 sm:p-8 flex flex-col justify-between border-r border-ink/8 transition-colors duration-300" style="background:#FDECE2;">
+        <div class="space-y-4 sm:space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <button type="button" id="builder-back-btn" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-ink/70 hover:text-ink">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              <span id="builder-occ-badge">Birthday</span>
+            </button>
+          </div>
 
-      <!-- Step 1: Names & Tag -->
-      <div class="bg-paper border border-gold/25 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
-        <div class="flex items-center gap-2.5">
-          <span class="w-7 h-7 rounded-full bg-blush text-burgundy text-xs font-bold flex items-center justify-center border border-gold/30">1</span>
-          <h2 class="font-serif text-xl font-bold text-ink">The Gift Tag &amp; Details</h2>
+          <div class="space-y-1.5 pt-2 sm:pt-4">
+            <div class="flex items-baseline gap-1">
+              <span id="builder-step-big" class="studio-accent-text font-serif text-4xl sm:text-6xl font-bold leading-none">01</span>
+              <span class="text-[10px] sm:text-xs font-semibold text-ink/40">/ 06</span>
+            </div>
+            <h1 id="builder-title" class="font-serif text-lg sm:text-[26px] font-bold text-ink leading-snug pt-1">Who's the birthday star?</h1>
+            <p id="builder-subtitle" class="text-[11px] sm:text-sm text-ink/60 leading-relaxed">You're about to make someone's day unforgettable.</p>
+          </div>
         </div>
 
-        <div class="grid sm:grid-cols-3 gap-4">
+        <!-- Occasion-Specific Hand-Drawn Line-Art Doodle (Visible on ALL Screens!) -->
+        <div id="builder-sidebar-doodle" class="my-4 sm:my-6 flex items-center justify-center min-h-[84px] sm:min-h-[120px] overflow-hidden"></div>
+
+        <!-- Clickable Step Index (Visible on ALL Screens just like Video!) -->
+        <nav id="builder-step-index" class="flex flex-col gap-1 border-t border-ink/10 pt-3 text-[10px] sm:text-xs text-ink/50">
+          <button type="button" data-go-step="1" class="builder-step-nav-btn is-current flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">01</span><span class="truncate">The star</span></button>
+          <button type="button" data-go-step="2" class="builder-step-nav-btn flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">02</span><span class="truncate">Photos</span></button>
+          <button type="button" data-go-step="3" class="builder-step-nav-btn flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">03</span><span class="truncate">Wishes</span></button>
+          <button type="button" data-go-step="4" class="builder-step-nav-btn flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">04</span><span class="truncate">The letter</span></button>
+          <button type="button" data-go-step="5" class="builder-step-nav-btn flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">05</span><span class="truncate">Voice note</span></button>
+          <button type="button" data-go-step="6" class="builder-step-nav-btn flex items-center gap-2 py-0.5 text-left hover:text-ink transition-colors"><span class="step-nav-num font-mono text-[10px]">06</span><span class="truncate">Extras &amp; Lock</span></button>
+        </nav>
+      </aside>
+
+      <!-- RIGHT CLEAN AIRY WHITE WORKSPACE (Exact Match to Video!) -->
+      <div class="flex-1 flex flex-col justify-between bg-white min-h-screen min-w-0">
+        <!-- Minimal Top Right Preview Link (keeps occasion pills hidden cleanly for JS compatibility) -->
+        <div class="px-4 sm:px-10 pt-4 flex items-center justify-end gap-2">
+          <div id="builder-occasion-pills" class="hidden"></div>
+          <button type="button" id="builder-top-preview-btn" class="text-[11px] sm:text-xs font-semibold text-muted hover:text-burgundy px-2.5 py-1 rounded-full hover:bg-blush/60 transition-colors inline-flex items-center gap-1">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            <span>Preview</span>
+          </button>
+        </div>
+
+        <!-- Active Step Form Area (Zero Heavy Borders, Ultra-Clean White Space) -->
+        <div class="flex-1 max-w-xl w-full mx-auto px-4 sm:px-10 py-6 pb-24 space-y-5">
+      <!-- Step 1: Ultra-Clean Minimal Names & Occasion Prompt -->
+      <div data-builder-step="1" class="builder-step-panel space-y-5">
+        <div id="builder-step1-banner" class="hidden"></div>
+        <div class="space-y-4">
           <div>
-            <label for="b-recipient" class="block text-xs font-semibold text-muted mb-1">Their Name</label>
-            <input id="b-recipient" type="text" maxlength="24" class="w-full bg-cream border border-ink/15 rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-burgundy/30" />
+            <label for="b-recipient" class="studio-label-pill inline-block text-[11px] font-semibold px-2 py-0.5 rounded mb-1.5">Their name</label>
+            <input id="b-recipient" type="text" maxlength="24" placeholder="e.g. Ananya" class="w-full bg-white border border-ink/15 rounded-xl px-3.5 py-3 text-sm text-ink placeholder:text-ink/30 focus:outline-none focus:border-burgundy transition-colors" />
           </div>
           <div>
-            <label for="b-sender" class="block text-xs font-semibold text-muted mb-1">Your Name</label>
-            <input id="b-sender" type="text" maxlength="24" class="w-full bg-cream border border-ink/15 rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-burgundy/30" />
+            <label for="b-sender" class="studio-label-pill inline-block text-[11px] font-semibold px-2 py-0.5 rounded mb-1.5">Your name</label>
+            <input id="b-sender" type="text" maxlength="24" placeholder="e.g. Rahul" class="w-full bg-white border border-ink/15 rounded-xl px-3.5 py-3 text-sm text-ink placeholder:text-ink/30 focus:outline-none focus:border-burgundy transition-colors" />
           </div>
           <div id="b-age-wrap">
-            <label for="b-age" class="block text-xs font-semibold text-muted mb-1">Turning Age</label>
-            <input id="b-age" type="number" min="1" max="120" class="w-full bg-cream border border-ink/15 rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-burgundy/30" />
+            <label for="b-age" class="studio-label-pill inline-block text-[11px] font-semibold px-2 py-0.5 rounded mb-1.5">Turning age (optional)</label>
+            <input id="b-age" type="number" min="1" max="120" placeholder="e.g. 25" class="w-full bg-white border border-ink/15 rounded-xl px-3.5 py-3 text-sm text-ink placeholder:text-ink/30 focus:outline-none focus:border-burgundy transition-colors" />
           </div>
         </div>
 
         <div id="builder-occasion-extra" class="space-y-3"></div>
 
-        <div id="b-midnight-wrap" class="bg-cream border border-gold/25 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <p class="text-sm font-semibold text-ink flex items-center gap-1.5">
-              <i data-lucide="moon" class="w-4 h-4 text-burgundy"></i>
-              12:00 AM Midnight Countdown Lock
-            </p>
-            <p class="text-xs text-muted mt-0.5">Holds the gift behind a starry countdown if opened before midnight (uses a 5-sec demo timer in preview).</p>
-          </div>
-          <label class="inline-flex items-center cursor-pointer shrink-0">
-            <input id="b-midnight-toggle" type="checkbox" class="sr-only peer" />
-            <div class="w-11 h-6 bg-ink/20 rounded-full peer peer-checked:bg-burgundy relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
-          </label>
         </div>
-
-        <!-- 4-Digit Secret PIN Lock -->
-        <div class="bg-cream border border-gold/25 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p class="text-sm font-semibold text-ink flex items-center gap-1.5">
-                <i data-lucide="key-round" class="w-4 h-4 text-burgundy"></i>
-                4-Digit Secret PIN Lock (Optional)
-              </p>
-              <p class="text-xs text-muted mt-0.5">Recipient enters your secret 4-digit code (like their birth date) to unlock.</p>
-            </div>
-            <label class="inline-flex items-center cursor-pointer shrink-0">
-              <input id="b-pin-toggle" type="checkbox" class="sr-only peer" />
-              <div class="w-11 h-6 bg-ink/20 rounded-full peer peer-checked:bg-burgundy relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
-            </label>
-          </div>
-          <div id="b-pin-fields" class="hidden grid sm:grid-cols-2 gap-3 pt-1">
-            <div>
-              <label for="b-pin-code" class="block text-[11px] font-semibold text-muted mb-1">4-Digit PIN</label>
-              <input id="b-pin-code" type="text" inputmode="numeric" maxlength="4" value="1402" placeholder="e.g. 1402" class="w-full bg-paper border border-ink/15 rounded-xl px-3 py-2 text-sm font-mono tracking-widest text-ink" />
-            </div>
-            <div>
-              <label for="b-pin-hint" class="block text-[11px] font-semibold text-muted mb-1">Hint for them</label>
-              <input id="b-pin-hint" type="text" maxlength="45" value="Your birthday date (DDMM)" placeholder="e.g. Our anniversary date" class="w-full bg-paper border border-ink/15 rounded-xl px-3 py-2 text-sm text-ink" />
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-cream border border-gold/25 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <p class="text-sm font-semibold text-ink flex items-center gap-1.5">
-              <i data-lucide="music" class="w-4 h-4 text-burgundy"></i>
-              Soft Music-Box Chime &amp; Sound Effects
-            </p>
-            <p class="text-xs text-muted mt-0.5">Gentle chimes on unwrap, door knocks, candle wish, and puzzle solve.</p>
-          </div>
-          <label class="inline-flex items-center cursor-pointer shrink-0">
-            <input id="b-sound-toggle" type="checkbox" checked class="sr-only peer" />
-            <div class="w-11 h-6 bg-ink/20 rounded-full peer peer-checked:bg-burgundy relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
-          </label>
-        </div>
-      </div>
 
       <!-- Step 2: Polaroid Photos -->
-      <div class="bg-paper border border-gold/25 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
+      <div data-builder-step="2" class="builder-step-panel hidden bg-white border border-ink/10 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="w-7 h-7 rounded-full bg-blush text-burgundy text-xs font-bold flex items-center justify-center border border-gold/30">2</span>
@@ -962,7 +988,7 @@
       </div>
 
       <!-- Step 3: 5 Reasons / Wishes / Promises / Milestones -->
-      <div class="bg-paper border border-gold/25 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
+      <div data-builder-step="3" class="builder-step-panel hidden bg-white border border-ink/10 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-full bg-blush text-burgundy text-xs font-bold flex items-center justify-center border border-gold/30">3</span>
           <h2 id="builder-wishes-heading" class="font-serif text-xl font-bold text-ink">5 Reasons Inside Balloons</h2>
@@ -972,7 +998,7 @@
       </div>
 
       <!-- Step 4: The Letter -->
-      <div class="bg-paper border border-gold/25 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
+      <div data-builder-step="4" class="builder-step-panel hidden bg-white border border-ink/10 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="w-7 h-7 rounded-full bg-blush text-burgundy text-xs font-bold flex items-center justify-center border border-gold/30">4</span>
@@ -992,7 +1018,7 @@
       </div>
 
       <!-- Step 5: Voice Note Recorder (15-30 sec) -->
-      <div class="bg-paper border border-gold/25 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
+      <div data-builder-step="5" class="builder-step-panel hidden bg-white border border-ink/10 rounded-3xl p-5 sm:p-7 shadow-paper space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="w-7 h-7 rounded-full bg-blush text-burgundy text-xs font-bold flex items-center justify-center border border-gold/30">5</span>
@@ -1020,7 +1046,7 @@
       </div>
 
       <!-- STEP 6: ANIMATED GIF / STICKER, THEME, MUSIC, SCRATCH CARD & PROMISE COUPONS -->
-      <div class="bg-paper border border-gold/25 rounded-3xl p-5 sm:p-6 shadow-soft space-y-6">
+      <div data-builder-step="6" class="builder-step-panel hidden bg-white border border-ink/10 rounded-3xl p-5 sm:p-6 shadow-soft space-y-6">
         <div class="flex items-center gap-2.5">
           <span class="w-7 h-7 rounded-full bg-burgundy text-paper text-xs font-bold flex items-center justify-center">6</span>
           <div>
@@ -1132,6 +1158,64 @@
           </div>
         </div>
 
+        <!-- 6D-bis. Midnight Lock, Sound & 4-Digit Secret PIN -->
+        <div class="space-y-3">
+<div id="b-midnight-wrap" class="bg-cream border border-gold/25 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-ink flex items-center gap-1.5">
+              <i data-lucide="moon" class="w-4 h-4 text-burgundy"></i>
+              12:00 AM Midnight Countdown Lock
+            </p>
+            <p class="text-xs text-muted mt-0.5">Holds the gift behind a starry countdown if opened before midnight (uses a 5-sec demo timer in preview).</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer shrink-0">
+            <input id="b-midnight-toggle" type="checkbox" class="sr-only peer" />
+            <div class="w-11 h-6 bg-ink/20 rounded-full peer peer-checked:bg-burgundy relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+
+        <!-- 4-Digit Secret PIN Lock -->
+        <div class="bg-cream border border-gold/25 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-semibold text-ink flex items-center gap-1.5">
+                <i data-lucide="key-round" class="w-4 h-4 text-burgundy"></i>
+                4-Digit Secret PIN Lock (Optional)
+              </p>
+              <p class="text-xs text-muted mt-0.5">Recipient enters your secret 4-digit code (like their birth date) to unlock.</p>
+            </div>
+            <label class="inline-flex items-center cursor-pointer shrink-0">
+              <input id="b-pin-toggle" type="checkbox" class="sr-only peer" />
+              <div class="w-11 h-6 bg-ink/20 rounded-full peer peer-checked:bg-burgundy relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+            </label>
+          </div>
+          <div id="b-pin-fields" class="hidden grid sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="b-pin-code" class="block text-[11px] font-semibold text-muted mb-1">4-Digit PIN</label>
+              <input id="b-pin-code" type="text" inputmode="numeric" maxlength="4" value="1402" placeholder="e.g. 1402" class="w-full bg-paper border border-ink/15 rounded-xl px-3 py-2 text-sm font-mono tracking-widest text-ink" />
+            </div>
+            <div>
+              <label for="b-pin-hint" class="block text-[11px] font-semibold text-muted mb-1">Hint for them</label>
+              <input id="b-pin-hint" type="text" maxlength="45" value="Your birthday date (DDMM)" placeholder="e.g. Our anniversary date" class="w-full bg-paper border border-ink/15 rounded-xl px-3 py-2 text-sm text-ink" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-cream border border-gold/25 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-ink flex items-center gap-1.5">
+              <i data-lucide="music" class="w-4 h-4 text-burgundy"></i>
+              Soft Music-Box Chime &amp; Sound Effects
+            </p>
+            <p class="text-xs text-muted mt-0.5">Gentle chimes on unwrap, door knocks, candle wish, and puzzle solve.</p>
+          </div>
+          <label class="inline-flex items-center cursor-pointer shrink-0">
+            <input id="b-sound-toggle" type="checkbox" checked class="sr-only peer" />
+            <div class="w-11 h-6 bg-ink/20 rounded-full peer peer-checked:bg-burgundy relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+        </div>
+
         <!-- 6E. Interactive Promise Coupons -->
         <div class="space-y-2.5">
           <label class="text-xs font-semibold text-ink uppercase tracking-wider block">3 Mini Promise Coupons (Tap-to-Redeem)</label>
@@ -1144,17 +1228,28 @@
       </div>
     </div>
 
-    <!-- Sticky Bottom Bar -->
-    <div class="fixed bottom-0 inset-x-0 z-30 bg-paper/95 backdrop-blur-md border-t border-gold/25 p-3.5">
-      <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
-        <div class="text-xs sm:text-sm">
-          <p class="font-bold text-ink">Watch it free first</p>
-          <p class="text-muted text-[11px] sm:text-xs">Pay ₹149 by UPI only when you love it</p>
         </div>
-        <button type="button" id="builder-bottom-preview-btn" class="bg-gradient-to-r from-burgundy to-rosewood hover:opacity-95 text-paper font-semibold text-sm px-6 py-3 rounded-xl shadow-glow transition-all flex items-center gap-2">
-          <span>Watch Free Preview</span>
-          <i data-lucide="sparkles" class="w-4 h-4"></i>
-        </button>
+
+        <!-- Clean Editorial Bottom Step Bar -->
+        <div class="sticky bottom-0 z-30 bg-white/95 backdrop-blur-md border-t border-ink/8 px-5 sm:px-10 py-4">
+          <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+            <button type="button" id="builder-prev-step-btn" class="hidden inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-muted hover:text-ink px-4 py-2.5 rounded-xl border border-ink/12 transition-colors">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Back</span>
+            </button>
+            <div id="builder-step-price-note" class="hidden sm:block text-xs text-muted">Free preview · ₹149 only if you love it</div>
+            <div class="flex items-center gap-2 ml-auto">
+              <button type="button" id="builder-next-step-btn" class="studio-accent-bg hover:opacity-90 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-md transition-all inline-flex items-center gap-2">
+                <span id="builder-next-step-label">Let's begin</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button type="button" id="builder-bottom-preview-btn" class="hidden bg-gradient-to-r from-burgundy to-rosewood hover:opacity-95 text-paper font-semibold text-sm px-6 py-3 rounded-xl shadow-glow transition-all inline-flex items-center gap-2">
+                <span>Watch Free Preview</span>
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1767,10 +1862,25 @@
           floatWa.classList.remove('hidden');
           window.scrollTo({ top: 0, behavior: 'instant' });
         } else if (viewName === 'builder') {
-          syncBuilderFromState();
-          builder.classList.remove('hidden');
-          floatWa.classList.add('hidden');
-          window.scrollTo({ top: 0, behavior: 'instant' });
+          const triggerTransition = typeof playOccasionTransition === 'function' && occasionId;
+          const revealBuilderNow = () => {
+            syncBuilderFromState();
+            if (typeof applyBuilderStudioTheme === 'function') applyBuilderStudioTheme();
+            if (typeof setBuilderStep === 'function') setBuilderStep(1);
+            home.classList.add('hidden');
+            header.classList.add('hidden');
+            preview.classList.add('hidden');
+            adminView.classList.add('hidden');
+            builder.classList.remove('hidden');
+            floatWa.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            if (window.lucide) lucide.createIcons();
+          };
+          if (triggerTransition) {
+            playOccasionTransition(state.occasion, revealBuilderNow);
+          } else {
+            revealBuilderNow();
+          }
         } else if (viewName === 'preview') {
           syncStateFromBuilder();
           startPreviewFlow();
@@ -2269,7 +2379,7 @@
 
       function renderBuilderOccasionExtra() {
         const meta = getOccasionMeta(state.occasion);
-        document.getElementById('builder-title').textContent = `${meta.title} Gift Builder`;
+        if (typeof updateBuilderStepHeader === 'function') updateBuilderStepHeader();
 
         const ageWrap = document.getElementById('b-age-wrap');
         const midWrap = document.getElementById('b-midnight-wrap');
@@ -2292,16 +2402,30 @@
         } else if (state.occasion === 'girlfriend') {
           wHead.textContent = '5 Love Note Cards (Inside Your Rooms)';
           wSub.textContent = 'She taps each card in the Room of Reasons to flip and read it.';
+          const gfLines = [
+            'I was thinking about you...',
+            'You are my favourite person',
+            'Did you know you make my day?',
+            'I made you something',
+            'Every day, it is you',
+            'Just because I love you'
+          ];
           extra.innerHTML = `
-            <div>
-              <label for="b-gf-mood" class="block text-xs font-semibold text-muted mb-1">Occasion Subtitle</label>
-              <select id="b-gf-mood" class="w-full bg-cream border border-ink/15 rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none">
-                <option value="Just because" ${state.gfMood === 'Just because' ? 'selected' : ''}>Just because</option>
-                <option value="I miss you" ${state.gfMood === 'I miss you' ? 'selected' : ''}>I miss you</option>
-                <option value="Girlfriend's Day" ${state.gfMood === "Girlfriend's Day" ? 'selected' : ''}>Girlfriend's Day</option>
-                <option value="Because you're my favourite person" ${state.gfMood === "Because you're my favourite person" ? 'selected' : ''}>Because you're my favourite person</option>
-              </select>
+            <div class="space-y-2.5 pt-1">
+              <label class="studio-label-pill inline-block text-[11px] font-semibold px-2 py-0.5 rounded">The first thing she sees</label>
+              <input id="b-gf-mood" type="text" value="${(state.gfMood || gfLines[0]).replace(/"/g, '&quot;')}" class="w-full bg-white border border-ink/15 rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${gfLines.map((line, i) => `<button type="button" data-gf-pick="${line}" class="gf-mood-pill text-left text-[11px] px-3 py-2 rounded-xl border ${state.gfMood === line ? 'border-pink-400 bg-pink-50 text-ink font-semibold' : 'border-ink/12 bg-white text-muted hover:border-pink-300'} transition-colors"><span class="opacity-50 mr-1">${i + 1}.</span>${line}</button>`).join('')}
+              </div>
             </div>`;
+          extra.querySelectorAll('.gf-mood-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.gfMood = btn.getAttribute('data-gf-pick');
+              const inp = document.getElementById('b-gf-mood');
+              if (inp) inp.value = state.gfMood;
+              renderBuilderOccasionExtra();
+            });
+          });
         } else if (state.occasion === 'bestfriend') {
           wHead.textContent = '5 Bestie Core Memories';
           wSub.textContent = 'Displayed inside the Museum of Friendship alongside the scratch-to-reveal photo.';
@@ -3946,6 +4070,264 @@
         setInterval(cycleLiveProof, 11000);
       }, 3500);
 
+
+      // =========================================================
+      // SIGNATURE TRANSITION LOADER & SPLIT-SCREEN EDITORIAL BUILDER
+      // =========================================================
+      const STUDIO_THEMES = {
+        birthday: {
+          bg: '#FCEAE1', accent: '#D96B43', pillBg: '#FDECE2', badge: 'Birthday',
+          title: "Who's the birthday star?", sub: "You're about to make someone's day unforgettable.",
+          cta1: "Let's begin", loader: 'heart', banner: '',
+          doodle: `<svg width="210" height="96" viewBox="0 0 240 110" fill="none" stroke="#D96B43" stroke-width="1.4" stroke-linecap="round" opacity="0.62">
+            <ellipse cx="48" cy="40" rx="14" ry="18"/><path d="M48 58 Q44 74 52 86"/>
+            <rect x="92" y="34" width="32" height="24" rx="3"/><path d="M108 34V58M92 44H124"/><path d="M108 34 C102 24, 96 28, 102 34 M108 34 C114 24, 120 28, 114 34"/>
+            <path d="M168 38 L172 28 L176 38 L186 42 L176 46 L172 56 L168 46 L158 42 Z"/>
+            <circle cx="206" cy="54" r="3"/>
+          </svg>`
+        },
+        girlfriend: {
+          bg: '#FCEAF0', accent: '#E05A84', pillBg: '#FCEAF0', badge: 'Girlfriend',
+          title: 'Make The Best GIFT She Will Remember Forever', sub: 'A private little museum of the two of you, on your phone.',
+          cta1: 'Start building', loader: 'heart', banner: 'girlfriend',
+          doodle: `<svg width="190" height="108" viewBox="0 0 220 120" fill="none">
+            <g transform="rotate(-7 110 64)">
+              <rect x="44" y="28" width="132" height="78" rx="8" fill="#FFFFFF" stroke="#E8B4C4" stroke-width="1.5"/>
+              <path d="M46 31 L110 72 L174 31" stroke="#E8B4C4" stroke-width="1.5"/>
+              <path d="M110 79 C110 79 101 73 101 68 C101 65 103.5 63 106 63 C107.8 63 109.2 64 110 65.5 C110.8 64 112.2 63 114 63 C116.5 63 119 65 119 68 C119 73 110 79 110 79Z" fill="#E05A84"/>
+            </g>
+            <circle cx="32" cy="40" r="4" fill="#F4A2B8"/><circle cx="192" cy="34" r="3.5" fill="#E05A84" opacity="0.5"/>
+          </svg>`
+        },
+        bestfriend: {
+          bg: '#E6F4EC', accent: '#1B6B4D', pillBg: '#E6F4EC', badge: 'Friendship',
+          title: 'Build your best friend a museum.', sub: "You're about to make someone's day unforgettable.",
+          cta1: 'Start building', loader: 'clover', banner: 'bestfriend',
+          doodle: `<svg width="140" height="96" viewBox="0 0 160 110" fill="none">
+            <circle cx="80" cy="40" r="14" fill="#2F7D57" opacity="0.22"/><circle cx="80" cy="68" r="14" fill="#2F7D57" opacity="0.22"/>
+            <circle cx="66" cy="54" r="14" fill="#2F7D57" opacity="0.22"/><circle cx="94" cy="54" r="14" fill="#2F7D57" opacity="0.22"/>
+            <circle cx="80" cy="54" r="7" fill="#D9A043"/>
+          </svg>`
+        },
+        anniversary: {
+          bg: '#F6EFE7', accent: '#9C7458', pillBg: '#F6EFE7', badge: 'Anniversary',
+          title: 'The two of you', sub: "A private page they'll open again on every anniversary.",
+          cta1: 'Begin', loader: 'heart', banner: '',
+          doodle: `<svg width="190" height="96" viewBox="0 0 220 110" fill="none" stroke="#9C7458" stroke-width="1.4" opacity="0.7">
+            <circle cx="96" cy="54" r="18"/><circle cx="122" cy="54" r="18"/>
+            <path d="M44 36 L47 28 L50 36 L58 39 L50 42 L47 50 L44 42 L36 39 Z"/>
+            <path d="M174 68 L176 62 L178 68 L184 70 L178 72 L176 78 L174 72 L168 70 Z"/>
+          </svg>`
+        },
+        proposal: {
+          bg: '#FCEBF1', accent: '#C83E6B', pillBg: '#FCEBF1', badge: 'Proposal',
+          title: 'Who is this for?', sub: 'Soft music, your photos, and one unforgettable question.',
+          cta1: 'Continue', loader: 'heart', banner: '',
+          doodle: `<svg width="190" height="96" viewBox="0 0 220 110" fill="none" stroke="#C83E6B" stroke-width="1.4" opacity="0.65">
+            <rect x="40" y="34" width="44" height="30" rx="4"/><path d="M40 36 L62 52 L84 36"/>
+            <path d="M138 66 C138 66 122 54 122 44 C122 39 126 35 131 35 C134 35 136.5 37 138 39.5 C139.5 37 142 35 145 35 C150 35 154 39 154 44 C154 54 138 66 138 66Z"/>
+            <path d="M156 42 Q178 30 192 48" stroke-dasharray="3 3"/>
+          </svg>`
+        },
+        apology: {
+          bg: '#EBF4FF', accent: '#2563EB', pillBg: '#EBF4FF', badge: 'Apology',
+          title: 'Say it honestly', sub: 'Sometimes the right words deserve a quiet space of their own.',
+          cta1: 'Continue', loader: 'heart', banner: '',
+          doodle: `<svg width="170" height="90" viewBox="0 0 200 100" fill="none" stroke="#2563EB" stroke-width="1.5" opacity="0.65">
+            <rect x="64" y="26" width="72" height="48" rx="6"/><path d="M64 30 L100 54 L136 30"/>
+          </svg>`
+        },
+        puzzle: {
+          bg: '#F3EEFA', accent: '#7C3AED', pillBg: '#F3EEFA', badge: 'Photo Puzzle',
+          title: 'Scramble a favourite photo', sub: 'They solve the 3×3 memory puzzle to reveal your hidden letter.',
+          cta1: 'Start building', loader: 'heart', banner: '',
+          doodle: `<svg width="130" height="90" viewBox="0 0 140 100" fill="none" stroke="#7C3AED" stroke-width="1.4" opacity="0.6">
+            <rect x="36" y="16" width="20" height="20" rx="3"/><rect x="60" y="16" width="20" height="20" rx="3"/><rect x="84" y="16" width="20" height="20" rx="3"/>
+            <rect x="36" y="40" width="20" height="20" rx="3"/><rect x="62" y="38" width="20" height="20" rx="3" transform="rotate(8 72 48)"/><rect x="84" y="40" width="20" height="20" rx="3"/>
+            <rect x="36" y="64" width="20" height="20" rx="3"/><rect x="60" y="64" width="20" height="20" rx="3"/><rect x="84" y="64" width="20" height="20" rx="3"/>
+          </svg>`
+        },
+        rakhi: {
+          bg: '#FDF1E2', accent: '#C2522B', pillBg: '#FDF1E2', badge: 'Raksha Bandhan',
+          title: 'Light up childhood memories', sub: 'An unlit diya to tap, Polaroids from growing up, and a warm note.',
+          cta1: "Let's begin", loader: 'heart', banner: '',
+          doodle: `<svg width="140" height="90" viewBox="0 0 160 100" fill="none" stroke="#C2522B" stroke-width="1.5" opacity="0.7">
+            <path d="M80 18 C80 18 89 30 89 37 C89 42 85 46 80 46 C75 46 71 42 71 37 C71 30 80 18 80 18Z" fill="#FF9F1C" fill-opacity="0.35"/>
+            <path d="M48 56 C48 72 62 82 80 82 C98 82 112 72 112 56 Z"/>
+          </svg>`
+        }
+      };
+
+      const STEP_HEADINGS = {
+        2: { title: 'Add your favourite photos', sub: 'Upload 1 to 6 photos — compressed automatically for instant loading.' },
+        3: { title: 'Wishes & little reasons', sub: 'Short lines that pop out of balloons, cards, or timeline chapters.' },
+        4: { title: 'Write your letter', sub: 'Pick a preset or pour your heart out in your own words.' },
+        5: { title: 'Record a voice note', sub: 'Optional 30-second voice message that plays inside the opened letter.' },
+        6: { title: 'Magic extras & scratch card', sub: 'Pick an animated GIF/sticker, theme, music, golden scratch card & coupons.' }
+      };
+
+      let currentBuilderStep = 1;
+
+      function applyBuilderStudioTheme() {
+        const theme = STUDIO_THEMES[state.occasion] || STUDIO_THEMES.birthday;
+        const vb = document.getElementById('view-builder');
+        if (vb) {
+          vb.style.setProperty('--studio-accent', theme.accent);
+          vb.style.setProperty('--studio-pill-bg', theme.pillBg);
+        }
+        const sb = document.getElementById('builder-sidebar');
+        if (sb) sb.style.background = theme.bg;
+        const badge = document.getElementById('builder-occ-badge');
+        if (badge) badge.textContent = theme.badge;
+        const doodle = document.getElementById('builder-sidebar-doodle');
+        if (doodle) doodle.innerHTML = theme.doodle;
+        const bannerEl = document.getElementById('builder-step1-banner');
+        if (bannerEl) {
+          if (theme.banner === 'bestfriend') {
+            bannerEl.className = 'inline-block bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold px-3 py-1 rounded-full';
+            bannerEl.textContent = 'No occasion needed — send it any day';
+          } else {
+            bannerEl.className = 'hidden';
+            bannerEl.textContent = '';
+          }
+        }
+        updateBuilderStepHeader();
+      }
+
+      function updateBuilderStepHeader() {
+        const theme = STUDIO_THEMES[state.occasion] || STUDIO_THEMES.birthday;
+        const big = document.getElementById('builder-step-big');
+        const title = document.getElementById('builder-title');
+        const sub = document.getElementById('builder-subtitle');
+        if (big) big.textContent = '0' + currentBuilderStep;
+        if (currentBuilderStep === 1) {
+          if (title) title.textContent = theme.title;
+          if (sub) sub.textContent = theme.sub;
+        } else {
+          const meta = STEP_HEADINGS[currentBuilderStep];
+          if (title && meta) title.textContent = meta.title;
+          if (sub && meta) sub.textContent = meta.sub;
+        }
+      }
+
+      function setBuilderStep(stepNum) {
+        currentBuilderStep = Math.max(1, Math.min(6, Number(stepNum) || 1));
+        document.querySelectorAll('.builder-step-panel').forEach(p => {
+          p.classList.toggle('hidden', Number(p.getAttribute('data-builder-step')) !== currentBuilderStep);
+        });
+        document.querySelectorAll('.builder-step-nav-btn').forEach(btn => {
+          btn.classList.toggle('is-current', Number(btn.getAttribute('data-go-step')) === currentBuilderStep);
+        });
+        document.querySelectorAll('.builder-step-dot').forEach(dot => {
+          const n = Number(dot.getAttribute('data-go-step'));
+          dot.classList.toggle('bg-burgundy', n <= currentBuilderStep);
+          dot.classList.toggle('bg-ink/15', n > currentBuilderStep);
+        });
+        const prevBtn = document.getElementById('builder-prev-step-btn');
+        const nextBtn = document.getElementById('builder-next-step-btn');
+        const nextLbl = document.getElementById('builder-next-step-label');
+        const finalBtn = document.getElementById('builder-bottom-preview-btn');
+        const priceNote = document.getElementById('builder-step-price-note');
+        const theme = STUDIO_THEMES[state.occasion] || STUDIO_THEMES.birthday;
+
+        if (prevBtn) prevBtn.classList.toggle('hidden', currentBuilderStep === 1);
+        if (priceNote) priceNote.classList.toggle('hidden', currentBuilderStep > 1);
+        if (currentBuilderStep === 6) {
+          if (nextBtn) nextBtn.classList.add('hidden');
+          if (finalBtn) finalBtn.classList.remove('hidden');
+        } else {
+          if (nextBtn) nextBtn.classList.remove('hidden');
+          if (finalBtn) finalBtn.classList.add('hidden');
+          if (nextLbl) nextLbl.textContent = currentBuilderStep === 1 ? (theme.cta1 || "Let's begin") : 'Continue';
+        }
+        updateBuilderStepHeader();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-go-step]').forEach(btn => {
+        btn.addEventListener('click', () => setBuilderStep(btn.getAttribute('data-go-step')));
+      });
+      const bPrevBtn = document.getElementById('builder-prev-step-btn');
+      if (bPrevBtn) bPrevBtn.addEventListener('click', () => setBuilderStep(currentBuilderStep - 1));
+      const bNextBtn = document.getElementById('builder-next-step-btn');
+      if (bNextBtn) bNextBtn.addEventListener('click', () => {
+        syncStateFromBuilder();
+        setBuilderStep(currentBuilderStep + 1);
+        playTone([587], 0.08, 'sine', 0.05);
+      });
+
+      function playOccasionTransition(occId, onMidpoint) {
+        const overlay = document.getElementById('occasion-transition-overlay');
+        const bgEl = document.getElementById('occasion-transition-bg');
+        const pathEl = document.getElementById('trans-heart-path');
+        if (!overlay) { if (onMidpoint) onMidpoint(); return; }
+        const theme = STUDIO_THEMES[occId] || STUDIO_THEMES.birthday;
+        const heartWrap = document.getElementById('trans-heart-wrap');
+        const cloverWrap = document.getElementById('trans-clover-wrap');
+
+        if (bgEl) bgEl.style.background = theme.bg;
+        if (pathEl) pathEl.setAttribute('stroke', theme.accent || '#D94A5A');
+
+        overlay.classList.remove('trans-hidden', 'bg-dissolved');
+        heartWrap.classList.remove('play-draw', 'hidden');
+        cloverWrap.classList.remove('play-clover', 'hidden');
+        if (pathEl) {
+          pathEl.style.animation = 'none';
+          void pathEl.getBoundingClientRect();
+          pathEl.style.animation = '';
+        }
+        if (theme.loader === 'clover') {
+          heartWrap.classList.add('hidden');
+          cloverWrap.style.animation = 'none';
+          void cloverWrap.offsetWidth;
+          cloverWrap.style.animation = '';
+          cloverWrap.classList.add('play-clover');
+        } else {
+          cloverWrap.classList.add('hidden');
+          void heartWrap.offsetWidth;
+          heartWrap.classList.add('play-draw');
+        }
+
+        // Stage 1 (780ms): Mount split-screen builder underneath & dissolve pastel backdrop while heart-line floats across center (Exact 00:06!)
+        setTimeout(() => {
+          if (onMidpoint) onMidpoint();
+          overlay.classList.add('bg-dissolved');
+        }, 780);
+        // Stage 2 (1160ms): Gently fade out the drawn heart-ribbon line
+        setTimeout(() => {
+          overlay.classList.add('trans-hidden');
+        }, 1160);
+      }
+
+      // Safe Phone Back-Button History Support (works in Canvas & Render!)
+      let isHandlingPopstate = false;
+      const origShowView = showView;
+      showView = function (viewName, occasionId) {
+        if (!isHandlingPopstate && window.history && window.history.pushState) {
+          try {
+            const targetHash = viewName === 'builder' ? ('#' + (occasionId || state.occasion)) : (viewName === 'home' ? '#home' : '#' + viewName);
+            if (window.location.hash !== targetHash) {
+              window.history.pushState({ view: viewName, occasion: occasionId || state.occasion }, '', targetHash);
+            }
+          } catch (e) {}
+        }
+        return origShowView(viewName, occasionId);
+      };
+      window.addEventListener('popstate', () => {
+        isHandlingPopstate = true;
+        const h = (window.location.hash || '').replace('#', '');
+        if (!h || h === 'home') {
+          origShowView('home');
+        } else if (OCCASIONS.some(o => o.id === h)) {
+          origShowView('builder', h);
+        } else if (h === 'admin') {
+          origShowView('admin');
+        } else {
+          origShowView('home');
+        }
+        isHandlingPopstate = false;
+      });
+
       // Bootstrap
       renderOccasions();
       renderFaqPills();
@@ -3960,6 +4342,28 @@
     <div class="min-w-0">
       <p id="live-proof-text" class="text-xs font-semibold text-ink leading-snug truncate">Riya from Pune created a Birthday Gift</p>
       <p id="live-proof-time" class="text-[10px] text-muted">2 mins ago · Verified HeartlyGift</p>
+    </div>
+  </div>
+  <!-- Signature 2-Stage Occasion Transition Loader (Exact Frame 00:04-00:06 Reveal) -->
+  <div id="occasion-transition-overlay" class="trans-hidden" style="background:transparent;">
+    <div id="occasion-transition-bg" style="background:#FCEAE1;"></div>
+    <div id="occasion-transition-art" class="flex flex-col items-center justify-center">
+      <div id="trans-heart-wrap" class="w-72 sm:w-96 flex flex-col items-center">
+        <svg viewBox="0 0 320 90" fill="none" class="w-full h-auto overflow-visible">
+          <path id="trans-heart-path" class="heart-ribbon-path"
+            d="M12 52 C52 56, 94 40, 128 48 C144 52, 152 46, 156 36 C160 22, 146 14, 140 24 C135 33, 149 48, 160 55 C171 48, 185 33, 180 24 C174 14, 160 22, 164 36 C168 46, 176 52, 192 48 C226 40, 268 56, 308 49"
+            stroke="#D94A5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div id="trans-clover-wrap" class="hidden">
+        <svg width="62" height="62" viewBox="0 0 64 64" fill="none" class="clover-svg">
+          <circle cx="32" cy="18" r="11" fill="#2F7D57" />
+          <circle cx="32" cy="46" r="11" fill="#2F7D57" />
+          <circle cx="18" cy="32" r="11" fill="#3C996B" />
+          <circle cx="46" cy="32" r="11" fill="#3C996B" />
+          <circle cx="32" cy="32" r="7" fill="#E5A952" />
+        </svg>
+      </div>
     </div>
   </div>
 </body>
