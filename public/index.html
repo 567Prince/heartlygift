@@ -886,6 +886,84 @@
       transform: translateY(-1px);
     }
 
+  
+    /* =========================================================
+       BRANDED PAYMENT RECEIPT / ORDER CONFIRMATION CARD
+       ========================================================= */
+    @keyframes receiptPopIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes receiptStampSlam {
+      0% { opacity: 0; transform: scale(1.7) rotate(-14deg); }
+      70% { opacity: 1; transform: scale(0.95) rotate(-5deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+    }
+    .receipt-card-anim {
+      animation: receiptPopIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .receipt-stamp-anim {
+      animation: receiptStampSlam 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+    .receipt-divider {
+      position: relative;
+      border-top: 1.5px dashed rgba(28, 24, 41, 0.16);
+    }
+    .receipt-divider::before,
+    .receipt-divider::after {
+      content: '';
+      position: absolute;
+      top: -9px;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #FFFBF7;
+      border: 1px solid rgba(233, 30, 99, 0.2);
+    }
+    .receipt-divider::before { left: -24px; }
+    .receipt-divider::after { right: -24px; }
+
+  
+    /* =========================================================
+       PROFESSIONAL FINTECH CHECKOUT MODAL ANIMATIONS
+       ========================================================= */
+    @keyframes checkoutSheetIn {
+      0% { opacity: 0; transform: translateY(28px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes payShimmer {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(260%) skewX(-18deg); }
+    }
+    .checkout-sheet-anim {
+      animation: checkoutSheetIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .pay-cta-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .pay-cta-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: payShimmer 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .upi-opt-btn {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .upi-opt-btn.upi-selected {
+      border-color: #E91E63 !important;
+      background: #FFF0F5 !important;
+      color: #1C1829 !important;
+      box-shadow: 0 8px 18px -10px rgba(233, 30, 99, 0.5);
+      transform: translateY(-1px);
+    }
+
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
@@ -2367,74 +2445,230 @@
     </div>
   </section>
 
-  <div id="modal-checkout" class="hidden fixed inset-0 z-50 bg-ink/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-paper text-ink rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold/35 relative max-h-[90vh] overflow-y-auto">
-      <button type="button" id="close-checkout-btn" class="absolute top-4 right-4 p-2 rounded-full text-muted hover:bg-linen" aria-label="Close checkout">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-
-      <div id="checkout-step-pay" class="space-y-5">
-        <div>
-          <span class="text-xs uppercase tracking-[0.18em] text-burgundy font-semibold">HeartlyGift Checkout</span>
-          <h3 class="font-serif text-2xl font-bold mt-1">Unlock your private gift link</h3>
-        </div>
-
-        <div class="bg-cream border border-gold/25 rounded-2xl p-4 space-y-2 text-sm">
-          <div class="flex justify-between">
-            <span class="text-muted"><span id="co-occasion-name">Birthday</span> Gift for <strong id="co-recipient" class="text-ink">Ananya</strong></span>
-            <span class="font-bold text-ink">₹149</span>
-          </div>
-          <div class="flex justify-between text-xs text-muted">
-            <span>Link validity (90 days)</span>
-            <span id="co-expiry-date">Until Mar 2027</span>
-          </div>
-          <div class="flex justify-between text-xs text-muted border-t border-ink/10 pt-2">
-            <span>Total (One-time UPI · No subscription)</span>
-            <span class="text-base font-bold text-burgundy">₹149</span>
+  <div id="modal-checkout" class="hidden fixed inset-0 z-50 bg-[#1C1829]/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="checkout-modal-card" class="checkout-sheet-anim bg-[#FFF9FB] text-[#1C1829] rounded-t-3xl sm:rounded-3xl max-w-md w-full shadow-2xl border border-pink-200/70 relative max-h-[92vh] overflow-y-auto overflow-x-hidden">
+      <!-- Top Branded Secure Header Band -->
+      <div class="px-5 py-4 flex items-center justify-between gap-3 sticky top-0 z-20" style="background: linear-gradient(135deg, #1C1829 0%, #3A1730 100%);">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-sm" style="background:#E91E63;">
+            <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+          </span>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif text-base font-bold text-white leading-none">Heartly<span style="color:#FF7AA8;">Gift</span></span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">
+                <i data-lucide="shield-check" class="w-2.5 h-2.5"></i>
+                <span>Secure</span>
+              </span>
+            </div>
+            <p class="text-[11px] text-white/70 mt-0.5">Instant Digital Unlock · Razorpay Checkout</p>
           </div>
         </div>
-
-        <div class="space-y-2">
-          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Choose UPI App</p>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" class="upi-opt-btn border-2 border-burgundy bg-blush/60 rounded-xl py-2.5 text-xs font-semibold text-ink" data-upi="GPay">GPay</button>
-            <button type="button" class="upi-opt-btn border border-ink/15 bg-cream/60 rounded-xl py-2.5 text-xs font-semibold text-ink" data-upi="PhonePe">PhonePe</button>
-            <button type="button" class="upi-opt-btn border border-ink/15 bg-cream/60 rounded-xl py-2.5 text-xs font-semibold text-ink" data-upi="Paytm">Paytm</button>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <label for="co-whatsapp" class="block text-xs font-semibold text-muted">WhatsApp number (optional — for link backup)</label>
-          <input id="co-whatsapp" type="tel" placeholder="+91 98765 43210" class="w-full bg-cream border border-ink/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/30" />
-        </div>
-
-        <button type="button" id="simulate-upi-pay-btn" class="w-full bg-gradient-to-r from-burgundy to-rosewood hover:opacity-95 text-paper font-semibold py-3.5 rounded-xl shadow-glow transition-all flex items-center justify-center gap-2">
-          <i data-lucide="lock" class="w-4 h-4"></i>
-          <span>Pay ₹149 via <span id="selected-upi-label">GPay</span></span>
+        <button type="button" id="close-checkout-btn" class="p-2 rounded-full text-white/75 hover:text-white hover:bg-white/10 transition-colors" aria-label="Close checkout">
+          <i data-lucide="x" class="w-5 h-5"></i>
         </button>
-        <p class="text-[11px] text-center text-muted">Need help? WhatsApp <a href="https://wa.me/919153237383" target="_blank" rel="noopener noreferrer" class="underline text-burgundy">+91 91532 37383</a></p>
       </div>
 
-      <div id="checkout-step-done" class="hidden text-center space-y-5 py-2">
-        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
-          <i data-lucide="check" class="w-7 h-7"></i>
-        </div>
-        <div>
-          <h3 class="font-serif text-2xl font-bold text-ink">Your gift link is live!</h3>
-          <p class="text-sm text-muted mt-1">Payment confirmed (₹149). Active for 90 days.</p>
+      <div class="p-5 sm:p-6">
+      <div id="checkout-step-pay" class="space-y-4">
+        <!-- Order Summary Card -->
+        <div class="bg-white border border-pink-200/80 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1" style="background:#FFF0F5; color:#E91E63;">One-Time Payment</span>
+              <h3 class="font-serif text-lg font-bold text-[#1C1829] leading-snug"><span id="co-occasion-name">Birthday</span> Gift for <span id="co-recipient" style="color:#E91E63;">Ananya</span></h3>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-serif text-2xl font-bold text-[#1C1829] leading-none">₹149</p>
+              <p class="text-[10px] text-emerald-700 font-semibold mt-1">All inclusive</p>
+            </div>
+          </div>
+
+          <div class="pt-2.5 border-t border-pink-100 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between text-[#1C1829]/70">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Private shareable link (90 days)</span>
+              <span id="co-expiry-date" class="font-semibold text-[#1C1829]">Until Mar 2027</span>
+            </div>
+            <div class="flex items-center justify-between text-[#1C1829]/70">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Instant delivery + Official receipt</span>
+              <span class="font-bold text-emerald-700">FREE</span>
+            </div>
+          </div>
         </div>
 
-        <div class="bg-cream border border-ink/15 rounded-xl p-3 flex items-center justify-between gap-2">
-          <code id="generated-gift-link" class="text-xs font-semibold text-ink truncate">https://heartlygift.in/g/ananya-7x9k</code>
+        <!-- Preferred Payment Method Selector -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#1C1829]/65">Preferred UPI / Method</p>
+            <span class="text-[10px] font-semibold text-emerald-700">0% Extra Fee</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <!-- Google Pay (GPay) Official 4-Color Logo -->
+            <button type="button" class="upi-opt-btn upi-selected border-2 border-[#E91E63] bg-[#FFF0F5] rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5" data-upi="GPay">
+              <svg viewBox="0 0 48 48" class="w-7 h-7" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+                <path fill="#4285F4" d="M35.5 24.3c0-.8-.1-1.6-.2-2.3H24v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                <path fill="#34A853" d="M24 36c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5h-4v3.1C15.3 33.4 19.3 36 24 36z"/>
+                <path fill="#FBBC05" d="M17.3 26.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3v-3.1h-4c-.8 1.6-1.3 3.4-1.3 5.4s.5 3.8 1.3 5.4l4-3.1z"/>
+                <path fill="#EA4335" d="M24 16.7c1.8 0 3.3.6 4.6 1.8l3.4-3.4C29.9 13.1 27.2 12 24 12c-4.7 0-8.7 2.6-10.7 6.6l4 3.1c.9-2.9 3.6-5 6.7-5z"/>
+              </svg>
+              <span class="block text-[11px] font-bold text-[#1C1829] leading-none">GPay</span>
+            </button>
+
+            <!-- PhonePe Official Purple Emblem -->
+            <button type="button" class="upi-opt-btn border border-pink-200/80 bg-white hover:border-pink-300 rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5" data-upi="PhonePe">
+              <svg viewBox="0 0 48 48" class="w-7 h-7" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" fill="#5F259F"/>
+                <text x="24" y="31.5" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans Devanagari, system-ui, sans-serif" font-weight="800" font-size="22">पे</text>
+              </svg>
+              <span class="block text-[11px] font-bold text-[#1C1829] leading-none">PhonePe</span>
+            </button>
+
+            <!-- Paytm Official Navy + Cyan Wordmark -->
+            <button type="button" class="upi-opt-btn border border-pink-200/80 bg-white hover:border-pink-300 rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5" data-upi="Paytm">
+              <svg viewBox="0 0 68 32" class="w-11 h-7" aria-hidden="true">
+                <rect x="1" y="3" width="66" height="26" rx="7" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+                <text x="34" y="20.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="14.5" letter-spacing="-0.4">
+                  <tspan fill="#002970">Pay</tspan><tspan fill="#00BAF2">tm</tspan>
+                </text>
+              </svg>
+              <span class="block text-[11px] font-bold text-[#1C1829] leading-none">Paytm</span>
+            </button>
+
+            <!-- UPI Official Tri-Color Chevron Emblem -->
+            <button type="button" class="upi-opt-btn border border-pink-200/80 bg-white hover:border-pink-300 rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5" data-upi="UPI / Card">
+              <svg viewBox="0 0 64 32" class="w-11 h-7" aria-hidden="true">
+                <rect x="1" y="3" width="62" height="26" rx="7" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+                <text x="24" y="21" text-anchor="middle" fill="#374151" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-style="italic" font-size="13.5">UPI</text>
+                <polygon points="41,9 48,16 41,23 44.5,16" fill="#FF7722"/>
+                <polygon points="46.5,9 53.5,16 46.5,23 50,16" fill="#138808"/>
+              </svg>
+              <span class="block text-[11px] font-bold text-[#1C1829] leading-none">All UPI</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- WhatsApp Number for Backup & Auto-Prefill -->
+        <div class="space-y-1.5">
+          <label for="co-whatsapp" class="block text-[11px] font-bold uppercase tracking-wider text-[#1C1829]/65">WhatsApp Number <span class="font-normal normal-case text-[#1C1829]/45">(optional — for link backup)</span></label>
+          <div class="flex items-center bg-white border border-pink-200/90 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-[#E91E63]/30 focus-within:border-[#E91E63]">
+            <span class="px-3 py-2.5 text-xs font-bold text-[#1C1829]/70 bg-[#FFF5F8] border-r border-pink-100 select-none">+91</span>
+            <input id="co-whatsapp" type="tel" inputmode="numeric" maxlength="14" placeholder="98765 43210" class="w-full bg-white px-3 py-2.5 text-sm font-medium text-[#1C1829] focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Primary Shimmer Pay CTA -->
+        <button type="button" id="simulate-upi-pay-btn" class="pay-cta-btn w-full text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-sm" style="background: linear-gradient(135deg, #E91E63 0%, #C2185B 100%); box-shadow: 0 12px 26px -10px rgba(233, 30, 99, 0.7);">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+          <span id="pay-cta-text">Pay ₹149 Securely via <span id="selected-upi-label">GPay</span></span>
+        </button>
+
+        <!-- Fintech Security Trust Strip -->
+        <div class="pt-1 space-y-2">
+          <div class="flex items-center justify-center flex-wrap gap-x-4 gap-y-1 text-[10px] font-semibold text-[#1C1829]/60">
+            <span class="inline-flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i> Secured by Razorpay</span>
+            <span class="inline-flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 text-[#E91E63]"></i> 256-bit SSL</span>
+            <span class="inline-flex items-center gap-1"><i data-lucide="zap" class="w-3 h-3 text-amber-500"></i> Instant Link</span>
+          </div>
+          <p class="text-[11px] text-center text-[#1C1829]/55">Need help? WhatsApp <a href="https://wa.me/919153237383" target="_blank" rel="noopener noreferrer" class="font-semibold underline" style="color:#E91E63;">+91 91532 37383</a></p>
+        </div>
+      </div>
+
+      <div id="checkout-step-done" class="hidden space-y-4 py-1">
+        <!-- Verified Header -->
+        <div class="text-center space-y-1.5">
+          <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center ring-4 ring-emerald-50">
+            <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none">
+              <path d="M9 18.5L15 24.5L27 12" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="policy-svg-draw"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1C1829]">Payment Confirmed!</h3>
+          <p class="text-xs text-muted">Your private gift link is live for 90 days.</p>
+        </div>
+
+        <!-- Authentic Printed Thermal Paper Receipt -->
+        <div id="branded-order-receipt" class="receipt-card-anim relative mx-auto text-left drop-shadow-md">
+          <!-- Top Zig-Zag Torn Paper Edge -->
+          <svg viewBox="0 0 360 12" class="w-full h-3 block" preserveAspectRatio="none" aria-hidden="true">
+            <polygon fill="#FAF7F0" points="0,12 10,0 20,12 30,0 40,12 50,0 60,12 70,0 80,12 90,0 100,12 110,0 120,12 130,0 140,12 150,0 160,12 170,0 180,12 190,0 200,12 210,0 220,12 230,0 240,12 250,0 260,12 270,0 280,12 290,0 300,12 310,0 320,12 330,0 340,12 350,0 360,12"/>
+          </svg>
+
+          <!-- Thermal Paper Body -->
+          <div class="px-4 py-3.5 font-mono text-[#1E1B24] relative overflow-hidden border-x border-stone-200/70" style="background: repeating-linear-gradient(0deg, #FAF7F0 0px, #FAF7F0 2px, #F7F3EA 3px);">
+            <!-- Tilted Ink Rubber Stamp -->
+            <div class="receipt-stamp-anim pointer-events-none absolute right-3 top-14 border-2 border-emerald-600/80 text-emerald-700 px-2 py-0.5 rounded text-[9px] font-extrabold tracking-widest uppercase bg-emerald-50/60" style="transform: rotate(-10deg);">
+              ✓ PAID · UPI
+            </div>
+
+            <!-- Printed Store Header -->
+            <div class="text-center pb-2.5 border-b border-dashed border-stone-400/70">
+              <p class="text-sm font-extrabold tracking-[0.16em] text-[#1C1829]">★ HEARTLYGIFT ★</p>
+              <p class="text-[9.5px] tracking-wider text-stone-500 uppercase mt-0.5">Official Digital Payment Receipt</p>
+              <p class="text-[9px] text-stone-500">heartlygift-myl7.onrender.com · +91 91532 37383</p>
+            </div>
+
+            <!-- Order Metadata Lines -->
+            <div class="py-2.5 space-y-1 text-[10.5px] border-b border-dashed border-stone-400/70">
+              <div class="flex justify-between gap-2"><span class="text-stone-500">ORDER ID:</span><span id="rcpt-order-id" class="font-bold text-right truncate">HG-2026-0001</span></div>
+              <div class="flex justify-between gap-2"><span class="text-stone-500">DATE:</span><span id="rcpt-date" class="font-semibold text-right">20 Dec 2026</span></div>
+              <div class="flex justify-between gap-2"><span class="text-stone-500">GIFT FOR:</span><span id="rcpt-recipient" class="font-bold text-right truncate">Ananya · Birthday</span></div>
+              <div class="flex justify-between gap-2"><span class="text-stone-500">PAID VIA:</span><span id="rcpt-upi" class="font-semibold text-right">GPay UPI</span></div>
+              <div class="flex justify-between gap-2"><span class="text-stone-500">TXN REF:</span><span id="rcpt-pay-ref" class="text-[9.5px] text-right truncate">pay_verified</span></div>
+              <div class="flex justify-between gap-2"><span class="text-stone-500">VALID TILL:</span><span id="rcpt-expiry" class="font-bold text-emerald-700 text-right">20 Mar 2027</span></div>
+            </div>
+
+            <!-- Itemized Lines -->
+            <div class="py-2.5 space-y-1 text-[10.5px] border-b border-dashed border-stone-400/70">
+              <div class="flex justify-between text-[9.5px] font-bold text-stone-500 uppercase pb-0.5">
+                <span>ITEM</span>
+                <span>AMOUNT</span>
+              </div>
+              <div class="flex justify-between"><span>1x Interactive Gift Link</span><span class="font-semibold">₹149.00</span></div>
+              <div class="flex justify-between"><span>1x 90-Day Cloud Hosting</span><span class="text-emerald-700 font-semibold">₹0.00</span></div>
+              <div class="flex justify-between"><span>1x Digital Delivery</span><span class="text-emerald-700 font-semibold">FREE</span></div>
+            </div>
+
+            <!-- Bold Total -->
+            <div class="pt-2.5 pb-2 flex items-center justify-between border-b-2 border-double border-stone-500/70">
+              <span class="text-xs font-extrabold tracking-wider">TOTAL PAID</span>
+              <span class="text-base font-extrabold text-[#1C1829]">₹149.00</span>
+            </div>
+
+            <!-- Printed Barcode & Thank You -->
+            <div class="pt-2.5 text-center">
+              <div class="mx-auto h-7 w-48 opacity-85" style="background: repeating-linear-gradient(90deg, #1E1B24 0px, #1E1B24 2px, transparent 2px, transparent 4px, #1E1B24 4px, #1E1B24 5px, transparent 5px, transparent 8px, #1E1B24 8px, #1E1B24 11px, transparent 11px, transparent 13px);"></div>
+              <p class="text-[9px] tracking-[0.2em] text-stone-500 uppercase mt-1.5">THANK YOU FOR GIFTING WITH HEART ♥</p>
+            </div>
+          </div>
+
+          <!-- Bottom Zig-Zag Torn Paper Edge -->
+          <svg viewBox="0 0 360 12" class="w-full h-3 block" preserveAspectRatio="none" aria-hidden="true">
+            <polygon fill="#FAF7F0" points="0,0 10,12 20,0 30,12 40,0 50,12 60,0 70,12 80,0 90,12 100,0 110,12 120,0 130,12 140,0 150,12 160,0 170,12 180,0 190,12 200,0 210,12 220,0 230,12 240,0 250,12 260,0 270,12 280,0 290,12 300,0 310,12 320,0 330,12 340,0 350,12 360,0"/>
+          </svg>
+        </div>
+
+        <!-- Copyable Live Gift Link -->
+        <div class="bg-cream border border-ink/15 rounded-xl p-2.5 flex items-center justify-between gap-2">
+          <code id="generated-gift-link" class="text-[11px] font-semibold text-ink truncate">https://heartlygift.in/g/ananya-7x9k</code>
           <button type="button" id="copy-gift-link-btn" class="shrink-0 bg-ink text-paper text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-burgundy transition-colors">Copy</button>
         </div>
 
-        <a id="whatsapp-share-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 text-sm">
-          <i data-lucide="send" class="w-4 h-4"></i>
-          <span>Share on WhatsApp</span>
-        </a>
+        <!-- Primary Actions: Share on WhatsApp + Download Receipt PNG -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a id="whatsapp-share-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 text-xs sm:text-sm">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Share on WhatsApp</span>
+          </a>
+          <button type="button" id="download-receipt-btn" class="bg-[#1C1829] hover:bg-[#341931] text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 text-xs sm:text-sm">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Paper Receipt</span>
+          </button>
+        </div>
 
-        <button type="button" id="done-back-home-btn" class="text-xs font-medium text-muted hover:text-ink underline underline-offset-4">Back to HeartlyGift home</button>
+        <div class="text-center pt-1">
+          <button type="button" id="done-back-home-btn" class="text-xs font-medium text-muted hover:text-ink underline underline-offset-4">Back to HeartlyGift home</button>
+        </div>
+      </div>
       </div>
     </div>
   </div>
@@ -4424,6 +4658,8 @@
         document.getElementById('co-expiry-date').textContent = 'Until ' + expiry.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
         document.getElementById('checkout-step-pay').classList.remove('hidden');
         document.getElementById('checkout-step-done').classList.add('hidden');
+        const card = document.getElementById('checkout-modal-card');
+        if (card) { card.classList.remove('checkout-sheet-anim'); void card.offsetWidth; card.classList.add('checkout-sheet-anim'); }
         document.getElementById('modal-checkout').classList.remove('hidden');
         if (window.lucide) lucide.createIcons();
       }
@@ -4435,18 +4671,61 @@
       document.querySelectorAll('.upi-opt-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.selectedUpi = btn.getAttribute('data-upi');
-          document.getElementById('selected-upi-label').textContent = state.selectedUpi;
+          const lbl = document.getElementById('selected-upi-label');
+          if (lbl) lbl.textContent = state.selectedUpi;
           document.querySelectorAll('.upi-opt-btn').forEach(b => {
-            b.classList.remove('border-2', 'border-burgundy', 'bg-blush/60');
-            b.classList.add('border', 'border-ink/15', 'bg-cream/60');
+            b.classList.remove('upi-selected', 'border-2', 'border-[#E91E63]', 'bg-[#FFF0F5]');
+            b.classList.add('border', 'border-pink-200/80', 'bg-white');
           });
-          btn.classList.remove('border', 'border-ink/15', 'bg-cream/60');
-          btn.classList.add('border-2', 'border-burgundy', 'bg-blush/60');
+          btn.classList.remove('border', 'border-pink-200/80', 'bg-white');
+          btn.classList.add('upi-selected', 'border-2', 'border-[#E91E63]', 'bg-[#FFF0F5]');
         });
       });
 
-      function showUnlockedSuccess(shareUrl) {
+      // Allow tapping outside backdrop to close checkout (only on Pay step)
+      document.getElementById('modal-checkout').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-checkout' && !document.getElementById('checkout-step-pay').classList.contains('hidden')) {
+          document.getElementById('modal-checkout').classList.add('hidden');
+        }
+      });
+
+      let latestReceiptData = null;
+
+      function showUnlockedSuccess(shareUrl, metaInfo) {
         const meta = getOccasionMeta(state.occasion);
+        const now = new Date();
+        const expiry = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
+        const info = metaInfo || {};
+        const randNum = Math.floor(1000 + Math.random() * 9000);
+        const orderId = info.orderId || ('HG-' + now.getFullYear() + '-' + randNum);
+        const paymentRef = info.paymentId || ('UPI-' + (state.selectedUpi || 'GPay').toUpperCase() + '-' + Math.random().toString(36).slice(2, 8).toUpperCase());
+        const dateStr = now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+        const expiryStr = expiry.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        const upiLabel = (state.selectedUpi || 'GPay') + ' UPI';
+
+        latestReceiptData = {
+          orderId,
+          paymentRef,
+          dateStr,
+          expiryStr,
+          upiLabel,
+          recipient: state.recipient || 'Special Someone',
+          sender: state.sender || 'You',
+          occasionTitle: meta.title,
+          shareUrl,
+          amount: '₹149.00'
+        };
+
+        try { localStorage.setItem('heartlygift_last_receipt', JSON.stringify(latestReceiptData)); } catch (e) {}
+
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt('rcpt-order-id', orderId);
+        setTxt('rcpt-date', dateStr);
+        setTxt('rcpt-recipient', `${latestReceiptData.recipient} · ${meta.title}`);
+        setTxt('rcpt-upi', upiLabel);
+        setTxt('rcpt-pay-ref', paymentRef);
+        setTxt('rcpt-expiry', expiryStr);
+
         document.getElementById('generated-gift-link').textContent = shareUrl;
         const waText = encodeURIComponent(`Hey ${state.recipient}! I made a ${meta.title.toLowerCase()} surprise for you on HeartlyGift 🎁 Open it here: ${shareUrl}`);
         document.getElementById('whatsapp-share-link').href = `https://wa.me/?text=${waText}`;
@@ -4457,9 +4736,242 @@
         if (window.lucide) lucide.createIcons();
       }
 
+      function downloadBrandedReceiptPNG() {
+        if (!latestReceiptData) return;
+        const r = latestReceiptData;
+        const c = document.createElement('canvas');
+        c.width = 920;
+        c.height = 1440;
+        const ctx = c.getContext('2d');
+
+        // Soft warm studio surface backdrop
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, c.height);
+        bgGrad.addColorStop(0, '#EFEAE4');
+        bgGrad.addColorStop(1, '#E4DDD5');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        // Build zig-zag torn paper path
+        const px = 90, py = 72, pw = 740, ph = 1296, toothW = 20, toothH = 16;
+        function buildTornPaperPath() {
+          ctx.beginPath();
+          ctx.moveTo(px, py + toothH);
+          for (let x = px; x < px + pw; x += toothW) {
+            ctx.lineTo(x + toothW / 2, py);
+            ctx.lineTo(x + toothW, py + toothH);
+          }
+          ctx.lineTo(px + pw, py + ph - toothH);
+          for (let x = px + pw; x > px; x -= toothW) {
+            ctx.lineTo(x - toothW / 2, py + ph);
+            ctx.lineTo(x - toothW, py + ph - toothH);
+          }
+          ctx.closePath();
+        }
+
+        // Paper realistic drop shadow
+        ctx.save();
+        ctx.shadowColor = 'rgba(28, 24, 41, 0.22)';
+        ctx.shadowBlur = 34;
+        ctx.shadowOffsetY = 16;
+        ctx.fillStyle = '#FAF7F0';
+        buildTornPaperPath();
+        ctx.fill();
+        ctx.restore();
+
+        // Clip to paper & draw subtle paper grain
+        ctx.save();
+        buildTornPaperPath();
+        ctx.clip();
+        ctx.fillStyle = '#FAF7F0';
+        ctx.fillRect(px, py, pw, ph);
+        // Fine thermal paper horizontal micro-banding & subtle speckles
+        ctx.fillStyle = 'rgba(130, 115, 95, 0.035)';
+        for (let y = py; y < py + ph; y += 6) {
+          ctx.fillRect(px, y, pw, 2);
+        }
+        for (let i = 0; i < 650; i++) {
+          const gx = px + ((i * 197) % pw);
+          const gy = py + ((i * 353) % ph);
+          ctx.fillRect(gx, gy, 2, 2);
+        }
+
+        const ink = '#1F1C24';
+        const mutedInk = '#665E57';
+        const leftX = px + 54;
+        const rightX = px + pw - 54;
+        const midX = px + pw / 2;
+
+        const drawDash = (dy) => {
+          ctx.strokeStyle = 'rgba(31, 28, 36, 0.34)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([9, 7]);
+          ctx.beginPath();
+          ctx.moveTo(leftX, dy);
+          ctx.lineTo(rightX, dy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        };
+
+        // Store Header (Centered Thermal Print)
+        ctx.textAlign = 'center';
+        ctx.fillStyle = ink;
+        ctx.font = 'bold 42px "Courier New", Courier, monospace';
+        ctx.fillText('★ HEARTLYGIFT ★', midX, py + 96);
+        ctx.fillStyle = mutedInk;
+        ctx.font = 'bold 20px "Courier New", Courier, monospace';
+        ctx.fillText('OFFICIAL DIGITAL PAYMENT RECEIPT', midX, py + 134);
+        ctx.font = '600 18px "Courier New", Courier, monospace';
+        ctx.fillText('heartlygift-myl7.onrender.com', midX, py + 166);
+        ctx.fillText('WhatsApp Support: +91 91532 37383', midX, py + 194);
+
+        drawDash(py + 226);
+
+        // Tilted Realistic Ink Rubber Stamp
+        ctx.save();
+        ctx.translate(rightX - 110, py + 318);
+        ctx.rotate(-0.19);
+        ctx.strokeStyle = 'rgba(5, 150, 105, 0.85)';
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(-102, -32, 204, 64, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(-95, -25, 190, 50, 5);
+        ctx.stroke();
+        ctx.fillStyle = '#047857';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 23px "Courier New", Courier, monospace';
+        ctx.fillText('✓ PAID · UPI', 0, 8);
+        ctx.restore();
+
+        // Key-Value Printed Receipt Lines
+        const drawKV = (k, v, yPos, vColor) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = mutedInk;
+          ctx.font = 'bold 20px "Courier New", Courier, monospace';
+          ctx.fillText(k, leftX, yPos);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = vColor || ink;
+          ctx.font = 'bold 21px "Courier New", Courier, monospace';
+          const safeV = String(v || '').slice(0, 30);
+          ctx.fillText(safeV, rightX, yPos);
+        };
+
+        drawKV('ORDER ID:', r.orderId, py + 278);
+        drawKV('DATE:', r.dateStr, py + 322);
+        drawKV('STATUS:', 'CONFIRMED (PAID)', py + 366, '#047857');
+        drawKV('PAID VIA:', r.upiLabel, py + 410);
+        drawKV('TXN REF:', r.paymentRef, py + 454);
+        drawDash(py + 486);
+
+        drawKV('GIFT FOR:', r.recipient, py + 534);
+        drawKV('FROM:', r.sender, py + 578);
+        drawKV('OCCASION:', r.occasionTitle + ' Gift', py + 622);
+        drawKV('VALID UNTIL:', r.expiryStr + ' (90d)', py + 666, '#047857');
+        drawDash(py + 698);
+
+        // Itemized Table Header
+        ctx.textAlign = 'left';
+        ctx.fillStyle = mutedInk;
+        ctx.font = 'bold 19px "Courier New", Courier, monospace';
+        ctx.fillText('QTY  DESCRIPTION', leftX, py + 742);
+        ctx.textAlign = 'right';
+        ctx.fillText('AMOUNT', rightX, py + 742);
+
+        const drawItem = (desc, amt, yPos, amtColor) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = ink;
+          ctx.font = '600 21px "Courier New", Courier, monospace';
+          ctx.fillText(desc, leftX, yPos);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = amtColor || ink;
+          ctx.font = 'bold 21px "Courier New", Courier, monospace';
+          ctx.fillText(amt, rightX, yPos);
+        };
+
+        drawItem('1x   Interactive Gift Link', '₹149.00', py + 790);
+        drawItem('1x   90-Day Cloud Hosting', '₹0.00', py + 832, '#047857');
+        drawItem('1x   Instant Digital Delivery', 'FREE', py + 874, '#047857');
+
+        // Double solid divider above Total
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(leftX, py + 908); ctx.lineTo(rightX, py + 908);
+        ctx.moveTo(leftX, py + 915); ctx.lineTo(rightX, py + 915);
+        ctx.stroke();
+
+        // TOTAL PAID
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ink;
+        ctx.font = 'bold 30px "Courier New", Courier, monospace';
+        ctx.fillText('TOTAL PAID (INR)', leftX, py + 964);
+        ctx.textAlign = 'right';
+        ctx.font = 'bold 36px "Courier New", Courier, monospace';
+        ctx.fillText(r.amount, rightX, py + 966);
+
+        ctx.beginPath();
+        ctx.moveTo(leftX, py + 990); ctx.lineTo(rightX, py + 990);
+        ctx.moveTo(leftX, py + 997); ctx.lineTo(rightX, py + 997);
+        ctx.stroke();
+
+        // Printed Gift Link Box
+        ctx.textAlign = 'center';
+        ctx.fillStyle = mutedInk;
+        ctx.font = 'bold 17px "Courier New", Courier, monospace';
+        ctx.fillText('PRIVATE SHAREABLE GIFT LINK', midX, py + 1044);
+        ctx.fillStyle = ink;
+        ctx.font = 'bold 19px "Courier New", Courier, monospace';
+        const shortLink = r.shareUrl.length > 44 ? r.shareUrl.slice(0, 43) + '…' : r.shareUrl;
+        ctx.fillText(shortLink, midX, py + 1076);
+
+        // Deterministic Realistic Barcode Bars
+        const seedStr = (r.orderId + r.paymentRef).replace(/[^A-Za-z0-9]/g, '');
+        let bx = midX - 210;
+        const by = py + 1106, bh = 74;
+        ctx.fillStyle = ink;
+        for (let i = 0; i < 68; i++) {
+          const ch = seedStr.charCodeAt(i % seedStr.length) || 65;
+          const bw = ((ch + i * 7) % 4 === 0) ? 5 : (((ch + i) % 2 === 0) ? 3 : 2);
+          const gap = ((ch + i * 3) % 3 === 0) ? 4 : 2.5;
+          if (bx + bw < midX + 210) {
+            ctx.fillRect(bx, by, bw, bh);
+          }
+          bx += bw + gap;
+        }
+
+        ctx.fillStyle = mutedInk;
+        ctx.font = 'bold 16px "Courier New", Courier, monospace';
+        ctx.fillText('* ' + r.orderId + ' *', midX, py + 1202);
+        ctx.fillStyle = ink;
+        ctx.font = 'bold 19px "Courier New", Courier, monospace';
+        ctx.fillText('THANK YOU FOR GIFTING WITH HEART ♥', midX, py + 1238);
+        ctx.fillStyle = mutedInk;
+        ctx.font = '600 15px "Courier New", Courier, monospace';
+        ctx.fillText('Keep this paper receipt for support · princeadmin01@gmail.com', midX, py + 1266);
+
+        ctx.restore();
+
+        const a = document.createElement('a');
+        a.download = `HeartlyGift-Paper-Receipt-${r.orderId}.png`;
+        a.href = c.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Paper receipt downloaded!');
+      }
+
+      const dlRcptBtn = document.getElementById('download-receipt-btn');
+      if (dlRcptBtn) dlRcptBtn.addEventListener('click', downloadBrandedReceiptPNG);
+
       const payBtn = document.getElementById('simulate-upi-pay-btn');
       payBtn.addEventListener('click', async () => {
         payBtn.disabled = true;
+        const ctaTxtEl = document.getElementById('pay-cta-text');
+        if (ctaTxtEl) ctaTxtEl.textContent = 'Opening Secure Checkout...';
         const isLiveServer = window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent');
         if (!isLiveServer) {
           const slug = (state.recipient.toLowerCase().replace(/[^a-z0-9]/g, '') || 'gift') + '-' + state.occasion + '-' + Math.random().toString(36).slice(2, 6);
@@ -4500,19 +5012,33 @@
             });
             const ver = await verRes.json();
             if (!verRes.ok) throw new Error(ver.error || 'Verification failed');
-            showUnlockedSuccess(ver.shareUrl);
+            showUnlockedSuccess(ver.shareUrl, { orderId: order.orderId, paymentId: paymentPayload.razorpay_payment_id });
           }
 
           if (window.Razorpay && order.keyId && !order.keyId.startsWith('rzp_test_demo')) {
+            const cleanDigits = whatsapp.replace(/[^0-9]/g, '');
+            const rzpContact = cleanDigits.length === 10 ? ('+91' + cleanDigits) : (cleanDigits.length >= 11 ? ('+' + cleanDigits) : undefined);
             const rzp = new window.Razorpay({
               key: order.keyId,
               amount: order.amount,
               currency: order.currency,
               name: 'HeartlyGift',
-              description: `${getOccasionMeta(state.occasion).title} Gift for ${state.recipient}`,
+              description: `${getOccasionMeta(state.occasion).title} Gift for ${state.recipient} (90 Days Live)`,
               order_id: order.orderId,
+              prefill: rzpContact ? { contact: rzpContact } : {},
+              notes: { recipient: state.recipient, occasion: state.occasion },
+              retry: { enabled: true, max_count: 3 },
+              modal: {
+                confirm_close: true,
+                ondismiss: () => {
+                  payBtn.disabled = false;
+                  const ctaTxt = document.getElementById('pay-cta-text');
+                  if (ctaTxt) ctaTxt.innerHTML = 'Pay ₹149 Securely via <span id="selected-upi-label">' + (state.selectedUpi || 'GPay') + '</span>';
+                  showToast('Payment cancelled — your gift draft is safe.');
+                }
+              },
               handler: (resp) => finishUnlock(resp),
-              theme: { color: '#7A1E2C' }
+              theme: { color: '#E91E63', backdrop_color: 'rgba(28, 24, 41, 0.78)' }
             });
             rzp.open();
           } else {
@@ -4522,6 +5048,8 @@
           showToast(err.message || 'Payment error — please retry');
         } finally {
           payBtn.disabled = false;
+          const ctaTxtEl2 = document.getElementById('pay-cta-text');
+          if (ctaTxtEl2) ctaTxtEl2.innerHTML = 'Pay ₹149 Securely via <span id="selected-upi-label">' + (state.selectedUpi || 'GPay') + '</span>';
         }
       });
 
