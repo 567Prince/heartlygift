@@ -976,6 +976,63 @@
       animation: draftBarSlideDown 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+  
+    /* =========================================================
+       ANIMATED KAWAII MEOW CAT GIF ENGINE (Mochi-Cat Style)
+       ========================================================= */
+    @keyframes meowBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      25% { transform: translateY(-6px) scale(0.97, 1.04); }
+      50% { transform: translateY(1px) scale(1.04, 0.96); }
+      75% { transform: translateY(-3px) scale(0.99, 1.02); }
+    }
+    @keyframes meowBlink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.1); }
+    }
+    @keyframes meowEarL {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-9deg); }
+      40% { transform: rotate(2deg); }
+    }
+    @keyframes meowEarR {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(9deg); }
+      50% { transform: rotate(-2deg); }
+    }
+    @keyframes meowTail {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(16deg); }
+    }
+    @keyframes meowPawWave {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(-14deg) translateY(-3px); }
+    }
+    @keyframes meowHeartBeat {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.22); }
+      65% { transform: scale(0.96); }
+    }
+    @keyframes meowBubblePop {
+      0%, 15% { opacity: 0; transform: translateY(6px) scale(0.7); }
+      28%, 76% { opacity: 1; transform: translateY(0px) scale(1); }
+      90%, 100% { opacity: 0; transform: translateY(-5px) scale(0.85); }
+    }
+    @keyframes meowFloatMiniHeart {
+      0% { opacity: 0; transform: translateY(6px) scale(0.6); }
+      35% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(-18px) scale(1.1); }
+    }
+    .meow-body-anim { transform-origin: 60px 92px; animation: meowBounce 1.55s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+    .meow-eye-anim { transform-origin: center; transform-box: fill-box; animation: meowBlink 3.6s ease-in-out infinite; }
+    .meow-ear-l { transform-origin: 36px 42px; animation: meowEarL 2.8s ease-in-out infinite; }
+    .meow-ear-r { transform-origin: 84px 42px; animation: meowEarR 2.8s ease-in-out infinite; }
+    .meow-tail-anim { transform-origin: 94px 86px; animation: meowTail 1.4s ease-in-out infinite; }
+    .meow-paw-anim { transform-origin: 42px 82px; animation: meowPawWave 1.1s ease-in-out infinite; }
+    .meow-heart-anim { transform-origin: center; transform-box: fill-box; animation: meowHeartBeat 1.2s ease-in-out infinite; }
+    .meow-bubble-anim { animation: meowBubblePop 2.8s ease-in-out infinite; }
+    .meow-mini-heart { animation: meowFloatMiniHeart 2.1s ease-out infinite; }
+
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
@@ -1854,8 +1911,26 @@
               <input id="b-gif-upload" type="file" accept="image/gif,image/webp,image/*" class="hidden" />
             </label>
           </div>
-          <div id="b-sticker-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-            <button type="button" data-sticker="hearts" class="b-sticker-btn border-2 border-burgundy bg-blush/60 rounded-2xl p-2.5 text-center transition-all">
+          <div id="b-sticker-grid" class="grid grid-cols-3 sm:grid-cols-7 gap-2">
+            <button type="button" data-sticker="meow" class="b-sticker-btn border-2 border-burgundy bg-blush/60 rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-9 h-9 mx-auto">
+                <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible" fill="none">
+                  <g class="meow-body-anim">
+                    <path d="M32 50L26 24L50 38Z" fill="#FFFDF9" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round" class="meow-ear-l"/>
+                    <path d="M88 50L94 24L70 38Z" fill="#FFFDF9" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round" class="meow-ear-r"/>
+                    <ellipse cx="60" cy="68" rx="34" ry="30" fill="#FFFDF9" stroke="#3D2C35" stroke-width="4"/>
+                    <ellipse cx="42" cy="70" rx="5.5" ry="3.2" fill="#FFB3C6"/>
+                    <ellipse cx="78" cy="70" rx="5.5" ry="3.2" fill="#FFB3C6"/>
+                    <circle cx="48" cy="62" r="4" fill="#2B1E26" class="meow-eye-anim"/>
+                    <circle cx="72" cy="62" r="4" fill="#2B1E26" class="meow-eye-anim"/>
+                    <path d="M55 69Q60 74 65 69" stroke="#3D2C35" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M60 88C54 83 51 79 54 76C56.5 74 59 76 60 78C61 76 63.5 74 66 76C69 79 66 83 60 88Z" fill="#E91E63" class="meow-heart-anim"/>
+                  </g>
+                </svg>
+              </div>
+              <p class="text-[11px] font-bold text-ink mt-0.5">Meow GIF</p>
+            </button>
+            <button type="button" data-sticker="hearts" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2.5 text-center transition-all">
               <div class="text-2xl hg-anim-beat">💖</div>
               <p class="text-[11px] font-semibold text-ink mt-1">Hearts</p>
             </button>
@@ -2821,7 +2896,7 @@
         diyaLit: false,
         pinEntry: '',
         adminPass: '',
-        giftSticker: 'hearts',
+        giftSticker: 'meow',
         customGifDataUrl: '',
         templateId: 'bday_cutie',
         giftTheme: 'velvet',
@@ -5414,7 +5489,71 @@
       // =========================================================
       // PRO UPGRADES: STICKERS/GIFS, THEMES, AMBIENT MUSIC, SCRATCH CARD, COUPONS, KEEPSAKE, SOCIAL PROOF
       // =========================================================
+      function getMeowAnimatedHTML(occ, sizeClass) {
+        const isParty = occ === 'birthday' || occ === 'newyear';
+        const isSorry = occ === 'apology';
+        const bubbleText = isParty ? 'yay~ 🎉' : (isSorry ? 'sorry~ 🥺' : 'meow~ ♥');
+        const sz = sizeClass || 'w-24 h-24';
+        const partyHat = isParty ? `
+          <g transform="translate(0,-2)">
+            <polygon points="60,8 46,35 74,35" fill="#FF6B9D" stroke="#3D2C35" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="51" y1="25" x2="69" y2="25" stroke="#FFE066" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="60" cy="8" r="5" fill="#FFE066" stroke="#3D2C35" stroke-width="2.5"/>
+          </g>` : '';
+        const blush = isSorry ? '#FF8FAB' : '#FFB3C6';
+        return `
+          <div class="relative inline-flex items-center justify-center ${sz} select-none">
+            <span class="meow-bubble-anim absolute -top-2.5 -right-3 z-10 px-2 py-0.5 rounded-full bg-white text-[#E91E63] text-[10px] font-extrabold shadow-sm border border-pink-200 whitespace-nowrap">${bubbleText}</span>
+            <span class="meow-mini-heart absolute -top-1 left-0 text-xs text-[#E91E63]">♥</span>
+            <span class="meow-mini-heart absolute top-2 -right-1 text-[10px] text-[#FF6B9D]" style="animation-delay:0.8s;">♥</span>
+            <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible" fill="none" aria-label="Animated Meow Cat">
+              <!-- Ground shadow -->
+              <ellipse cx="60" cy="107" rx="30" ry="6" fill="rgba(61, 44, 53, 0.14)"/>
+              <!-- Wagging fluffy tail -->
+              <path d="M90 86C106 82 110 66 101 58" stroke="#3D2C35" stroke-width="9" stroke-linecap="round" class="meow-tail-anim"/>
+              <path d="M90 86C106 82 110 66 101 58" stroke="#FFFDF9" stroke-width="4.5" stroke-linecap="round" class="meow-tail-anim"/>
+              <g class="meow-body-anim">
+                <!-- Ears -->
+                <g class="meow-ear-l">
+                  <path d="M31 52L24 23L50 37Z" fill="#FFFDF9" stroke="#3D2C35" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path d="M33 46L29 30L44 39Z" fill="#FFC2D4"/>
+                </g>
+                <g class="meow-ear-r">
+                  <path d="M89 52L96 23L70 37Z" fill="#FFFDF9" stroke="#3D2C35" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path d="M87 46L91 30L76 39Z" fill="#FFC2D4"/>
+                </g>
+                ${partyHat}
+                <!-- Chubby mochi body -->
+                <ellipse cx="60" cy="72" rx="36" ry="31" fill="#FFFDF9" stroke="#3D2C35" stroke-width="3.5"/>
+                <!-- Forehead tabby stripes -->
+                <path d="M55 43V49M60 42V50M65 43V49" stroke="#E8D7DF" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- Whiskers -->
+                <path d="M22 66L32 68M21 73L32 73M98 66L88 68M99 73L88 73" stroke="#3D2C35" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+                <!-- Rosy cheeks -->
+                <ellipse cx="40" cy="72" rx="6.5" ry="3.8" fill="${blush}" opacity="0.85"/>
+                <ellipse cx="80" cy="72" rx="6.5" ry="3.8" fill="${blush}" opacity="0.85"/>
+                <!-- Blinking kawaii eyes -->
+                <g class="meow-eye-anim">
+                  <circle cx="47" cy="63" r="4.6" fill="#2B1E26"/>
+                  <circle cx="45.5" cy="61.3" r="1.6" fill="#FFFFFF"/>
+                  <circle cx="73" cy="63" r="4.6" fill="#2B1E26"/>
+                  <circle cx="71.5" cy="61.3" r="1.6" fill="#FFFFFF"/>
+                </g>
+                <!-- Tiny pink nose & cute 'w' meow mouth -->
+                <polygon points="57.5,67.5 62.5,67.5 60,70.2" fill="#FF8FAB"/>
+                <path d="M53.5 72.5Q56.8 76.5 60 72.5Q63.2 76.5 66.5 72.5" stroke="#3D2C35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Waving paws + beating heart -->
+                <ellipse cx="42" cy="87" rx="8" ry="6" fill="#FFFDF9" stroke="#3D2C35" stroke-width="3" class="meow-paw-anim"/>
+                <ellipse cx="78" cy="87" rx="8" ry="6" fill="#FFFDF9" stroke="#3D2C35" stroke-width="3"/>
+                <path d="M60 95C52 88.5 48 83.5 52 79.5C55 76.8 58.6 78.6 60 81.4C61.4 78.6 65 76.8 68 79.5C72 83.5 68 88.5 60 95Z" fill="#E91E63" stroke="#FFFFFF" stroke-width="1.6" class="meow-heart-anim"/>
+              </g>
+            </svg>
+          </div>
+        `;
+      }
+
       const STICKER_CATALOG = {
+        meow: { emoji: '🐱', label: 'Cute Meow GIF', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
         hearts: { emoji: '💖', label: 'Floating Love', cls: 'hg-anim-beat', bg: 'from-rose-100 to-amber-50' },
         bear: { emoji: '🧸', label: 'Warm Bear Hug', cls: 'hg-anim-float', bg: 'from-amber-100 to-orange-50' },
         cake: { emoji: '🎂', label: 'Celebration Time', cls: 'hg-anim-sparkle', bg: 'from-pink-100 to-yellow-50' },
@@ -5620,8 +5759,12 @@
           if (state.customGifDataUrl) {
             stickerBox.innerHTML = `<img src="${state.customGifDataUrl}" alt="Gift animation" class="w-28 h-28 object-cover rounded-2xl border-2 border-gold/45 shadow-md" />`;
           } else {
-            const st = STICKER_CATALOG[state.giftSticker] || STICKER_CATALOG.hearts;
-            stickerBox.innerHTML = `<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-gradient-to-r ${st.bg} border border-gold/35 shadow-sm"><span class="text-3xl ${st.cls} inline-block">${st.emoji}</span><span class="text-xs font-serif font-bold text-burgundy tracking-wide">${st.label}</span></div>`;
+            const st = STICKER_CATALOG[state.giftSticker] || STICKER_CATALOG.meow;
+            if (st.isMeow) {
+              stickerBox.innerHTML = `<div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-gradient-to-r ${st.bg} border border-pink-200 shadow-sm">${getMeowAnimatedHTML(state.occasion, 'w-14 h-14')}<span class="text-xs font-serif font-bold text-[#E91E63] tracking-wide">Meow~ Made with love</span></div>`;
+            } else {
+              stickerBox.innerHTML = `<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-gradient-to-r ${st.bg} border border-gold/35 shadow-sm"><span class="text-3xl ${st.cls} inline-block">${st.emoji}</span><span class="text-xs font-serif font-bold text-burgundy tracking-wide">${st.label}</span></div>`;
+            }
           }
         }
 
@@ -6521,8 +6664,13 @@
       function renderViralTeaser(occ, heading, sub, onOpen) {
         const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
         const stage = document.getElementById('scene-viral');
+        const teaserMedia = state.customGifDataUrl
+          ? `<img src="${state.customGifDataUrl}" alt="Gift animation" class="w-24 h-24 object-cover rounded-2xl shadow-md border-2 border-white"/>`
+          : (state.giftSticker === 'meow' || !state.giftSticker
+              ? getMeowAnimatedHTML(occ, 'w-24 h-24')
+              : `<span class="text-4xl hg-anim-float">${(STICKER_CATALOG[state.giftSticker] && STICKER_CATALOG[state.giftSticker].emoji) || '🎁'}</span>`);
         stage.innerHTML = viralWrapShell(occ, `
-          <div class="viral-badge-circle"><span class="text-4xl hg-anim-float">🎁</span></div>
+          <div class="viral-badge-circle !w-28 !h-28 overflow-visible">${teaserMedia}</div>
           <h3 class="text-2xl font-bold leading-snug mt-3">${heading}</h3>
           <p class="text-xs opacity-70 mt-2 mb-7">${sub}</p>
           <button type="button" id="viral-open-teaser-btn" class="viral-pill-btn" style="background:${th.btn};">Open It!</button>
@@ -6624,7 +6772,8 @@
         const stage = document.getElementById('scene-viral');
         stage.innerHTML = viralWrapShell(occ, `
           <div class="viral-badge-circle"><span class="text-4xl">💌</span></div>
-          <h3 class="text-2xl font-bold mt-2">You've Got Mail! 🎀</h3>
+          ${(state.giftSticker === 'meow' || !state.giftSticker) && !state.customGifDataUrl ? `<div class="mb-1">${getMeowAnimatedHTML(occ, 'w-16 h-16')}</div>` : ''}
+          <h3 class="text-2xl font-bold mt-1">You've Got Mail! 🎀</h3>
           <p class="text-xs opacity-70 mt-1 mb-6">Tap to open your special letter</p>
           <button type="button" id="viral-open-mail-btn" class="w-14 h-14 mx-auto rounded-full text-white text-xl flex items-center justify-center shadow-lg viral-heart-pulse" style="background:${th.btn};">♥</button>
         `);
