@@ -964,6 +964,18 @@
       transform: translateY(-1px);
     }
 
+  
+    /* =========================================================
+       AUTO-SAVE DRAFT & RESUME BANNER
+       ========================================================= */
+    @keyframes draftBarSlideDown {
+      0% { opacity: 0; transform: translateY(-12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .draft-bar-anim {
+      animation: draftBarSlideDown 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
@@ -1038,6 +1050,34 @@
        VIEW 1: LANDING PAGE (OURMOMENTS STATIONERY & SCRAPBOOK DESIGN)
        ========================================================= -->
   <main id="view-home" class="flex-1">
+
+    <!-- AUTO-SAVE RESUME DRAFT BAR (Appears automatically when user has an unfinished gift) -->
+    <div id="resume-draft-bar" class="hidden draft-bar-anim border-b border-pink-200/80 bg-white/95 backdrop-blur-md">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2.5 sm:gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="relative flex h-2.5 w-2.5 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background:#E91E63;"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5" style="background:#E91E63;"></span>
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-semibold text-[#1C1829] truncate">
+              Continue your unfinished <span id="draft-bar-occ" style="color:#E91E63;">Birthday</span> gift for <span id="draft-bar-recipient" class="font-bold">Ananya</span>
+            </p>
+            <p id="draft-bar-time" class="text-[10px] sm:text-[11px] text-[#1C1829]/55">Draft auto-saved just now</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" id="resume-draft-btn" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold text-white shadow-sm transition-transform active:scale-95" style="background:#E91E63;">
+            <span>Resume</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" id="discard-draft-btn" class="p-1.5 rounded-full text-[#1C1829]/45 hover:text-[#1C1829] hover:bg-pink-50 transition-colors" title="Discard draft" aria-label="Discard saved draft">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- 1. HERO: WHO IS IT FOR? + HANGING ANANYA TAG + STARRY DARK PHONE (EXACT EDITORIAL STYLE) -->
     <section class="relative overflow-hidden py-12 sm:py-20 bg-[#FFF8FA]">
@@ -1628,7 +1668,12 @@
   <!-- =========================================================
        VIEW 2: UNIFIED GIFT BUILDER (ALL 7 OCCASIONS)
        ========================================================= -->
-  <section id="view-builder" class="hidden flex-1 min-h-screen bg-white">
+  <section id="view-builder" class="hidden flex-1 min-h-screen bg-white relative">
+    <!-- Subtle Auto-Saved Indicator Pill -->
+    <div id="builder-autosave-pill" class="pointer-events-none fixed top-4 right-4 z-50 opacity-0 translate-y-[-6px] transition-all duration-300 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1C1829]/90 text-white text-[11px] font-semibold shadow-lg backdrop-blur-sm">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span>Draft auto-saved</span>
+    </div>
     <div class="min-h-screen flex flex-col sm:flex-row">
 
       <!-- LEFT OCCASION-THEMED PASTEL EDITORIAL SIDEBAR (Top strip on narrow phone, Side-by-Side Split-Screen on sm+/Desktop!) -->
@@ -2884,6 +2929,7 @@
           header.classList.remove('hidden');
           home.classList.remove('hidden');
           floatWa.classList.remove('hidden');
+          if (typeof refreshResumeDraftBar === 'function') refreshResumeDraftBar();
           window.scrollTo({ top: 0, behavior: 'instant' });
         } else if (viewName === 'builder') {
           const triggerTransition = typeof playOccasionTransition === 'function' && occasionId;
@@ -4047,7 +4093,7 @@
         });
       }
 
-      document.getElementById('builder-back-btn').addEventListener('click', () => { syncStateFromBuilder(); showView('home'); });
+      document.getElementById('builder-back-btn').addEventListener('click', () => { syncStateFromBuilder(); if (typeof saveHeartlyDraft === 'function') saveHeartlyDraft(false); showView('home'); });
       document.getElementById('builder-top-preview-btn').addEventListener('click', () => showView('preview'));
       document.getElementById('builder-bottom-preview-btn').addEventListener('click', () => showView('preview'));
 
@@ -4717,6 +4763,7 @@
         };
 
         try { localStorage.setItem('heartlygift_last_receipt', JSON.stringify(latestReceiptData)); } catch (e) {}
+        if (typeof clearHeartlyDraft === 'function') clearHeartlyDraft();
 
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         setTxt('rcpt-order-id', orderId);
@@ -7390,6 +7437,167 @@
       renderFaqPills();
       updateHeroTag();
       if (window.lucide) lucide.createIcons();
+
+      // =========================================================
+      // AUTO-SAVE DRAFT & RESUME ENGINE (Zero Lost Buyers)
+      // =========================================================
+      const HEARTLY_DRAFT_KEY = 'heartlygift_draft_v1';
+      let draftSaveTimer = null;
+      let draftPillTimer = null;
+
+      function formatDraftAge(ts) {
+        if (!ts) return 'Draft auto-saved';
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 45) return 'Draft auto-saved just now';
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return `Draft auto-saved ${diffMin} min${diffMin > 1 ? 's' : ''} ago`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `Draft auto-saved ${diffHr} hr${diffHr > 1 ? 's' : ''} ago`;
+        const diffDay = Math.floor(diffHr / 24);
+        return `Draft auto-saved ${diffDay} day${diffDay > 1 ? 's' : ''} ago`;
+      }
+
+      function showBuilderAutosavePill() {
+        const pill = document.getElementById('builder-autosave-pill');
+        const builderEl = document.getElementById('view-builder');
+        if (!pill || !builderEl || builderEl.classList.contains('hidden')) return;
+        pill.classList.remove('opacity-0', 'translate-y-[-6px]');
+        pill.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(draftPillTimer);
+        draftPillTimer = setTimeout(() => {
+          pill.classList.add('opacity-0', 'translate-y-[-6px]');
+          pill.classList.remove('opacity-100', 'translate-y-0');
+        }, 1700);
+      }
+
+      function saveHeartlyDraft(showPill) {
+        try {
+          const payload = {
+            savedAt: Date.now(),
+            occasion: state.occasion,
+            recipient: state.recipient,
+            sender: state.sender,
+            age: state.age,
+            midnightLock: state.midnightLock,
+            soundOn: state.soundOn,
+            gfMood: state.gfMood,
+            friendSince: state.friendSince,
+            annivYears: state.annivYears,
+            proposalQuestion: state.proposalQuestion,
+            apologyQuestion: state.apologyQuestion,
+            wishes: state.wishes,
+            letter: state.letter,
+            pinEnabled: state.pinEnabled,
+            pinCode: state.pinCode,
+            pinHint: state.pinHint,
+            templateId: state.templateId,
+            giftTheme: state.giftTheme,
+            musicMood: state.musicMood,
+            scratchEnabled: state.scratchEnabled,
+            scratchText: state.scratchText,
+            coupons: state.coupons,
+            photos: state.photos
+          };
+          try {
+            localStorage.setItem(HEARTLY_DRAFT_KEY, JSON.stringify(payload));
+          } catch (quotaErr) {
+            // If uploaded photos exceed localStorage quota, still save all text & settings reliably
+            delete payload.photos;
+            localStorage.setItem(HEARTLY_DRAFT_KEY, JSON.stringify(payload));
+          }
+          if (showPill) showBuilderAutosavePill();
+        } catch (e) {}
+      }
+
+      function scheduleHeartlyDraftSave(showPill) {
+        clearTimeout(draftSaveTimer);
+        draftSaveTimer = setTimeout(() => {
+          const builderEl = document.getElementById('view-builder');
+          if (builderEl && !builderEl.classList.contains('hidden') && typeof syncStateFromBuilder === 'function') {
+            syncStateFromBuilder();
+          }
+          saveHeartlyDraft(showPill);
+        }, 450);
+      }
+
+      function loadHeartlyDraft() {
+        try {
+          const raw = localStorage.getItem(HEARTLY_DRAFT_KEY);
+          if (!raw) return null;
+          const d = JSON.parse(raw);
+          if (!d || !d.savedAt) return null;
+          // Auto-expire drafts older than 14 days
+          if (Date.now() - d.savedAt > 14 * 24 * 60 * 60 * 1000) {
+            localStorage.removeItem(HEARTLY_DRAFT_KEY);
+            return null;
+          }
+          return d;
+        } catch (e) { return null; }
+      }
+
+      function clearHeartlyDraft() {
+        try { localStorage.removeItem(HEARTLY_DRAFT_KEY); } catch (e) {}
+        const bar = document.getElementById('resume-draft-bar');
+        if (bar) bar.classList.add('hidden');
+      }
+
+      function refreshResumeDraftBar() {
+        const bar = document.getElementById('resume-draft-bar');
+        if (!bar) return;
+        const draft = loadHeartlyDraft();
+        if (!draft) {
+          bar.classList.add('hidden');
+          return;
+        }
+        const meta = typeof getOccasionMeta === 'function' ? getOccasionMeta(draft.occasion || 'birthday') : { title: 'Birthday' };
+        const occEl = document.getElementById('draft-bar-occ');
+        const recEl = document.getElementById('draft-bar-recipient');
+        const timeEl = document.getElementById('draft-bar-time');
+        if (occEl) occEl.textContent = meta.title;
+        if (recEl) recEl.textContent = draft.recipient || 'Ananya';
+        if (timeEl) timeEl.textContent = formatDraftAge(draft.savedAt);
+        bar.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function restoreHeartlyDraftAndOpen() {
+        const draft = loadHeartlyDraft();
+        if (!draft) return;
+        const fields = [
+          'occasion','recipient','sender','age','midnightLock','soundOn','gfMood',
+          'friendSince','annivYears','proposalQuestion','apologyQuestion','wishes',
+          'letter','pinEnabled','pinCode','pinHint','templateId','giftTheme',
+          'musicMood','scratchEnabled','scratchText','coupons'
+        ];
+        fields.forEach(k => { if (draft[k] !== undefined) state[k] = draft[k]; });
+        if (Array.isArray(draft.photos) && draft.photos.length) state.photos = draft.photos;
+        if (typeof updateHeroTag === 'function') {
+          if (heroRecipientInput) heroRecipientInput.value = state.recipient;
+          if (heroSenderInput) heroSenderInput.value = state.sender;
+          updateHeroTag();
+        }
+        showView('builder');
+        showToast('Draft restored! Pick up right where you left off.');
+      }
+
+      const resumeDraftBtn = document.getElementById('resume-draft-btn');
+      if (resumeDraftBtn) resumeDraftBtn.addEventListener('click', restoreHeartlyDraftAndOpen);
+      const discardDraftBtn = document.getElementById('discard-draft-btn');
+      if (discardDraftBtn) discardDraftBtn.addEventListener('click', () => {
+        clearHeartlyDraft();
+        showToast('Saved draft discarded.');
+      });
+
+      // Auto-save whenever user interacts inside Builder
+      const builderRootEl = document.getElementById('view-builder');
+      if (builderRootEl) {
+        builderRootEl.addEventListener('input', () => scheduleHeartlyDraftSave(true));
+        builderRootEl.addEventListener('change', () => scheduleHeartlyDraftSave(true));
+      }
+
+      // Refresh resume bar on initial load
+      refreshResumeDraftBar();
+
       loadSharedGiftIfSlug();
       // Open policy page directly if hash matches (#privacy, #terms, #refunds, #delivery)
       (function checkInitialPolicyHash() {
