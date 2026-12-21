@@ -53,7 +53,7 @@ async function uploadBase64Photo(slug, index, dataUri) {
   const file = bucket.file(filePath);
   await file.save(Buffer.from(match[2], 'base64'), { metadata: { contentType: mime, cacheControl: 'public, max-age=31536000' } });
   await file.makePublic();
-  return '[https://storage.googleapis.com/](https://storage.googleapis.com/)' + bucket.name + '/' + filePath;
+  return 'https://storage.googleapis.com/' + bucket.name + '/' + filePath;
 }
 
 async function saveGiftRecord(slug, record) {
@@ -67,6 +67,11 @@ async function getGiftRecord(slug) {
     return snap.exists ? snap.data() : null;
   }
   return memoryStore.get(slug) || null;
+}
+
+async function deleteGiftRecord(slug) {
+  if (db) await db.collection('gifts').doc(slug).delete();
+  memoryStore.delete(slug);
 }
 
 async function listAllGifts(limitCount) {
@@ -209,6 +214,18 @@ app.post('/api/admin/unlock/:slug', requireAdmin, async function (req, res) {
   } catch (err) {
     console.error('[admin-unlock]', err);
     res.status(500).json({ error: 'Could not unlock gift.' });
+  }
+});
+
+app.delete('/api/admin/gifts/:slug', requireAdmin, async function (req, res) {
+  try {
+    const record = await getGiftRecord(req.params.slug);
+    if (!record) return res.status(404).json({ error: 'Gift not found.' });
+    await deleteGiftRecord(req.params.slug);
+    res.json({ ok: true, deleted: req.params.slug });
+  } catch (err) {
+    console.error('[admin-delete]', err);
+    res.status(500).json({ error: 'Could not delete gift.' });
   }
 });
 
