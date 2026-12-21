@@ -5442,6 +5442,7 @@
             <div class="flex flex-wrap gap-2">
               ${g.status !== 'paid' ? `<button type="button" data-unlock-slug="${g.slug}" class="admin-unlock-btn bg-burgundy hover:bg-rosewood text-paper text-xs font-semibold px-3 py-1.5 rounded-lg">1-Click Unlock</button>` : ''}
               <button type="button" data-copy-url="${g.shareUrl}" class="admin-copy-btn bg-ink text-paper text-xs font-semibold px-3 py-1.5 rounded-lg">Copy Link</button>
+              <button type="button" data-delete-slug="${g.slug}" data-delete-name="${(g.recipient || 'Gift').replace(/"/g, '&quot;')}" class="admin-delete-btn bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">Remove</button>
             </div>
           </div>`).join('');
 
@@ -5468,6 +5469,49 @@
               showToast('Gift unlocked! Link is now live.');
               loadAdminData();
             }
+          });
+        });
+        list.querySelectorAll('.admin-delete-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const slug = btn.getAttribute('data-delete-slug');
+            const recName = btn.getAttribute('data-delete-name') || 'this';
+            const cardEl = btn.closest('.bg-cream');
+            openInfoModal(
+              `Remove ${recName}'s gift?`,
+              'Admin Action',
+              `This will permanently remove "${slug}" from Recent Gifts and deactivate its shareable link.`,
+              [
+                { label: 'Cancel', primary: false, onClick: closeInfoModal },
+                {
+                  label: 'Yes, Remove',
+                  primary: true,
+                  onClick: async () => {
+                    closeInfoModal();
+                    const isLiveServer = window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent');
+                    if (!isLiveServer) {
+                      if (cardEl) cardEl.remove();
+                      showToast('Gift removed (Demo)!');
+                      return;
+                    }
+                    try {
+                      const res = await fetch('/api/admin/gifts/' + encodeURIComponent(slug), {
+                        method: 'DELETE',
+                        headers: { 'x-admin-password': state.adminPass }
+                      });
+                      if (res.ok) {
+                        showToast('Gift permanently removed!');
+                        loadAdminData();
+                      } else {
+                        const err = await res.json().catch(() => ({}));
+                        showToast(err.error || 'Could not remove gift.');
+                      }
+                    } catch (e) {
+                      showToast('Network error — please retry.');
+                    }
+                  }
+                }
+              ]
+            );
           });
         });
       }
