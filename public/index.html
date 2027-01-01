@@ -2079,7 +2079,7 @@
               <input id="b-gif-upload" type="file" accept="image/gif,image/webp,image/*" class="hidden" />
             </label>
           </div>
-          <div id="b-sticker-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+          <div id="b-sticker-grid" class="grid grid-cols-4 sm:grid-cols-7 gap-2">
             <button type="button" data-sticker="meow" class="b-sticker-btn border-2 border-burgundy bg-blush/60 rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
               <div class="w-12 h-10 mx-auto">
                 <svg viewBox="0 0 160 120" class="w-full h-full overflow-visible" fill="none">
@@ -2132,6 +2132,34 @@
             <button type="button" data-sticker="gif_catdance" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
               <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="gif_catdance" src="" alt="Dance Cat" class="w-full h-full object-cover rounded-lg"/></div>
               <p class="text-[11px] font-semibold text-ink mt-1">Dance Cat</p>
+            </button>
+            <button type="button" data-sticker="cat_birthday" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="cat_birthday" src="" alt="Bday Cat" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Bday Cat</p>
+            </button>
+            <button type="button" data-sticker="cat_bows" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="cat_bows" src="" alt="Bow Cat" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Bow Cat</p>
+            </button>
+            <button type="button" data-sticker="cat_wink" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="cat_wink" src="" alt="Wink Cat" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Wink Cat</p>
+            </button>
+            <button type="button" data-sticker="cat_shy" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="cat_shy" src="" alt="Shy Cat" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Shy Cat</p>
+            </button>
+            <button type="button" data-sticker="cat_surprised" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="cat_surprised" src="" alt="Cute Wow" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Cute Wow</p>
+            </button>
+            <button type="button" data-sticker="cat_rose" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="cat_rose" src="" alt="Rose Letter" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Rose Letter</p>
+            </button>
+            <button type="button" data-sticker="cat_giggle" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="cat_giggle" src="" alt="Giggle Cat" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Giggle Cat</p>
             </button>
           </div>
           <div id="b-custom-gif-preview-wrap" class="hidden flex items-center justify-between gap-3 bg-cream border border-gold/30 rounded-2xl p-3">
@@ -5731,6 +5759,24 @@
       const HEARTLY_HUSKY_GIF = 'assets/husky.gif';
       const HEARTLY_VRCAT_GIF = 'assets/vrcat.gif';
       const HEARTLY_CATDANCE_GIF = 'assets/catdance.gif';
+      const HEARTLY_CAT_BIRTHDAY = 'assets/cat_birthday.png';
+      const HEARTLY_CAT_SHY = 'assets/cat_shy.png';
+      const HEARTLY_CAT_BOWS = 'assets/cat_bows_heart.png';
+      const HEARTLY_CAT_WINK = 'assets/cat_wink_kiss.png';
+      const HEARTLY_CAT_SURPRISED = 'assets/cat_surprised.png';
+      const HEARTLY_CAT_GIGGLE = 'assets/cat_giggle.png';
+      const HEARTLY_CAT_ROSE = 'assets/cat_rose_letter.png';
+      const OCCASION_HERO_CAT = {
+        birthday: HEARTLY_CAT_BIRTHDAY,
+        girlfriend: HEARTLY_CAT_ROSE,
+        anniversary: HEARTLY_CAT_BOWS,
+        proposal: HEARTLY_CAT_ROSE,
+        apology: HEARTLY_CAT_SHY,
+        bestfriend: HEARTLY_CAT_GIGGLE,
+        puzzle: HEARTLY_CAT_SURPRISED,
+        rakhi: HEARTLY_CAT_BOWS,
+        newyear: HEARTLY_CAT_WINK
+      };
 
       const HEARTLY_GIF_MAP = {
         gif_cuddle: { src: HEARTLY_CUDDLE_GIF, bg: 'bg-white', alt: 'Cute bear and panda cuddling with hearts', label: 'Hearts Cuddle' },
@@ -5740,7 +5786,14 @@
         gif_wave_dark: { src: HEARTLY_WAVE_LIGHT_GIF, bg: 'bg-white', alt: 'Happy waving panda', label: 'Panda' },
         gif_husky: { src: HEARTLY_HUSKY_GIF, bg: 'bg-white', alt: 'Dancing husky dog', label: 'Husky Dance' },
         gif_vrcat: { src: HEARTLY_VRCAT_GIF, bg: 'bg-white', alt: 'Cat wearing VR headset', label: 'VR Cat' },
-        gif_catdance: { src: HEARTLY_CATDANCE_GIF, bg: 'bg-white', alt: 'Dancing calico cat', label: 'Dance Cat' }
+        gif_catdance: { src: HEARTLY_CATDANCE_GIF, bg: 'bg-white', alt: 'Dancing calico cat', label: 'Dance Cat' },
+        cat_birthday: { src: HEARTLY_CAT_BIRTHDAY, bg: 'bg-white', alt: 'Birthday kitten with cake and tulips', label: 'Bday Cat' },
+        cat_bows: { src: HEARTLY_CAT_BOWS, bg: 'bg-white', alt: 'Kitten with pink bows making paw heart', label: 'Bow Cat' },
+        cat_wink: { src: HEARTLY_CAT_WINK, bg: 'bg-white', alt: 'Winking kitten blowing hearts', label: 'Wink Cat' },
+        cat_shy: { src: HEARTLY_CAT_SHY, bg: 'bg-white', alt: 'Blushing shy white kitten', label: 'Shy Cat' },
+        cat_surprised: { src: HEARTLY_CAT_SURPRISED, bg: 'bg-white', alt: 'Cute surprised blushing kitten', label: 'Cute Wow' },
+        cat_rose: { src: HEARTLY_CAT_ROSE, bg: 'bg-white', alt: 'Kitten holding red rose and love letter', label: 'Rose Letter' },
+        cat_giggle: { src: HEARTLY_CAT_GIGGLE, bg: 'bg-white', alt: 'Giggling kitten with sparkles', label: 'Giggle Cat' }
       };
 
       function isCoupleSticker(id) {
@@ -5781,7 +5834,14 @@
         gif_wave_dark: { emoji: '🐼', label: 'Panda', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
         gif_husky: { emoji: '🐶', label: 'Husky Dance', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
         gif_vrcat: { emoji: '😺', label: 'VR Cat', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
-        gif_catdance: { emoji: '🐱', label: 'Dance Cat', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true }
+        gif_catdance: { emoji: '🐱', label: 'Dance Cat', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        cat_birthday: { emoji: '🎂', label: 'Bday Cat', cls: 'hg-anim-float', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        cat_bows: { emoji: '🎀', label: 'Bow Cat', cls: 'hg-anim-float', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        cat_wink: { emoji: '😘', label: 'Wink Cat', cls: 'hg-anim-float', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        cat_shy: { emoji: '🥺', label: 'Shy Cat', cls: 'hg-anim-float', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        cat_surprised: { emoji: '😲', label: 'Cute Wow', cls: 'hg-anim-float', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        cat_rose: { emoji: '🌹', label: 'Rose Letter', cls: 'hg-anim-float', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        cat_giggle: { emoji: '🤭', label: 'Giggle Cat', cls: 'hg-anim-float', bg: 'from-pink-100 to-rose-50', isMeow: true }
       };
       // Hydrate Builder GIF picker thumbnails from shared base64 map (no duplicated bytes)
       document.querySelectorAll('img[data-hg-thumb]').forEach(img => {
@@ -7270,7 +7330,7 @@
                     ${state.customGifDataUrl
                       ? `<img src="${state.customGifDataUrl}" alt="Gift" class="w-full h-full object-cover"/>`
                       : (isCoupleSticker(state.giftSticker)
-                          ? `<div class="w-full h-full flex flex-col items-center justify-center bg-white p-3">${getMeowAnimatedHTML(occ, 'w-52 h-44', 'box')}</div>`
+                          ? `<div class="w-full h-full flex flex-col items-center justify-center bg-white p-3">${(state.giftSticker && state.giftSticker !== 'meow' && HEARTLY_GIF_MAP[state.giftSticker]) ? getMeowAnimatedHTML(occ, 'w-56 h-52', 'box') : `<img src="${OCCASION_HERO_CAT[occ] || HEARTLY_CAT_BOWS}" alt="Cute kitten" class="w-full h-full object-contain hg-anim-float"/>`}</div>`
                           : `<img src="${p0}" alt="${state.recipient}" class="w-full h-full object-cover"/>`)}
                   </div>
                 </div>
@@ -7806,7 +7866,7 @@
                     stage.innerHTML = viralWrapShell(occ, `
                       <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-rose-500">Oops!</p>
                       <h3 class="text-2xl font-extrabold tracking-tight text-[#B91C1C] mt-1">WRONG PASSCODE!</h3>
-                      <div class="my-4 flex justify-center">${getMeowAnimatedHTML(occ, 'w-44 h-36', 'poke')}</div>
+                      <div class="my-4 flex justify-center"><img src="${HEARTLY_CAT_SURPRISED}" alt="Surprised kitten" class="w-40 h-40 object-contain rounded-2xl bg-white p-1.5 shadow-md border border-pink-100 hg-anim-float"/></div>
                       <p class="text-xs opacity-70 mb-5">Hint: Try <strong style="color:${th.accent};">${targetPin}</strong> 💗</p>
                       <button type="button" id="viral-pin-retry-btn" class="viral-pill-btn !px-8" style="background:linear-gradient(135deg,#D9383A,#B91C1C);">TRY AGAIN</button>
                     `);
@@ -7824,16 +7884,39 @@
         showPreviewScene('scene-viral', th.label + ' · 1 / 6');
       }
 
+      // Guaranteed 3 distinct kitten images for Teaser, NO click, and YES click
+      function getViralDistinctCats(occ) {
+        const pool = [
+          { src: HEARTLY_CAT_BOWS, alt: 'Cute kitten with pink bows making paw heart' },
+          { src: HEARTLY_CAT_SHY, alt: 'Shy blushing white kitten' },
+          { src: HEARTLY_CAT_WINK, alt: 'Winking kitten blowing hearts' },
+          { src: HEARTLY_CAT_BIRTHDAY, alt: 'Birthday kitten with cake and pink tulips' },
+          { src: HEARTLY_CAT_SURPRISED, alt: 'Cute surprised blushing kitten' },
+          { src: HEARTLY_CAT_ROSE, alt: 'Kitten holding red rose and love letter' },
+          { src: HEARTLY_CAT_GIGGLE, alt: 'Giggling kitten with sparkles' }
+        ];
+        const picked = (state.giftSticker && HEARTLY_GIF_MAP[state.giftSticker]) ? HEARTLY_GIF_MAP[state.giftSticker] : null;
+        const teaser = picked
+          ? { src: picked.src, alt: picked.alt }
+          : pool[0]; // cat_bows_heart.png
+        const noPref = pool[1]; // cat_shy.png
+        const noCat = noPref.src !== teaser.src ? noPref : pool[4]; // fallback: cat_surprised.png
+        const yesPref = occ === 'birthday' ? pool[3] : pool[2]; // birthday -> cat_birthday.png, else cat_wink_kiss.png
+        const yesCat = (yesPref.src !== teaser.src && yesPref.src !== noCat.src)
+          ? yesPref
+          : (pool.find(c => c.src !== teaser.src && c.src !== noCat.src) || pool[2]);
+        return { teaser, noCat, yesCat };
+      }
+
       // --- SCREEN 2: "SOMETHING SPECIAL IS WAITING..." TEASER (VIDEO 00:07) ---
       function renderViralTeaser(occ, heading, sub, onOpen) {
         const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
         const stage = document.getElementById('scene-viral');
         function drawTeaser() {
+          const cats = getViralDistinctCats(occ);
           const teaserMedia = state.customGifDataUrl
             ? `<img src="${state.customGifDataUrl}" alt="Gift animation" class="w-32 h-32 object-cover rounded-2xl shadow-md border-2 border-white"/>`
-            : (isCoupleSticker(state.giftSticker) || !state.giftSticker
-                ? getMeowAnimatedHTML(occ, 'w-44 h-36', 'box')
-                : `<div class="viral-badge-circle"><span class="text-4xl hg-anim-float">${(STICKER_CATALOG[state.giftSticker] && STICKER_CATALOG[state.giftSticker].emoji) || '🎁'}</span></div>`);
+            : `<img src="${cats.teaser.src}" alt="${cats.teaser.alt}" class="w-40 h-40 object-contain rounded-2xl bg-white p-1.5 shadow-md border border-pink-100 hg-anim-float"/>`;
           stage.innerHTML = viralWrapShell(occ, `
             <h3 class="text-xl sm:text-2xl font-extrabold leading-snug text-[#991B1B]">${heading}</h3>
             <p class="text-xs opacity-75 mt-1 mb-3">${sub}</p>
@@ -7850,9 +7933,10 @@
           });
           document.getElementById('viral-no-teaser-btn').addEventListener('click', () => {
             playTone([340, 280], 0.14, 'triangle', 0.08);
+            const noCat = getViralDistinctCats(occ).noCat;
             stage.innerHTML = viralWrapShell(occ, `
               <h3 class="text-2xl font-extrabold text-[#991B1B] mt-1">Why did u click no!? 🥺</h3>
-              <div class="my-4 flex justify-center">${getMeowAnimatedHTML(occ, 'w-44 h-36', 'poke')}</div>
+              <div class="my-4 flex justify-center"><img src="${noCat.src}" alt="${noCat.alt}" class="w-40 h-40 object-contain rounded-2xl bg-white p-1.5 shadow-md border border-pink-100 hg-anim-float"/></div>
               <button type="button" id="viral-retry-yes-btn" class="viral-pill-btn !px-8" style="background:linear-gradient(135deg,#D9383A,#B91C1C);">TRY AGAIN</button>
             `);
             document.getElementById('viral-retry-yes-btn').addEventListener('click', drawTeaser);
@@ -7866,10 +7950,10 @@
       function renderViralGreeting(occ, onNext) {
         const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
         const stage = document.getElementById('scene-viral');
-        const useCoupleArt = (isCoupleSticker(state.giftSticker) || !state.giftSticker) && !state.customGifDataUrl;
-        const badgeArt = useCoupleArt
-          ? getMeowAnimatedHTML(occ, 'w-44 h-36', (occ === 'birthday' || occ === 'anniversary' || occ === 'newyear') ? 'cake' : 'hug')
-          : `<div class="viral-badge-circle">${occ === 'birthday' ? KAWAII_CAKE_SVG : `<span class="text-4xl hg-anim-float">${occ === 'girlfriend' ? '🌸' : occ === 'bestfriend' ? '🍀' : occ === 'anniversary' ? '🥂' : occ === 'proposal' ? '💍' : occ === 'apology' ? '🌤️' : occ === 'rakhi' ? '🪔' : '🎆'}</span>`}</div>`;
+        const yesCat = getViralDistinctCats(occ).yesCat;
+        const badgeArt = state.customGifDataUrl
+          ? `<img src="${yesCat.src}" alt="${yesCat.alt}" class="w-44 h-44 object-contain rounded-2xl bg-white p-1.5 shadow-md border border-pink-100 hg-anim-float"/>`
+          : `<img src="${yesCat.src}" alt="${yesCat.alt}" class="w-44 h-44 object-contain rounded-2xl bg-white p-1.5 shadow-md border border-pink-100 hg-anim-float"/>`;
         stage.innerHTML = viralWrapShell(occ, `
           <div class="flex justify-center">${badgeArt}</div>
           <h3 class="font-cute-script text-4xl font-bold leading-tight mt-2" style="color:${th.accent};">${th.title}<br/><span>${state.recipient} ❤️</span></h3>
