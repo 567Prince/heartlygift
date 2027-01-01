@@ -1033,6 +1033,129 @@
     .meow-bubble-anim { animation: meowBubblePop 2.8s ease-in-out infinite; }
     .meow-mini-heart { animation: meowFloatMiniHeart 2.1s ease-out infinite; }
 
+  
+    /* Cute Cat Couple (Grey + White Mochi) Animations */
+    @keyframes catCoupleBob {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      45% { transform: translateY(-5px) scale(0.98, 1.03); }
+      70% { transform: translateY(1px) scale(1.03, 0.97); }
+    }
+    @keyframes catPokeMove {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      40% { transform: translateX(7px) rotate(5deg); }
+      65% { transform: translateX(2px) rotate(2deg); }
+    }
+    @keyframes catSquishReact {
+      0%, 100% { transform: scale(1, 1) translateX(0px); }
+      40% { transform: scale(0.92, 1.06) translateX(4px); }
+      65% { transform: scale(1.03, 0.97) translateX(1px); }
+    }
+    @keyframes catHugSway {
+      0%, 100% { transform: rotate(-2.5deg) scale(1, 1); }
+      50% { transform: rotate(2.5deg) scale(1.04, 0.97); }
+    }
+    @keyframes catCandleFlicker {
+      0%, 100% { transform: scale(1) rotate(-3deg); opacity: 0.95; }
+      50% { transform: scale(1.16) rotate(4deg); opacity: 1; }
+    }
+    .cat-couple-bob { transform-origin: center bottom; animation: catCoupleBob 1.6s ease-in-out infinite; }
+    .cat-poke-anim { transform-origin: center; animation: catPokeMove 1.15s ease-in-out infinite; }
+    .cat-squish-anim { transform-origin: center; animation: catSquishReact 1.15s ease-in-out infinite; }
+    .cat-hug-sway { transform-origin: 80px 100px; animation: catHugSway 1.75s ease-in-out infinite; }
+    .cat-candle-flicker { transform-origin: center bottom; transform-box: fill-box; animation: catCandleFlicker 0.65s ease-in-out infinite; }
+
+  
+    /* =========================================================
+       DREAMY PASTEL PINK-LAVENDER 5-PAGE STORYBOOK TEMPLATE
+       ========================================================= */
+    @keyframes sbPageIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes sbFloatStar {
+      0%, 100% { transform: translateY(0px) scale(1) rotate(0deg); opacity: 0.72; }
+      50% { transform: translateY(-10px) scale(1.18) rotate(14deg); opacity: 1; }
+    }
+    @keyframes sbPulseRing {
+      0% { transform: scale(0.92); opacity: 0.55; }
+      50% { transform: scale(1.06); opacity: 0.25; }
+      100% { transform: scale(0.92); opacity: 0.55; }
+    }
+    @keyframes sbEnvelopeFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+      50% { transform: translateY(-7px) rotate(0.8deg); }
+    }
+    @keyframes sbCatHop {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      40% { transform: translateY(-8px) rotate(4deg); }
+      70% { transform: translateY(-2px) rotate(-2deg); }
+    }
+    .sb-stage {
+      min-height: 100vh;
+      width: 100%;
+      background: linear-gradient(158deg, #FFD0EB 0%, #F7ACD9 46%, #D9A9F6 100%);
+      position: relative;
+      overflow-x: hidden;
+      padding: 20px 16px 112px;
+      color: #4A1D38;
+    }
+    .sb-page-anim { animation: sbPageIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .sb-star { animation: sbFloatStar 3.4s ease-in-out infinite; pointer-events: none; }
+    .sb-ring { animation: sbPulseRing 4.2s ease-in-out infinite; pointer-events: none; }
+    .sb-env-float { animation: sbEnvelopeFloat 3.6s ease-in-out infinite; }
+    .sb-cat-hop { animation: sbCatHop 1.4s ease-in-out infinite; }
+
+    /* 3D Flip Memory Wall Cards */
+    .sb-flip-card { perspective: 1000px; cursor: pointer; }
+    .sb-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .sb-flip-card.flipped .sb-flip-inner { transform: rotateY(180deg); }
+    .sb-flip-front, .sb-flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+    }
+    .sb-flip-back { transform: rotateY(180deg); }
+
+    /* Ruled Lined Notebook Paper */
+    .sb-lined-paper {
+      background-color: #FFFDFB;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(233, 120, 168, 0.22) 31px,
+        rgba(233, 120, 168, 0.22) 32px
+      );
+      line-height: 32px;
+    }
+
+    /* Floating Pill Bottom Dock */
+    .sb-bottom-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 34px -8px rgba(138, 36, 94, 0.28);
+      border-radius: 9999px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
 </head>
@@ -1244,12 +1367,57 @@
       </div>
     </section>
 
+    <!-- 1.5 COMPACT BRAND TRUST BAR -->
+    <section id="section-trust-bar" class="bg-white/95 border-y border-pink-200/60 py-4 sm:py-5">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
+        <button type="button" class="policy-btn group flex items-center gap-2.5 text-left rounded-2xl px-3 py-2.5 bg-[#FFF9FB] hover:bg-[#FFF0F5] border border-pink-100 hover:border-pink-300/70 transition-all" data-policy="privacy">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="background:#FFE4EE; color:#E91E63;">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </span>
+          <div class="min-w-0">
+            <p class="text-[11px] sm:text-xs font-bold text-[#1C1829] leading-tight truncate">100% Private Links</p>
+            <p class="text-[10px] text-[#1C1829]/55 leading-tight mt-0.5 truncate">Only your URL opens it</p>
+          </div>
+        </button>
+
+        <button type="button" class="policy-btn group flex items-center gap-2.5 text-left rounded-2xl px-3 py-2.5 bg-[#FFF9FB] hover:bg-[#FFF0F5] border border-pink-100 hover:border-pink-300/70 transition-all" data-policy="privacy">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="background:#FFE4EE; color:#E91E63;">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </span>
+          <div class="min-w-0">
+            <p class="text-[11px] sm:text-xs font-bold text-[#1C1829] leading-tight truncate">90-Day Auto-Delete</p>
+            <p class="text-[10px] text-[#1C1829]/55 leading-tight mt-0.5 truncate">Photos never stored forever</p>
+          </div>
+        </button>
+
+        <button type="button" class="policy-btn group flex items-center gap-2.5 text-left rounded-2xl px-3 py-2.5 bg-[#FFF9FB] hover:bg-[#FFF0F5] border border-pink-100 hover:border-pink-300/70 transition-all" data-policy="delivery">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="background:#ECFDF5; color:#059669;">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+          </span>
+          <div class="min-w-0">
+            <p class="text-[11px] sm:text-xs font-bold text-[#1C1829] leading-tight truncate">Instant UPI Unlock</p>
+            <p class="text-[10px] text-[#1C1829]/55 leading-tight mt-0.5 truncate">Secured by Razorpay</p>
+          </div>
+        </button>
+
+        <button type="button" class="policy-btn group flex items-center gap-2.5 text-left rounded-2xl px-3 py-2.5 bg-[#FFF9FB] hover:bg-[#FFF0F5] border border-pink-100 hover:border-pink-300/70 transition-all" data-policy="refunds">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="background:#FEF3C7; color:#D97706;">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </span>
+          <div class="min-w-0">
+            <p class="text-[11px] sm:text-xs font-bold text-[#1C1829] leading-tight truncate">Free Preview First</p>
+            <p class="text-[10px] text-[#1C1829]/55 leading-tight mt-0.5 truncate">Pay ₹149 only if you love it</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
     <!-- 2. PICK THE OCCASION (WASHI-TAPE SCRAPBOOK POLAROID GRID) -->
     <section id="section-gifts" class="py-14 sm:py-20 reveal">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="mb-10">
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Pick the occasion</h2>
-          <p class="text-sm text-muted mt-1.5">All nine ready today (3 templates each!) — build any gift free first, pay ₹149 only when you love it.</p>
+          <p class="text-sm text-muted mt-1.5">All nine ready today (2 templates each!) — build any gift free first, pay ₹149 only when you love it.</p>
         </div>
 
         <div id="occasions-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
@@ -1911,48 +2079,59 @@
               <input id="b-gif-upload" type="file" accept="image/gif,image/webp,image/*" class="hidden" />
             </label>
           </div>
-          <div id="b-sticker-grid" class="grid grid-cols-3 sm:grid-cols-7 gap-2">
+          <div id="b-sticker-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
             <button type="button" data-sticker="meow" class="b-sticker-btn border-2 border-burgundy bg-blush/60 rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
-              <div class="w-9 h-9 mx-auto">
-                <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible" fill="none">
-                  <g class="meow-body-anim">
-                    <path d="M32 50L26 24L50 38Z" fill="#FFFDF9" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round" class="meow-ear-l"/>
-                    <path d="M88 50L94 24L70 38Z" fill="#FFFDF9" stroke="#3D2C35" stroke-width="4" stroke-linejoin="round" class="meow-ear-r"/>
-                    <ellipse cx="60" cy="68" rx="34" ry="30" fill="#FFFDF9" stroke="#3D2C35" stroke-width="4"/>
-                    <ellipse cx="42" cy="70" rx="5.5" ry="3.2" fill="#FFB3C6"/>
-                    <ellipse cx="78" cy="70" rx="5.5" ry="3.2" fill="#FFB3C6"/>
-                    <circle cx="48" cy="62" r="4" fill="#2B1E26" class="meow-eye-anim"/>
-                    <circle cx="72" cy="62" r="4" fill="#2B1E26" class="meow-eye-anim"/>
-                    <path d="M55 69Q60 74 65 69" stroke="#3D2C35" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M60 88C54 83 51 79 54 76C56.5 74 59 76 60 78C61 76 63.5 74 66 76C69 79 66 83 60 88Z" fill="#E91E63" class="meow-heart-anim"/>
+              <div class="w-12 h-10 mx-auto">
+                <svg viewBox="0 0 160 120" class="w-full h-full overflow-visible" fill="none">
+                  <path d="M80 24C75 19 72 15 75 12C77 10 79 12 80 14C81 12 83 10 85 12C88 15 85 19 80 24Z" fill="#E91E63" class="meow-heart-anim"/>
+                  <g class="cat-couple-bob">
+                    <path d="M35 45L31 27L48 36Z" fill="#B8C4B9" stroke="#38302E" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M72 45L76 27L59 36Z" fill="#B8C4B9" stroke="#38302E" stroke-width="4" stroke-linejoin="round"/>
+                    <ellipse cx="54" cy="60" rx="25" ry="22" fill="#B8C4B9" stroke="#38302E" stroke-width="4"/>
+                    <circle cx="46" cy="59" r="3" fill="#2A2220" class="meow-eye-anim"/>
+                    <circle cx="62" cy="59" r="3" fill="#2A2220" class="meow-eye-anim"/>
+                    <ellipse cx="40" cy="65" rx="4" ry="2.2" fill="#F4A3B4"/>
+                    <path d="M88 45L84 27L101 36Z" fill="#FFFDF9" stroke="#38302E" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M125 45L129 27L112 36Z" fill="#FFFDF9" stroke="#38302E" stroke-width="4" stroke-linejoin="round"/>
+                    <ellipse cx="106" cy="60" rx="25" ry="22" fill="#FFFDF9" stroke="#38302E" stroke-width="4"/>
+                    <circle cx="98" cy="59" r="3" fill="#2A2220" class="meow-eye-anim"/>
+                    <circle cx="114" cy="59" r="3" fill="#2A2220" class="meow-eye-anim"/>
+                    <ellipse cx="120" cy="65" rx="4" ry="2.2" fill="#F4A3B4"/>
                   </g>
+                  <rect x="28" y="70" width="104" height="40" rx="5" fill="#E6C386" stroke="#38302E" stroke-width="4"/>
+                  <path d="M28 70L14 82L28 84Z" fill="#D5AE6D" stroke="#38302E" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path d="M132 70L146 82L132 84Z" fill="#D5AE6D" stroke="#38302E" stroke-width="3.5" stroke-linejoin="round"/>
                 </svg>
               </div>
-              <p class="text-[11px] font-bold text-ink mt-0.5">Meow GIF</p>
+              <p class="text-[11px] font-bold text-ink mt-1">Cat Couple</p>
             </button>
-            <button type="button" data-sticker="hearts" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2.5 text-center transition-all">
-              <div class="text-2xl hg-anim-beat">💖</div>
-              <p class="text-[11px] font-semibold text-ink mt-1">Hearts</p>
+            <button type="button" data-sticker="gif_cuddle" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="gif_cuddle" src="" alt="Hearts Cuddle" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Cuddle</p>
             </button>
-            <button type="button" data-sticker="bear" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2.5 text-center transition-all">
-              <div class="text-2xl hg-anim-float">🧸</div>
-              <p class="text-[11px] font-semibold text-ink mt-1">Cute Hug</p>
+            <button type="button" data-sticker="gif_kiss" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="gif_kiss" src="" alt="Cheek Kiss" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Cheek Kiss</p>
             </button>
-            <button type="button" data-sticker="cake" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2.5 text-center transition-all">
-              <div class="text-2xl hg-anim-sparkle">🎂</div>
-              <p class="text-[11px] font-semibold text-ink mt-1">Party</p>
+            <button type="button" data-sticker="gif_hug" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="gif_hug" src="" alt="Comfort Hug" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Hug</p>
             </button>
-            <button type="button" data-sticker="fireworks" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2.5 text-center transition-all">
-              <div class="text-2xl hg-anim-sparkle">🎆</div>
-              <p class="text-[11px] font-semibold text-ink mt-1">Sparkle</p>
+            <button type="button" data-sticker="gif_wave_light" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="gif_wave_light" src="" alt="Happy Panda" class="w-full h-full object-contain rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Panda</p>
             </button>
-            <button type="button" data-sticker="rose" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2.5 text-center transition-all">
-              <div class="text-2xl hg-anim-orbit">🌹</div>
-              <p class="text-[11px] font-semibold text-ink mt-1">Rose</p>
+            <button type="button" data-sticker="gif_husky" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="gif_husky" src="" alt="Husky Dance" class="w-full h-full object-cover rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Husky</p>
             </button>
-            <button type="button" data-sticker="stars" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2.5 text-center transition-all">
-              <div class="text-2xl hg-anim-float">✨</div>
-              <p class="text-[11px] font-semibold text-ink mt-1">Starlight</p>
+            <button type="button" data-sticker="gif_vrcat" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="gif_vrcat" src="" alt="VR Cat" class="w-full h-full object-cover rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">VR Cat</p>
+            </button>
+            <button type="button" data-sticker="gif_catdance" class="b-sticker-btn border border-gold/30 bg-cream rounded-2xl p-2 text-center transition-all flex flex-col items-center justify-center">
+              <div class="w-12 h-12 rounded-xl bg-white p-0.5 overflow-hidden border border-pink-100"><img data-hg-thumb="gif_catdance" src="" alt="Dance Cat" class="w-full h-full object-cover rounded-lg"/></div>
+              <p class="text-[11px] font-semibold text-ink mt-1">Dance Cat</p>
             </button>
           </div>
           <div id="b-custom-gif-preview-wrap" class="hidden flex items-center justify-between gap-3 bg-cream border border-gold/30 rounded-2xl p-3">
@@ -2898,7 +3077,7 @@
         adminPass: '',
         giftSticker: 'meow',
         customGifDataUrl: '',
-        templateId: 'bday_cutie',
+        templateId: 'bday_storybook',
         giftTheme: 'velvet',
         musicMood: 'piano',
         scratchEnabled: true,
@@ -2981,7 +3160,13 @@
 
       // View Routing
       function showView(viewName, occasionId) {
-        if (occasionId) state.occasion = occasionId;
+        if (occasionId) {
+          state.occasion = occasionId;
+          if (typeof OCCASION_TEMPLATES !== 'undefined' && OCCASION_TEMPLATES[occasionId]) {
+            const oList = OCCASION_TEMPLATES[occasionId];
+            if (!oList.some(t => t.id === state.templateId)) state.templateId = oList[0].id;
+          }
+        }
         const home = document.getElementById('view-home');
         const header = document.getElementById('main-header');
         const builder = document.getElementById('view-builder');
@@ -4232,7 +4417,7 @@
         populatePreviewTexts();
         applyPreviewTheme();
         renderLetterProExtras();
-        if (state.musicMood && state.musicMood !== 'none' && state.soundOn) startAmbientMusic();
+        // Music starts ONLY after user taps Envelope / TAP ANYWHERE TO BEGIN / Open card button
         state.candleBlown = false;
         state.cakeCut = false;
         state.poppedBalloons = new Set();
@@ -4257,6 +4442,10 @@
 
       function launchOccasionFlow() {
         const activeTpl = (typeof getActiveTemplateMeta === 'function') ? getActiveTemplateMeta() : null;
+        if (activeTpl && activeTpl.storybook && typeof startStorybookExperience === 'function') {
+          startStorybookExperience(state.occasion);
+          return;
+        }
         if (activeTpl && activeTpl.viral && typeof startViralOccasionExperience === 'function') {
           startViralOccasionExperience(state.occasion);
           return;
@@ -5533,78 +5722,73 @@
       // =========================================================
       // PRO UPGRADES: STICKERS/GIFS, THEMES, AMBIENT MUSIC, SCRATCH CARD, COUPONS, KEEPSAKE, SOCIAL PROOF
       // =========================================================
-      function getMeowAnimatedHTML(occ, sizeClass) {
-        const isParty = occ === 'birthday' || occ === 'newyear';
-        const isSorry = occ === 'apology';
-        const bubbleText = isParty ? 'yay~ 🎉' : (isSorry ? 'sorry~ 🥺' : 'meow~ ♥');
-        const sz = sizeClass || 'w-24 h-24';
-        const partyHat = isParty ? `
-          <g transform="translate(0,-2)">
-            <polygon points="60,8 46,35 74,35" fill="#FF6B9D" stroke="#3D2C35" stroke-width="3" stroke-linejoin="round"/>
-            <line x1="51" y1="25" x2="69" y2="25" stroke="#FFE066" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="60" cy="8" r="5" fill="#FFE066" stroke="#3D2C35" stroke-width="2.5"/>
-          </g>` : '';
-        const blush = isSorry ? '#FF8FAB' : '#FFB3C6';
+      const HEARTLY_HUG_GIF = 'assets/hug.gif';
+      const HEARTLY_KISS_GIF = 'assets/kiss.gif';
+
+      const HEARTLY_CUDDLE_GIF = 'assets/cuddle.gif';
+      const HEARTLY_WAVE_LIGHT_GIF = 'assets/wave.gif';
+      const HEARTLY_WAVE_DARK_GIF = HEARTLY_WAVE_LIGHT_GIF;
+      const HEARTLY_HUSKY_GIF = 'assets/husky.gif';
+      const HEARTLY_VRCAT_GIF = 'assets/vrcat.gif';
+      const HEARTLY_CATDANCE_GIF = 'assets/catdance.gif';
+
+      const HEARTLY_GIF_MAP = {
+        gif_cuddle: { src: HEARTLY_CUDDLE_GIF, bg: 'bg-white', alt: 'Cute bear and panda cuddling with hearts', label: 'Hearts Cuddle' },
+        gif_kiss: { src: HEARTLY_KISS_GIF, bg: 'bg-white', alt: 'Cute bear and panda cheek kiss', label: 'Cheek Kiss' },
+        gif_hug: { src: HEARTLY_HUG_GIF, bg: 'bg-white', alt: 'Cute bear and panda hugging', label: 'Comfort Hug' },
+        gif_wave_light: { src: HEARTLY_WAVE_LIGHT_GIF, bg: 'bg-white', alt: 'Happy waving panda', label: 'Happy Panda' },
+        gif_wave_dark: { src: HEARTLY_WAVE_LIGHT_GIF, bg: 'bg-white', alt: 'Happy waving panda', label: 'Panda' },
+        gif_husky: { src: HEARTLY_HUSKY_GIF, bg: 'bg-white', alt: 'Dancing husky dog', label: 'Husky Dance' },
+        gif_vrcat: { src: HEARTLY_VRCAT_GIF, bg: 'bg-white', alt: 'Cat wearing VR headset', label: 'VR Cat' },
+        gif_catdance: { src: HEARTLY_CATDANCE_GIF, bg: 'bg-white', alt: 'Dancing calico cat', label: 'Dance Cat' }
+      };
+
+      function isCoupleSticker(id) {
+        return !id || id === 'meow' || Boolean(HEARTLY_GIF_MAP[id]);
+      }
+
+      function renderHeartlyGifCard(item, sz) {
+        const borderCls = 'border-pink-100';
         return `
           <div class="relative inline-flex items-center justify-center ${sz} select-none">
-            <span class="meow-bubble-anim absolute -top-2.5 -right-3 z-10 px-2 py-0.5 rounded-full bg-white text-[#E91E63] text-[10px] font-extrabold shadow-sm border border-pink-200 whitespace-nowrap">${bubbleText}</span>
-            <span class="meow-mini-heart absolute -top-1 left-0 text-xs text-[#E91E63]">♥</span>
-            <span class="meow-mini-heart absolute top-2 -right-1 text-[10px] text-[#FF6B9D]" style="animation-delay:0.8s;">♥</span>
-            <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible" fill="none" aria-label="Animated Meow Cat">
-              <!-- Ground shadow -->
-              <ellipse cx="60" cy="107" rx="30" ry="6" fill="rgba(61, 44, 53, 0.14)"/>
-              <!-- Wagging fluffy tail -->
-              <path d="M90 86C106 82 110 66 101 58" stroke="#3D2C35" stroke-width="9" stroke-linecap="round" class="meow-tail-anim"/>
-              <path d="M90 86C106 82 110 66 101 58" stroke="#FFFDF9" stroke-width="4.5" stroke-linecap="round" class="meow-tail-anim"/>
-              <g class="meow-body-anim">
-                <!-- Ears -->
-                <g class="meow-ear-l">
-                  <path d="M31 52L24 23L50 37Z" fill="#FFFDF9" stroke="#3D2C35" stroke-width="3.5" stroke-linejoin="round"/>
-                  <path d="M33 46L29 30L44 39Z" fill="#FFC2D4"/>
-                </g>
-                <g class="meow-ear-r">
-                  <path d="M89 52L96 23L70 37Z" fill="#FFFDF9" stroke="#3D2C35" stroke-width="3.5" stroke-linejoin="round"/>
-                  <path d="M87 46L91 30L76 39Z" fill="#FFC2D4"/>
-                </g>
-                ${partyHat}
-                <!-- Chubby mochi body -->
-                <ellipse cx="60" cy="72" rx="36" ry="31" fill="#FFFDF9" stroke="#3D2C35" stroke-width="3.5"/>
-                <!-- Forehead tabby stripes -->
-                <path d="M55 43V49M60 42V50M65 43V49" stroke="#E8D7DF" stroke-width="2.6" stroke-linecap="round"/>
-                <!-- Whiskers -->
-                <path d="M22 66L32 68M21 73L32 73M98 66L88 68M99 73L88 73" stroke="#3D2C35" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
-                <!-- Rosy cheeks -->
-                <ellipse cx="40" cy="72" rx="6.5" ry="3.8" fill="${blush}" opacity="0.85"/>
-                <ellipse cx="80" cy="72" rx="6.5" ry="3.8" fill="${blush}" opacity="0.85"/>
-                <!-- Blinking kawaii eyes -->
-                <g class="meow-eye-anim">
-                  <circle cx="47" cy="63" r="4.6" fill="#2B1E26"/>
-                  <circle cx="45.5" cy="61.3" r="1.6" fill="#FFFFFF"/>
-                  <circle cx="73" cy="63" r="4.6" fill="#2B1E26"/>
-                  <circle cx="71.5" cy="61.3" r="1.6" fill="#FFFFFF"/>
-                </g>
-                <!-- Tiny pink nose & cute 'w' meow mouth -->
-                <polygon points="57.5,67.5 62.5,67.5 60,70.2" fill="#FF8FAB"/>
-                <path d="M53.5 72.5Q56.8 76.5 60 72.5Q63.2 76.5 66.5 72.5" stroke="#3D2C35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Waving paws + beating heart -->
-                <ellipse cx="42" cy="87" rx="8" ry="6" fill="#FFFDF9" stroke="#3D2C35" stroke-width="3" class="meow-paw-anim"/>
-                <ellipse cx="78" cy="87" rx="8" ry="6" fill="#FFFDF9" stroke="#3D2C35" stroke-width="3"/>
-                <path d="M60 95C52 88.5 48 83.5 52 79.5C55 76.8 58.6 78.6 60 81.4C61.4 78.6 65 76.8 68 79.5C72 83.5 68 88.5 60 95Z" fill="#E91E63" stroke="#FFFFFF" stroke-width="1.6" class="meow-heart-anim"/>
-              </g>
-            </svg>
+            <div class="w-full h-full rounded-2xl ${item.bg} p-1 shadow-md border ${borderCls} flex items-center justify-center overflow-hidden">
+              <img src="${item.src}" alt="${item.alt}" class="w-full h-full object-contain rounded-xl" />
+            </div>
           </div>
         `;
       }
 
+      function getMeowAnimatedHTML(occ, sizeClass, pose) {
+        const sz = sizeClass || 'w-40 h-32';
+        // If user explicitly picked one of the uploaded GIF stickers in the Builder, display it
+        if (typeof state !== 'undefined' && state.giftSticker && HEARTLY_GIF_MAP[state.giftSticker]) {
+          return renderHeartlyGifCard(HEARTLY_GIF_MAP[state.giftSticker], sz);
+        }
+        const mode = pose || (occ === 'apology' ? 'poke' : 'box');
+        if (mode === 'poke') return renderHeartlyGifCard(HEARTLY_GIF_MAP.gif_kiss, sz);
+        if (mode === 'box') return renderHeartlyGifCard(HEARTLY_GIF_MAP.gif_cuddle, sz);
+        if (mode === 'cake') return renderHeartlyGifCard(HEARTLY_GIF_MAP.gif_wave_light, sz);
+        if (mode === 'wave') return renderHeartlyGifCard(HEARTLY_GIF_MAP.gif_wave_dark, sz);
+        return renderHeartlyGifCard(HEARTLY_GIF_MAP.gif_hug, sz);
+      }
+
       const STICKER_CATALOG = {
-        meow: { emoji: '🐱', label: 'Cute Meow GIF', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
-        hearts: { emoji: '💖', label: 'Floating Love', cls: 'hg-anim-beat', bg: 'from-rose-100 to-amber-50' },
-        bear: { emoji: '🧸', label: 'Warm Bear Hug', cls: 'hg-anim-float', bg: 'from-amber-100 to-orange-50' },
-        cake: { emoji: '🎂', label: 'Celebration Time', cls: 'hg-anim-sparkle', bg: 'from-pink-100 to-yellow-50' },
-        fireworks: { emoji: '🎆', label: 'Magic Sparkles', cls: 'hg-anim-sparkle', bg: 'from-indigo-100 to-amber-50' },
-        rose: { emoji: '🌹', label: 'Blooming Rose', cls: 'hg-anim-orbit', bg: 'from-rose-100 to-pink-50' },
-        stars: { emoji: '✨', label: 'Starlight Glow', cls: 'hg-anim-float', bg: 'from-amber-100 to-indigo-50' }
+        meow: { emoji: '🐱', label: 'Cat Couple', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        gif_cuddle: { emoji: '💕', label: 'Hearts Cuddle', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        gif_kiss: { emoji: '😘', label: 'Cheek Kiss', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        gif_hug: { emoji: '🤗', label: 'Comfort Hug', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        gif_wave_light: { emoji: '🐼', label: 'Happy Panda', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        gif_wave_dark: { emoji: '🐼', label: 'Panda', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        gif_husky: { emoji: '🐶', label: 'Husky Dance', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        gif_vrcat: { emoji: '😺', label: 'VR Cat', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true },
+        gif_catdance: { emoji: '🐱', label: 'Dance Cat', cls: 'meow-body-anim', bg: 'from-pink-100 to-rose-50', isMeow: true }
       };
+      // Hydrate Builder GIF picker thumbnails from shared base64 map (no duplicated bytes)
+      document.querySelectorAll('img[data-hg-thumb]').forEach(img => {
+        const key = img.getAttribute('data-hg-thumb');
+        if (HEARTLY_GIF_MAP[key]) img.src = HEARTLY_GIF_MAP[key].src;
+      });
+
 
       function syncProBuilderUI() {
         document.querySelectorAll('.b-sticker-btn').forEach(btn => {
@@ -5726,62 +5910,319 @@
         }
       }
 
-      // Built-in Zero-Copyright Ambient Web Audio Music Engine
+      // Safe Canvas roundRect polyfill for older Android / WhatsApp WebViews
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+          const rad = typeof r === 'number' ? r : (Array.isArray(r) ? r[0] : 0);
+          const rr = Math.min(rad, w / 2, h / 2);
+          this.moveTo(x + rr, y);
+          this.arcTo(x + w, y, x + w, y + h, rr);
+          this.arcTo(x + w, y + h, x, y + h, rr);
+          this.arcTo(x, y + h, x, y, rr);
+          this.arcTo(x, y, x + w, y, rr);
+          this.closePath();
+          return this;
+        };
+      }
+
+      // Unified Mobile-Safe Web Audio Music & Tactile SFX Engine
+      function getSharedAudioCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!window._hgAudioCtx) window._hgAudioCtx = new AudioCtx();
+        if (window._hgAudioCtx.state === 'suspended') {
+          window._hgAudioCtx.resume().catch(() => {});
+        }
+        return window._hgAudioCtx;
+      }
+
+      // Unlock AudioContext on very first user touch/click on mobile
+      ['pointerdown', 'touchstart', 'click'].forEach(evt => {
+        window.addEventListener(evt, () => { try { getSharedAudioCtx(); } catch (e) {} }, { once: true, passive: true });
+      });
+
+      function playEnvelopeOpenSFX() {
+        if (!state.soundOn) return;
+        const ctx = getSharedAudioCtx();
+        if (!ctx) return;
+        const notes = [392.0, 493.9, 587.3, 784.0, 987.8];
+        notes.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = f;
+          const t = ctx.currentTime + i * 0.065;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.11, t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.48);
+        });
+      }
+
+      function playCardFlipSFX() {
+        if (!state.soundOn) return;
+        const ctx = getSharedAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const t = ctx.currentTime;
+        osc.frequency.setValueAtTime(480, t);
+        osc.frequency.exponentialRampToValueAtTime(860, t + 0.09);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t); osc.stop(t + 0.16);
+      }
+
+      function playCuteMeowSFX() {
+        if (!state.soundOn) return;
+        const ctx = getSharedAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const t = ctx.currentTime;
+        osc.frequency.setValueAtTime(620, t);
+        osc.frequency.exponentialRampToValueAtTime(980, t + 0.11);
+        osc.frequency.exponentialRampToValueAtTime(540, t + 0.28);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.12, t + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.30);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t); osc.stop(t + 0.32);
+      }
+
+      // User-uploaded Hindi MP3 Soundtracks (embedded base64, 64kbps mono for fast mobile load)
+      const HEARTLY_AUDIO_HAMESHA = 'assets/hamesha.mp3';
+      const HEARTLY_AUDIO_TUMHO = 'assets/tumho.mp3';
+      const OCCASION_MP3_MAP = {
+        anniversary: HEARTLY_AUDIO_HAMESHA,
+        proposal:    HEARTLY_AUDIO_HAMESHA,
+        apology:     HEARTLY_AUDIO_HAMESHA,
+        rakhi:       HEARTLY_AUDIO_HAMESHA,
+        bestfriend:  HEARTLY_AUDIO_HAMESHA,
+        girlfriend:  HEARTLY_AUDIO_TUMHO,
+        birthday:    HEARTLY_AUDIO_TUMHO,
+        puzzle:      HEARTLY_AUDIO_TUMHO,
+        newyear:     HEARTLY_AUDIO_TUMHO
+      };
+      let hgAudioEl = null;
+      let hgAudioCurrentSrc = '';
+
+      function getActiveMp3Src() {
+        return OCCASION_MP3_MAP[state.occasion] || HEARTLY_AUDIO_TUMHO;
+      }
+
       let ambientTimer = null;
       let ambientPlaying = false;
+
+      // 9 Unique Signature Soundtracks (One distinct melody, tempo, & instrument tone per occasion!)
+      const OCCASION_SOUNDTRACKS = {
+        // 9 Unique Hindi / Indian Raag-Inspired Signature Melodies (copyright-free procedural Web Audio!)
+        birthday: {
+          title: 'Tum Ho Paas Mere', sub: 'Hindi Romantic Song · Birthday Special', tempo: 1950, padType: 'triangle', melType: 'sine', cutoff: 2500,
+          bars: [
+            { pad: [261.6, 329.6, 392.0], mel: [523.2, 587.3, 659.3, 587.3] },
+            { pad: [261.6, 329.6, 440.0], mel: [659.3, 784.0, 880.0, 784.0] },
+            { pad: [196.0, 261.6, 392.0], mel: [880.0, 784.0, 659.3, 587.3] },
+            { pad: [261.6, 329.6, 392.0], mel: [659.3, 587.3, 523.2, 392.0] }
+          ]
+        },
+        girlfriend: {
+          title: 'Tum Ho Paas Mere', sub: 'Hindi Romantic Song · For You', tempo: 2450, padType: 'sine', melType: 'sine', cutoff: 1750,
+          bars: [
+            { pad: [261.6, 329.6, 392.0], mel: [493.9, 587.3, 659.3, 740.0] },
+            { pad: [246.9, 293.7, 370.0], mel: [784.0, 740.0, 659.3, 587.3] },
+            { pad: [220.0, 277.2, 329.6], mel: [659.3, 740.0, 880.0, 740.0] },
+            { pad: [261.6, 329.6, 392.0], mel: [659.3, 587.3, 493.9, 523.2] }
+          ]
+        },
+        bestfriend: {
+          title: 'Hamesha Tera Saath Nibhaunga', sub: 'Hindi Friendship Song · Forever', tempo: 1650, padType: 'triangle', melType: 'triangle', cutoff: 2100,
+          bars: [
+            { pad: [293.7, 370.0, 440.0], mel: [587.3, 659.3, 740.0, 880.0] },
+            { pad: [196.0, 246.9, 293.7], mel: [987.8, 880.0, 740.0, 659.3] },
+            { pad: [220.0, 293.7, 370.0], mel: [740.0, 880.0, 987.8, 880.0] },
+            { pad: [293.7, 370.0, 440.0], mel: [740.0, 659.3, 587.3, 740.0] }
+          ]
+        },
+        anniversary: {
+          title: 'Hamesha Tera Saath Nibhaunga', sub: 'Hindi Love Song · Anniversary', tempo: 2550, padType: 'sine', melType: 'triangle', cutoff: 1900,
+          bars: [
+            { pad: [261.6, 329.6, 392.0], mel: [523.2, 659.3, 784.0, 698.5] },
+            { pad: [174.6, 220.0, 261.6], mel: [659.3, 587.3, 523.2, 659.3] },
+            { pad: [196.0, 246.9, 293.7], mel: [587.3, 698.5, 784.0, 932.3] },
+            { pad: [261.6, 329.6, 392.0], mel: [880.0, 784.0, 659.3, 523.2] }
+          ]
+        },
+        proposal: {
+          title: 'Hamesha Tera Saath Nibhaunga', sub: 'Hindi Love Song · Proposal', tempo: 2600, padType: 'sine', melType: 'sine', cutoff: 2300,
+          bars: [
+            { pad: [220.0, 261.6, 329.6], mel: [440.0, 523.2, 659.3, 784.0] },
+            { pad: [174.6, 220.0, 261.6], mel: [659.3, 587.3, 523.2, 440.0] },
+            { pad: [196.0, 246.9, 329.6], mel: [523.2, 659.3, 880.0, 784.0] },
+            { pad: [220.0, 261.6, 329.6], mel: [659.3, 523.2, 493.9, 440.0] }
+          ]
+        },
+        apology: {
+          title: 'Hamesha Tera Saath Nibhaunga', sub: 'Hindi Emotional Song · Sorry', tempo: 2700, padType: 'sine', melType: 'sine', cutoff: 1300,
+          bars: [
+            { pad: [196.0, 233.1, 293.7], mel: [587.3, 523.2, 466.2, 392.0] },
+            { pad: [155.6, 196.0, 233.1], mel: [466.2, 440.0, 392.0, 349.2] },
+            { pad: [174.6, 207.7, 261.6], mel: [523.2, 466.2, 440.0, 392.0] },
+            { pad: [196.0, 233.1, 293.7], mel: [466.2, 392.0, 349.2, 392.0] }
+          ]
+        },
+        puzzle: {
+          title: 'Tum Ho Paas Mere', sub: 'Hindi Romantic Song · Memories', tempo: 1850, padType: 'triangle', melType: 'sine', cutoff: 2350,
+          bars: [
+            { pad: [261.6, 329.6, 392.0], mel: [523.2, 587.3, 698.5, 784.0] },
+            { pad: [293.7, 349.2, 440.0], mel: [880.0, 784.0, 698.5, 659.3] },
+            { pad: [196.0, 246.9, 293.7], mel: [587.3, 659.3, 784.0, 987.8] },
+            { pad: [261.6, 329.6, 392.0], mel: [784.0, 659.3, 587.3, 523.2] }
+          ]
+        },
+        rakhi: {
+          title: 'Hamesha Tera Saath Nibhaunga', sub: 'Hindi Love Song · Rakhi Special', tempo: 2100, padType: 'triangle', melType: 'sine', cutoff: 2250,
+          bars: [
+            { pad: [261.6, 329.6, 392.0], mel: [523.2, 622.3, 659.3, 784.0] },
+            { pad: [220.0, 261.6, 329.6], mel: [880.0, 784.0, 698.5, 659.3] },
+            { pad: [196.0, 261.6, 392.0], mel: [659.3, 784.0, 880.0, 1046.5] },
+            { pad: [261.6, 329.6, 392.0], mel: [987.8, 880.0, 784.0, 523.2] }
+          ]
+        },
+        newyear: {
+          title: 'Tum Ho Paas Mere', sub: 'Hindi Romantic Song · New Year 2027', tempo: 1800, padType: 'triangle', melType: 'sine', cutoff: 2700,
+          bars: [
+            { pad: [261.6, 311.1, 392.0], mel: [523.2, 587.3, 622.3, 784.0] },
+            { pad: [233.1, 293.7, 349.2], mel: [880.0, 932.3, 784.0, 698.5] },
+            { pad: [196.0, 261.6, 392.0], mel: [698.5, 784.0, 932.3, 1046.5] },
+            { pad: [261.6, 311.1, 392.0], mel: [1046.5, 932.3, 784.0, 523.2] }
+          ]
+        }
+      };
+
       const MUSIC_CHORDS = {
-        piano: [[261.6, 329.6, 392.0], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 246.9, 293.7]],
-        birthday: [[261.6, 329.6, 392.0], [293.7, 369.9, 440.0], [329.6, 392.0, 493.9], [261.6, 392.0, 523.2]],
-        lofi: [[220.0, 261.6, 329.6, 392.0], [174.6, 220.0, 261.6, 329.6], [196.0, 246.9, 293.7, 349.2], [164.8, 196.0, 246.9, 293.7]]
+        piano: OCCASION_SOUNDTRACKS.girlfriend,
+        birthday: OCCASION_SOUNDTRACKS.birthday,
+        lofi: OCCASION_SOUNDTRACKS.apology
       };
       let chordStep = 0;
+
+      function getActiveSoundtrack() {
+        if (OCCASION_SOUNDTRACKS[state.occasion]) return OCCASION_SOUNDTRACKS[state.occasion];
+        return MUSIC_CHORDS[state.musicMood] || OCCASION_SOUNDTRACKS.birthday;
+      }
 
       function updateMusicButtonUI() {
         const lbl = document.getElementById('pv-music-label');
         if (lbl) lbl.textContent = ambientPlaying ? 'On' : 'Off';
+        const sbPill = document.getElementById('sb-sound-pill-label');
+        if (sbPill) sbPill.textContent = ambientPlaying ? '🔊 Music On' : '🔇 Sound Off';
+        const sbIcon = document.getElementById('sb-song-icon');
+        if (sbIcon) sbIcon.textContent = ambientPlaying ? '❚❚' : '▶';
       }
 
       function playAmbientStep() {
-        if (!ambientPlaying || !state.musicMood || state.musicMood === 'none') return;
-        const seq = MUSIC_CHORDS[state.musicMood] || MUSIC_CHORDS.piano;
-        const chord = seq[chordStep % seq.length];
+        if (!ambientPlaying) return;
+        const track = getActiveSoundtrack();
+        const bar = track.bars[chordStep % track.bars.length];
         chordStep += 1;
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          if (!window._hgAudioCtx) window._hgAudioCtx = new AudioCtx();
-          const ctx = window._hgAudioCtx;
-          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-          chord.forEach((freq, idx) => {
+          const ctx = getSharedAudioCtx();
+          if (!ctx) return;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = track.cutoff || 1900;
+          filter.connect(ctx.destination);
+
+          const stepSec = (track.tempo || 2200) / 1000;
+          const melGap = stepSec / 4.2;
+
+          // Warm sustained harmony pad
+          bar.pad.forEach((freq, idx) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = state.musicMood === 'lofi' ? 'triangle' : 'sine';
+            osc.type = track.padType || 'triangle';
             osc.frequency.value = freq;
-            const t0 = ctx.currentTime + idx * 0.14;
+            const t0 = ctx.currentTime + idx * 0.07;
             gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.exponentialRampToValueAtTime(0.028, t0 + 0.25);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.2);
+            gain.gain.exponentialRampToValueAtTime(0.062, t0 + 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + stepSec + 0.15);
             osc.connect(gain);
-            gain.connect(ctx.destination);
+            gain.connect(filter);
             osc.start(t0);
-            osc.stop(t0 + 2.3);
+            osc.stop(t0 + stepSec + 0.25);
+          });
+
+          // Distinct signature melody on top
+          bar.mel.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = track.melType || 'sine';
+            osc.frequency.value = freq;
+            const t0 = ctx.currentTime + idx * melGap;
+            const peak = track.melType === 'square' ? 0.045 : 0.088;
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.exponentialRampToValueAtTime(peak, t0 + 0.035);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + melGap * 1.35);
+            osc.connect(gain);
+            gain.connect(filter);
+            osc.start(t0);
+            osc.stop(t0 + melGap * 1.45);
           });
         } catch (e) {}
       }
 
       function startAmbientMusic() {
         stopAmbientMusic();
-        if (!state.musicMood || state.musicMood === 'none') { updateMusicButtonUI(); return; }
         ambientPlaying = true;
+        const mp3Src = getActiveMp3Src();
+        if (mp3Src) {
+          try {
+            if (!hgAudioEl) {
+              hgAudioEl = new Audio();
+              hgAudioEl.loop = true;
+              hgAudioEl.preload = 'auto';
+              hgAudioEl.volume = 0.85;
+            }
+            if (hgAudioCurrentSrc !== mp3Src) {
+              hgAudioEl.src = mp3Src;
+              hgAudioCurrentSrc = mp3Src;
+            }
+            const playPromise = hgAudioEl.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {
+                // Fallback to procedural melody if browser blocks MP3 autoplay
+                if (ambientPlaying && !ambientTimer) {
+                  const track = getActiveSoundtrack();
+                  chordStep = 0;
+                  playAmbientStep();
+                  ambientTimer = setInterval(playAmbientStep, track.tempo || 2200);
+                }
+              });
+            }
+            updateMusicButtonUI();
+            return;
+          } catch (e) {}
+        }
+        const track = getActiveSoundtrack();
         chordStep = 0;
         playAmbientStep();
-        ambientTimer = setInterval(playAmbientStep, 2400);
+        ambientTimer = setInterval(playAmbientStep, track.tempo || 2200);
         updateMusicButtonUI();
       }
 
       function stopAmbientMusic() {
         ambientPlaying = false;
         if (ambientTimer) { clearInterval(ambientTimer); ambientTimer = null; }
+        if (hgAudioEl) {
+          try { hgAudioEl.pause(); } catch (e) {}
+        }
+        if (typeof stopStorybookSongTimer === 'function') stopStorybookSongTimer();
         updateMusicButtonUI();
       }
 
@@ -5805,7 +6246,7 @@
           } else {
             const st = STICKER_CATALOG[state.giftSticker] || STICKER_CATALOG.meow;
             if (st.isMeow) {
-              stickerBox.innerHTML = `<div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-gradient-to-r ${st.bg} border border-pink-200 shadow-sm">${getMeowAnimatedHTML(state.occasion, 'w-14 h-14')}<span class="text-xs font-serif font-bold text-[#E91E63] tracking-wide">Meow~ Made with love</span></div>`;
+              stickerBox.innerHTML = `<div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white border border-pink-200 shadow-sm">${getMeowAnimatedHTML(state.occasion, 'w-20 h-16', 'hug')}<span class="text-xs font-serif font-bold text-[#E91E63] tracking-wide">Meow~ Made with love</span></div>`;
             } else {
               stickerBox.innerHTML = `<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-gradient-to-r ${st.bg} border border-gold/35 shadow-sm"><span class="text-3xl ${st.cls} inline-block">${st.emoji}</span><span class="text-xs font-serif font-bold text-burgundy tracking-wide">${st.label}</span></div>`;
             }
@@ -6300,49 +6741,40 @@
       // =========================================================
       const OCCASION_TEMPLATES = {
         birthday: [
-          { id: 'bday_cutie', name: 'Cutie Surprise', tag: 'Keypad + Puzzle', swatch: 'linear-gradient(135deg,#FFE4EE,#FFC5DA)', accent: '#E11D62', emoji: '🎀', previewClass: 'tpl-style-pastel', viral: true },
-          { id: 'bday_velvet', name: 'Velvet Midnight', tag: 'Cake & Balloons', swatch: '#241216', accent: '#E5C068', emoji: '🎂', previewClass: 'theme-velvet' },
-          { id: 'bday_starlight', name: 'Starlight Gala', tag: 'Fireworks', swatch: '#0E172E', accent: '#F2C94C', emoji: '🎆', previewClass: 'tpl-style-starlight' }
+          { id: 'bday_storybook', name: 'Dreamy Pastel Book', tag: '5-Page Animated', swatch: 'linear-gradient(135deg,#FFD0EB,#D9A9F6)', accent: '#E91E63', emoji: '💌', previewClass: 'tpl-style-pastel', storybook: true },
+          { id: 'bday_cutie', name: 'Couple Cat Surprise', tag: 'Keypad + Puzzle', swatch: 'linear-gradient(135deg,#FFE4EE,#FFC5DA)', accent: '#E11D62', emoji: '🎀', previewClass: 'tpl-style-pastel', viral: true }
         ],
         girlfriend: [
-          { id: 'gf_cutie', name: 'Pink Cloud Love', tag: 'Rose + Hearts Game', swatch: 'linear-gradient(135deg,#FFE6EC,#FFD1DC)', accent: '#E11D62', emoji: '🌸', previewClass: 'tpl-style-pastel', viral: true },
-          { id: 'gf_editorial', name: 'Love Gazette', tag: 'Vintage Print', swatch: '#F5EFE2', accent: '#8A4F32', emoji: '🗞️', previewClass: 'tpl-style-newspaper', masthead: 'The Love Gazette', mastheadKicker: 'EXCLUSIVE EDITION · FOR HER' },
-          { id: 'gf_candle', name: 'Candlelight Glow', tag: 'Warm Amber', swatch: '#32141E', accent: '#FFB057', emoji: '🕯️', previewClass: 'tpl-style-candle' }
+          { id: 'gf_storybook', name: 'Dreamy Pastel Book', tag: '5-Page Animated', swatch: 'linear-gradient(135deg,#FFD0EB,#D9A9F6)', accent: '#E91E63', emoji: '💌', previewClass: 'tpl-style-pastel', storybook: true },
+          { id: 'gf_cutie', name: 'Couple Cat Love', tag: 'Rose + Hearts Game', swatch: 'linear-gradient(135deg,#FFE6EC,#FFD1DC)', accent: '#E11D62', emoji: '🌸', previewClass: 'tpl-style-pastel', viral: true }
         ],
         bestfriend: [
-          { id: 'bf_cutie', name: 'Bestie Chaos Box', tag: 'Ticket + Spin Wheel', swatch: 'linear-gradient(135deg,#E6FBF2,#C7F2DF)', accent: '#059669', emoji: '🎡', previewClass: 'tpl-style-pastel', viral: true },
-          { id: 'bf_emerald', name: 'Emerald Museum', tag: 'Classic Green', swatch: '#0D352B', accent: '#E5B85B', emoji: '🍀', previewClass: 'tpl-style-emerald' },
-          { id: 'bf_yearbook', name: 'Bestie Yearbook', tag: 'Scrapbook', swatch: '#FFF4E6', accent: '#C85B4E', emoji: '📸', previewClass: 'tpl-style-pastel', masthead: 'Bestie Yearbook', mastheadKicker: 'CERTIFIED PARTNER-IN-CRIME' }
+          { id: 'bf_storybook', name: 'Dreamy Pastel Book', tag: '5-Page Animated', swatch: 'linear-gradient(135deg,#FFD0EB,#D9A9F6)', accent: '#E91E63', emoji: '💌', previewClass: 'tpl-style-pastel', storybook: true },
+          { id: 'bf_cutie', name: 'Couple Cat Bestie', tag: 'Ticket + Spin Wheel', swatch: 'linear-gradient(135deg,#E6FBF2,#C7F2DF)', accent: '#059669', emoji: '🎡', previewClass: 'tpl-style-pastel', viral: true }
         ],
         anniversary: [
-          { id: 'anniv_cutie', name: 'Forever Storybook', tag: 'Wax Seal + Flip Match', swatch: 'linear-gradient(135deg,#FFF2DF,#FDE0B8)', accent: '#D97706', emoji: '🃏', previewClass: 'tpl-style-pastel', viral: true },
-          { id: 'anniv_times', name: 'The Love Times', tag: 'Newspaper', swatch: '#F5EFE2', accent: '#6E4A2C', emoji: '📰', previewClass: 'tpl-style-newspaper', masthead: 'The Love Times', mastheadKicker: 'ANNIVERSARY SPECIAL EDITION' },
-          { id: 'anniv_candle', name: 'Candlelight Rose', tag: 'Warm Velvet', swatch: '#32141E', accent: '#F4A2B8', emoji: '🌹', previewClass: 'tpl-style-candle' }
+          { id: 'anniv_storybook', name: 'Dreamy Pastel Book', tag: '5-Page Animated', swatch: 'linear-gradient(135deg,#FFD0EB,#D9A9F6)', accent: '#E91E63', emoji: '💌', previewClass: 'tpl-style-pastel', storybook: true },
+          { id: 'anniv_cutie', name: 'Couple Cat Forever', tag: 'Wax Seal + Flip Match', swatch: 'linear-gradient(135deg,#FFF2DF,#FDE0B8)', accent: '#D97706', emoji: '🃏', previewClass: 'tpl-style-pastel', viral: true }
         ],
         proposal: [
-          { id: 'prop_cutie', name: 'Ring Box Magic', tag: 'Runaway No Game', swatch: 'linear-gradient(135deg,#F3E8FF,#E4CCFF)', accent: '#9333EA', emoji: '💍', previewClass: 'tpl-style-pastel', viral: true },
-          { id: 'prop_starry', name: 'Starry Forever', tag: 'Dreamy Night', swatch: '#0E172E', accent: '#E5C068', emoji: '✨', previewClass: 'tpl-style-starlight' },
-          { id: 'prop_velvet', name: 'Royal Velvet', tag: 'Deep Romance', swatch: '#241216', accent: '#E5C068', emoji: '👑', previewClass: 'theme-velvet' }
+          { id: 'prop_storybook', name: 'Dreamy Pastel Book', tag: '5-Page Animated', swatch: 'linear-gradient(135deg,#FFD0EB,#D9A9F6)', accent: '#E91E63', emoji: '💌', previewClass: 'tpl-style-pastel', storybook: true },
+          { id: 'prop_cutie', name: 'Couple Cat Ring Box', tag: 'Runaway No Game', swatch: 'linear-gradient(135deg,#F3E8FF,#E4CCFF)', accent: '#9333EA', emoji: '💍', previewClass: 'tpl-style-pastel', viral: true }
         ],
         apology: [
-          { id: 'apol_cutie', name: 'Rain to Sunshine', tag: 'Clouds + Forgive Me', swatch: 'linear-gradient(135deg,#E6F2FF,#C7E2FF)', accent: '#2563EB', emoji: '🌦️', previewClass: 'tpl-style-pastel', viral: true },
-          { id: 'apol_paper', name: 'Honest Letter', tag: 'Warm Paper', swatch: '#F5EFE2', accent: '#3B82F6', emoji: '💌', previewClass: 'tpl-style-newspaper', masthead: 'From My Heart', mastheadKicker: 'AN HONEST NOTE FOR YOU' },
-          { id: 'apol_rain', name: 'Quiet Midnight', tag: 'Soft Blue', swatch: '#102038', accent: '#93C5FD', emoji: '💙', previewClass: 'tpl-style-rain' }
+          { id: 'apol_storybook', name: 'Dreamy Pastel Book', tag: '5-Page Animated', swatch: 'linear-gradient(135deg,#FFD0EB,#D9A9F6)', accent: '#E91E63', emoji: '💌', previewClass: 'tpl-style-pastel', storybook: true },
+          { id: 'apol_cutie', name: 'Couple Cat Sorry', tag: 'Clouds + Forgive Me', swatch: 'linear-gradient(135deg,#E6F2FF,#C7E2FF)', accent: '#2563EB', emoji: '🌦️', previewClass: 'tpl-style-pastel', viral: true }
         ],
         puzzle: [
-          { id: 'puz_cutie', name: 'Fix The Picture', tag: '3×3 Photo Swap', swatch: 'linear-gradient(135deg,#FFF0E5,#FFD8BE)', accent: '#EA580C', emoji: '🧩', previewClass: 'tpl-style-pastel', viral: true },
-          { id: 'puz_midnight', name: 'Midnight Tiles', tag: 'Dark Sleek', swatch: '#1B1326', accent: '#E5C068', emoji: '✨', previewClass: 'tpl-style-starlight' },
-          { id: 'puz_emerald', name: 'Royal Frame', tag: 'Emerald Gold', swatch: '#0D352B', accent: '#E5B85B', emoji: '🖼️', previewClass: 'tpl-style-emerald' }
+          { id: 'puz_storybook', name: 'Dreamy Pastel Book', tag: '5-Page Animated', swatch: 'linear-gradient(135deg,#FFD0EB,#D9A9F6)', accent: '#E91E63', emoji: '💌', previewClass: 'tpl-style-pastel', storybook: true },
+          { id: 'puz_cutie', name: 'Couple Cat Puzzle', tag: '3×3 Photo Swap', swatch: 'linear-gradient(135deg,#FFF0E5,#FFD8BE)', accent: '#EA580C', emoji: '🧩', previewClass: 'tpl-style-pastel', viral: true }
         ],
         rakhi: [
-          { id: 'rakhi_cutie', name: 'Sacred Rakhi Box', tag: 'Tie Rakhi + Shagun', swatch: 'linear-gradient(135deg,#FFF2DC,#FFE0AC)', accent: '#C2522B', emoji: '🧧', previewClass: 'tpl-style-pastel', viral: true },
-          { id: 'rakhi_maroon', name: 'Royal Maroon Diya', tag: 'Festive Gold', swatch: '#3E161E', accent: '#FF9F1C', emoji: '🪔', previewClass: 'tpl-style-marigold' },
-          { id: 'rakhi_scrap', name: 'Childhood Album', tag: 'Warm Cream', swatch: '#FFF4E6', accent: '#C2522B', emoji: '🧵', previewClass: 'tpl-style-newspaper', masthead: 'Sibling Chronicles', mastheadKicker: 'HAPPY RAKSHA BANDHAN' }
+          { id: 'rakhi_storybook', name: 'Dreamy Pastel Book', tag: '5-Page Animated', swatch: 'linear-gradient(135deg,#FFD0EB,#D9A9F6)', accent: '#E91E63', emoji: '💌', previewClass: 'tpl-style-pastel', storybook: true },
+          { id: 'rakhi_cutie', name: 'Couple Cat Rakhi', tag: 'Tie Rakhi + Shagun', swatch: 'linear-gradient(135deg,#FFF2DC,#FFE0AC)', accent: '#C2522B', emoji: '🧧', previewClass: 'tpl-style-pastel', viral: true }
         ],
         newyear: [
-          { id: 'ny_cutie', name: '2027 Party Vault', tag: 'Fireworks + Balloons', swatch: 'linear-gradient(135deg,#171E42,#2B1E4A)', accent: '#F59E0B', emoji: '🎆', previewClass: 'tpl-style-starlight', viral: true },
-          { id: 'ny_gazette', name: '2026 Rewind', tag: 'Editorial Print', swatch: '#F5EFE2', accent: '#B88228', emoji: '🥂', previewClass: 'tpl-style-newspaper', masthead: 'The 2026 Rewind', mastheadKicker: 'WELCOME 2027 · SPECIAL EDITION' },
-          { id: 'ny_velvet', name: 'Champagne Toast', tag: 'Warm Luxury', swatch: '#32141E', accent: '#E5C068', emoji: '✨', previewClass: 'tpl-style-candle' }
+          { id: 'ny_storybook', name: 'Dreamy Pastel Book', tag: '5-Page Animated', swatch: 'linear-gradient(135deg,#FFD0EB,#D9A9F6)', accent: '#E91E63', emoji: '💌', previewClass: 'tpl-style-pastel', storybook: true },
+          { id: 'ny_cutie', name: 'Couple Cat 2027', tag: 'Fireworks + Balloons', swatch: 'linear-gradient(135deg,#171E42,#2B1E4A)', accent: '#F59E0B', emoji: '🎆', previewClass: 'tpl-style-starlight', viral: true }
         ]
       };
 
@@ -6575,6 +7007,685 @@
         return [{ src: 'data:image/jpeg;base64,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', caption: 'Just us ✨' }];
       }
 
+
+      // =========================================================
+      // DREAMY PASTEL PINK-LAVENDER 5-PAGE STORYBOOK ENGINE
+      // (Envelope -> Hero + Our Song -> 3D Flip Memory Wall -> Certificate + Download -> Lined Note)
+      // =========================================================
+      let sbSongInterval = null;
+      let sbSongSec = 0;
+
+      function stopStorybookSongTimer() {
+        if (sbSongInterval) { clearInterval(sbSongInterval); sbSongInterval = null; }
+      }
+
+      function getStorybookMeta(occ) {
+        const map = {
+          birthday:    { stamp: 'BIRTHDAY',    kicker: 'HAPPY BIRTHDAY 🎂',     sub: 'happy birthday ✦',    honourKicker: 'A BIRTHDAY HONOUR',    certHeading: 'the birthday certificate',    certTitle: 'Officially My Birthday Star',    b2: 'Be celebrated. The birthday starts today, and the party never really ends.' },
+          girlfriend:  { stamp: 'MY LOVE',     kicker: 'JUST FOR YOU 💖',       sub: 'my favourite person ✦', honourKicker: 'A LOVE HONOUR',        certHeading: 'the love certificate',        certTitle: 'Officially My Forever Star',     b2: 'Be celebrated. Every ordinary day turns magical simply because you are in it.' },
+          bestfriend:  { stamp: 'BESTIE',      kicker: 'TO MY BESTIE 🫶',       sub: 'best friend forever ✦', honourKicker: 'A BESTIE HONOUR',      certHeading: 'the bestie certificate',      certTitle: 'Officially My Day-One Star',     b2: 'Be celebrated. Unlimited late-night talks, inside jokes, and snack runs included.' },
+          anniversary: { stamp: 'ANNIVERSARY', kicker: 'HAPPY ANNIVERSARY 🥂',  sub: 'happy anniversary ✦', honourKicker: 'AN ANNIVERSARY HONOUR', certHeading: 'the anniversary certificate', certTitle: 'Officially My Favourite Chapter', b2: 'Be celebrated. Every year together just gets warmer, louder, and sweeter.' },
+          proposal:    { stamp: 'FOR YOU',     kicker: 'ONE QUESTION 💍',       sub: 'will you be mine ✦',  honourKicker: 'A FOREVER HONOUR',     certHeading: 'the forever certificate',     certTitle: 'Officially My Always & Forever', b2: 'Be celebrated. Choosing you today, tomorrow, and every single day after.' },
+          apology:     { stamp: 'I AM SORRY',  kicker: 'FROM MY HEART 💌',      sub: 'please forgive me ✦', honourKicker: 'A PEACE HONOUR',       certHeading: 'the apology certificate',     certTitle: 'Officially Always Right',        b2: 'Be celebrated. Extra patience, warm hugs, and zero excuses from my side.' },
+          puzzle:      { stamp: 'MEMORIES',    kicker: 'OUR MEMORIES 🧩',       sub: 'our favourite moments ✦', honourKicker: 'A MEMORY HONOUR',    certHeading: 'the memory certificate',      certTitle: 'Officially My Favourite Memory', b2: 'Be celebrated. Every snapshot with you deserves its own little frame.' },
+          rakhi:       { stamp: 'RAKHI',       kicker: 'HAPPY RAKSHA BANDHAN 🪔', sub: 'happy rakhi ✦',     honourKicker: 'A SIBLING HONOUR',     certHeading: 'the sibling certificate',     certTitle: 'Officially Best Sibling Ever',   b2: 'Be celebrated. Lifelong teasing rights + guaranteed shagun & support.' },
+          newyear:     { stamp: 'NEW YEAR',    kicker: 'HAPPY NEW YEAR 🎆',     sub: 'happy new year ✦',    honourKicker: 'A NEW YEAR HONOUR',    certHeading: 'the new year certificate',    certTitle: 'Officially My New Year Star',    b2: 'Be celebrated. The New Year starts today, and the good days never really end.' }
+        };
+        return map[occ] || map.birthday;
+      }
+
+      function downloadStorybookCertificatePNG(occ, certTitle, b2) {
+        const c = document.createElement('canvas');
+        c.width = 900;
+        c.height = 1180;
+        const ctx = c.getContext('2d');
+
+        // Pastel pink-lavender backdrop
+        const g = ctx.createLinearGradient(0, 0, 900, 1180);
+        g.addColorStop(0, '#FFD0EB');
+        g.addColorStop(0.5, '#F7ACD9');
+        g.addColorStop(1, '#D9A9F6');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 900, 1180);
+
+        // Cream parchment card
+        ctx.save();
+        ctx.shadowColor = 'rgba(120, 30, 80, 0.18)';
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 14;
+        ctx.fillStyle = '#FFFDF9';
+        ctx.beginPath();
+        ctx.roundRect(64, 68, 772, 1044, 34);
+        ctx.fill();
+        ctx.restore();
+
+        // Dashed pink double inner border
+        ctx.strokeStyle = 'rgba(233, 30, 99, 0.35)';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath();
+        ctx.roundRect(92, 96, 716, 988, 22);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Honour Seal Circle (top-right)
+        ctx.save();
+        ctx.translate(724, 178);
+        ctx.rotate(0.18);
+        ctx.fillStyle = '#FFE4EE';
+        ctx.strokeStyle = '#E91E63';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#E91E63';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.fillText('HONOUR', 0, -4);
+        ctx.fillText('SEAL ✦', 0, 16);
+        ctx.restore();
+
+        // Headings
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#B86B8B';
+        ctx.font = 'bold 18px system-ui, sans-serif';
+        ctx.fillText('CERTIFICATE OF HONOUR', 450, 180);
+
+        ctx.fillStyle = '#3B182C';
+        ctx.font = 'bold 42px Georgia, serif';
+        ctx.fillText(certTitle, 450, 236);
+
+        ctx.fillStyle = '#7A5468';
+        ctx.font = 'italic 20px Georgia, serif';
+        ctx.fillText('This sparkling title is hereby presented to', 450, 282);
+
+        ctx.fillStyle = '#E91E63';
+        ctx.font = 'italic bold 58px Georgia, serif';
+        ctx.fillText(state.recipient || 'You', 450, 354);
+
+        ctx.fillStyle = '#7A5468';
+        ctx.font = 'italic 19px Georgia, serif';
+        ctx.fillText('is entitled to the following honours, forever:', 450, 422);
+
+        const bullets = [
+          '✦  Be heard. Every wish and little dream counts.',
+          '✦  ' + b2,
+          '✦  Be treated like royalty. Extra hugs & good fries. No exceptions.',
+          '✦  Shine always. Crown optional, sparkle mandatory.',
+          '✦  Terms: valid forever, non-refundable, non-transferable.'
+        ];
+        ctx.textAlign = 'left';
+        let by = 492;
+        bullets.forEach(line => {
+          ctx.fillStyle = '#4A1D38';
+          ctx.font = '600 21px system-ui, -apple-system, sans-serif';
+          // Simple wrap at 52 chars
+          const words = line.split(' ');
+          let cur = '';
+          words.forEach(w => {
+            if ((cur + ' ' + w).length > 52) {
+              ctx.fillText(cur.trim(), 138, by);
+              by += 32;
+              cur = '    ' + w;
+            } else {
+              cur += (cur ? ' ' : '') + w;
+            }
+          });
+          if (cur.trim()) { ctx.fillText(cur.trim(), 138, by); by += 46; }
+        });
+
+        // Signatures
+        ctx.strokeStyle = 'rgba(74, 29, 56, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(160, 955); ctx.lineTo(390, 955);
+        ctx.moveTo(510, 955); ctx.lineTo(740, 955);
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#3B182C';
+        ctx.font = 'italic bold 32px Georgia, serif';
+        ctx.fillText(state.sender || 'With Love', 275, 938);
+        ctx.fillText('the cat 🐾', 625, 938);
+
+        ctx.fillStyle = '#8C6478';
+        ctx.font = '600 16px system-ui, sans-serif';
+        ctx.fillText('issued by', 275, 984);
+        ctx.fillText('honorary witness', 625, 984);
+
+        ctx.fillStyle = '#B86B8B';
+        ctx.font = '600 15px system-ui, sans-serif';
+        ctx.fillText('HeartlyGift · Made with love ♥', 450, 1052);
+
+        const a = document.createElement('a');
+        a.download = `HeartlyGift-Certificate-${(state.recipient || 'Star').replace(/[^a-zA-Z0-9]/g, '')}.png`;
+        a.href = c.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Certificate downloaded!');
+      }
+
+      function startStorybookExperience(occ) {
+        const meta = getStorybookMeta(occ);
+        const stage = document.getElementById('scene-viral');
+        const _rawPhotos = (state.photos && state.photos.length) ? state.photos : (typeof SAMPLE_PHOTOS !== 'undefined' ? SAMPLE_PHOTOS : []);
+        const _toPhotoSrc = (item) => {
+          if (!item) return '';
+          return typeof item === 'string' ? item : (item.src || item.url || item.dataUrl || '');
+        };
+        const _validPhotos = _rawPhotos.map(_toPhotoSrc).filter(Boolean);
+        const p0 = _validPhotos[0] || '';
+        const p1 = _validPhotos[1] || p0;
+        const p2 = _validPhotos[2] || p0;
+        const memNotes = [
+          (state.wishes && state.wishes[0]) || 'Still my favourite smile in the whole world 💗',
+          (state.wishes && state.wishes[1]) || 'Every moment with you feels like home ✨',
+          (state.wishes && state.wishes[2]) || 'You make ordinary days unforgettable 🌷',
+          `So lucky to have you in my life, ${state.recipient} ♥`
+        ];
+
+        let curPage = 1;
+        stopStorybookSongTimer();
+
+        function ambientDecor() {
+          return `
+            <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+              <div class="sb-ring absolute -top-10 -left-10 w-44 h-44 rounded-full border-2 border-[#E91E63]/30 flex items-center justify-center">
+                <span class="text-3xl text-[#E91E63]/60">★</span>
+              </div>
+              <span class="sb-star absolute top-16 right-8 text-xl text-amber-300">✦</span>
+              <span class="sb-star absolute top-1/3 left-6 text-lg text-[#E91E63]/50" style="animation-delay:0.9s;">♡</span>
+              <span class="sb-star absolute top-1/2 right-6 text-2xl text-white/80" style="animation-delay:1.5s;">✦</span>
+              <span class="sb-star absolute bottom-32 left-10 text-xl text-amber-200" style="animation-delay:0.5s;">★</span>
+              <span class="sb-star absolute bottom-44 right-10 text-lg text-[#E91E63]/55" style="animation-delay:1.9s;">♡</span>
+            </div>
+          `;
+        }
+
+        function bottomDock(page) {
+          const dots = [1, 2, 3, 4, 5].map(n => `
+            <button type="button" data-sb-dot="${n}" class="h-2 rounded-full transition-all ${n === page ? 'w-5 bg-[#E91E63]' : 'w-2 bg-pink-200 hover:bg-pink-300'}" aria-label="Page ${n}"></button>
+          `).join('');
+          const nextLabel = page === 1 ? 'Open ✉' : (page === 5 ? 'Relive ↻' : 'Next →');
+          return `
+            <div class="sb-bottom-dock">
+              <button type="button" id="sb-back-btn" class="px-3.5 py-2 rounded-full text-xs font-bold text-[#4A1D38] hover:bg-pink-50 transition-colors ${page === 1 ? 'opacity-40' : ''}">← Back</button>
+              <div class="flex items-center gap-1.5 px-1">${dots}</div>
+              <button type="button" id="sb-next-btn" class="px-4 py-2 rounded-full text-xs font-extrabold text-white shadow-md transition-transform active:scale-95" style="background: linear-gradient(135deg, #FF7B89 0%, #E91E63 100%);">${nextLabel}</button>
+            </div>
+          `;
+        }
+
+        function renderPage(page) {
+          curPage = page;
+          stopStorybookSongTimer();
+          let inner = '';
+
+          // PAGE 1: ENVELOPE COVER (00:00 - 00:03)
+          if (page === 1) {
+            inner = `
+              <div class="sb-page-anim relative z-10 min-h-[78vh] max-w-md mx-auto flex flex-col items-center justify-center text-center">
+                <div id="sb-open-env-area" class="sb-env-float cursor-pointer relative w-full max-w-[330px] pt-16">
+                  <!-- Peeking White Letter Card -->
+                  <div class="relative z-10 mx-4 bg-white rounded-2xl px-6 pt-7 pb-14 shadow-lg border border-pink-100 text-center" style="transform: rotate(-1.2deg);">
+                    <h2 class="font-serif italic text-3xl font-bold text-[#4A1D38]">Hey You!</h2>
+                    <p class="font-serif italic text-sm text-[#7A4B63] mt-3 leading-relaxed">I made a little something<br/>just for you...</p>
+                    <p class="font-serif italic text-sm font-semibold text-[#E91E63] mt-2">${meta.sub}</p>
+                  </div>
+                  <!-- Peach Folded Envelope Front -->
+                  <div class="relative z-20 -mt-12 rounded-2xl h-36 shadow-xl border border-amber-200/80 overflow-hidden" style="background: linear-gradient(180deg, #FFE4B8 0%, #FFD39B 100%);">
+                    <svg viewBox="0 0 320 140" class="w-full h-full" preserveAspectRatio="none">
+                      <polygon points="0,0 160,78 320,0" fill="#FFF0D4" opacity="0.88"/>
+                      <polyline points="0,0 160,78 320,0" fill="none" stroke="#F4B87A" stroke-width="2"/>
+                    </svg>
+                    <!-- Gold Star Wax Seal -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center shadow-md" style="background: radial-gradient(circle, #FFE066 0%, #F59E0B 100%);">
+                      <span class="text-white text-xl">★</span>
+                    </div>
+                    <!-- Dashed Postage Stamp -->
+                    <div class="absolute bottom-3.5 left-4 bg-white/95 border border-dashed border-[#E91E63]/60 rounded px-2.5 py-1 text-[9px] font-extrabold tracking-widest text-[#E91E63]" style="transform: rotate(-4deg);">${meta.stamp}</div>
+                  </div>
+                  <!-- Cute Bouncing Mini Cat at Bottom-Right -->
+                  <div class="sb-cat-hop absolute -bottom-3 -right-2 z-30 pointer-events-none">${getMeowAnimatedHTML(occ, 'w-16 h-14', 'box')}</div>
+                </div>
+                <p id="sb-tap-begin-text" class="mt-9 text-[11px] font-bold uppercase tracking-[0.28em] text-[#6D3254]/70 animate-pulse cursor-pointer select-none py-2 px-4 rounded-full hover:bg-white/40 transition">TAP ANYWHERE TO BEGIN</p>
+              </div>
+            `;
+          }
+
+          // PAGE 2: HERO PHOTO + FROSTED MESSAGE + 3 MINI POLAROIDS + "NOW PLAYING: OUR SONG" (00:05 - 00:16)
+          else if (page === 2) {
+            inner = `
+              <div class="sb-page-anim relative z-10 max-w-md mx-auto space-y-5 pt-2 text-center">
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#8E3A67]">${meta.kicker}</p>
+                  <h2 class="font-serif text-4xl font-bold text-[#E91E63] mt-1">To ${state.recipient}</h2>
+                  <div class="inline-block mt-2.5 px-6 py-1.5 rounded-sm shadow-sm text-sm font-serif italic font-bold text-[#5A1F3E]" style="background: linear-gradient(90deg, #FFE0A3, #FFB5CE); transform: rotate(-1.5deg);">
+                    from ${state.sender} ✦
+                  </div>
+                </div>
+
+                <!-- Hero Tilted Polaroid -->
+                <div class="mx-auto max-w-[300px] bg-white p-3.5 pb-6 rounded-xl shadow-xl border border-pink-100" style="transform: rotate(-1.8deg);">
+                  <div class="w-full aspect-square rounded-lg overflow-hidden bg-white flex items-center justify-center">
+                    ${state.customGifDataUrl
+                      ? `<img src="${state.customGifDataUrl}" alt="Gift" class="w-full h-full object-cover"/>`
+                      : (isCoupleSticker(state.giftSticker)
+                          ? `<div class="w-full h-full flex flex-col items-center justify-center bg-white p-3">${getMeowAnimatedHTML(occ, 'w-52 h-44', 'box')}</div>`
+                          : `<img src="${p0}" alt="${state.recipient}" class="w-full h-full object-cover"/>`)}
+                  </div>
+                </div>
+
+                <!-- Frosted Message Card -->
+                <div class="bg-white/88 backdrop-blur-md rounded-3xl p-5 shadow-md border border-white text-left">
+                  <p class="text-sm text-[#4A1D38] leading-relaxed font-medium">
+                    Today is all about you, so instead of a rushed text, I built you a little corner of the internet to say it properly. Stay a while, there's a bit to read.
+                  </p>
+                </div>
+
+                <!-- 3 Mini Tilted Animated GIF Polaroids (Together Side-by-Side) -->
+                <div class="grid grid-cols-3 gap-2.5 pt-1">
+                  <div class="bg-white p-1.5 pb-3 rounded-lg shadow-md border border-pink-100/80" style="transform: rotate(-3deg);">
+                    <div class="w-full aspect-square rounded overflow-hidden bg-white flex items-center justify-center">
+                      <img src="${HEARTLY_CUDDLE_GIF}" alt="Bear and panda cuddling with hearts" class="w-full h-full object-contain"/>
+                    </div>
+                  </div>
+                  <div class="bg-white p-1.5 pb-3 rounded-lg shadow-md border border-pink-100/80" style="transform: rotate(1.5deg);">
+                    <div class="w-full aspect-square rounded overflow-hidden bg-white flex items-center justify-center">
+                      <img src="${HEARTLY_KISS_GIF}" alt="Bear and panda cheek kiss" class="w-full h-full object-contain"/>
+                    </div>
+                  </div>
+                  <div class="bg-white p-1.5 pb-3 rounded-lg shadow-md border border-pink-100/80" style="transform: rotate(-2deg);">
+                    <div class="w-full aspect-square rounded overflow-hidden bg-white flex items-center justify-center">
+                      <img src="${HEARTLY_WAVE_LIGHT_GIF}" alt="Cute happy waving panda" class="w-full h-full object-contain"/>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- NOW PLAYING: Our Song Interactive Player -->
+                <div class="bg-white/92 backdrop-blur-md rounded-3xl p-4 shadow-lg border border-white text-left">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-16 h-16 rounded-2xl overflow-hidden bg-white border border-pink-100 shrink-0 flex items-center justify-center p-1">
+                      <img src="${HEARTLY_HUG_GIF}" alt="Bear and panda hugging" class="w-full h-full object-contain rounded-xl"/>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-[#E91E63]">NOW PLAYING</p>
+                      <p class="font-serif text-lg font-bold text-[#3B182C] leading-tight">${(typeof getActiveSoundtrack === 'function' ? getActiveSoundtrack().title : 'Our Song')}</p>
+                      <p class="text-[11px] text-[#8A5A72]">${(typeof getActiveSoundtrack === 'function' ? getActiveSoundtrack().sub : "the one that's ours")}</p>
+                    </div>
+                  </div>
+                  <div class="mt-3 flex items-center gap-3">
+                    <button type="button" id="sb-song-toggle" class="w-9 h-9 rounded-full flex items-center justify-center text-white shadow-md shrink-0 transition-transform active:scale-95" style="background: linear-gradient(135deg, #FF7B89, #E91E63);" aria-label="Play or pause song">
+                      <span id="sb-song-icon" class="text-xs font-bold">▶</span>
+                    </button>
+                    <div class="flex-1 h-1.5 rounded-full bg-pink-100 overflow-hidden">
+                      <div id="sb-song-bar" class="h-full w-0 rounded-full transition-all duration-300" style="background: linear-gradient(90deg, #FF7B89, #E91E63);"></div>
+                    </div>
+                    <span id="sb-song-time" class="text-[10px] font-mono font-bold text-[#8A5A72] shrink-0">0:00 / 0:29</span>
+                  </div>
+                </div>
+
+                <p class="font-serif italic text-xs text-[#6D3254] px-3">press play — this one is permanently attached to memories of you ✦</p>
+                <button type="button" id="sb-go-album-btn" class="inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs font-extrabold text-white shadow-lg transition-transform active:scale-95" style="background: linear-gradient(135deg, #FF7B89, #E91E63);">
+                  <span>see our album →</span>
+                </button>
+              </div>
+            `;
+          }
+
+          // PAGE 3: THE MEMORY WALL — 3D FLIP-ONE-OVER PHOTO GRID (00:17 - 00:23)
+          else if (page === 3) {
+            const OCCASION_SHAYARI = {
+              birthday: [
+                'Khushiyon se bhara rahe har pal tumhara,<br/>Muskurata rahe yunhi chehra pyara. 🎂',
+                'Chaand sitaare bhi sajein tumhari dua mein,<br/>Khoobsurat ho har subah har hawa mein. ✨',
+                'Cake aur candles se zyada khaas ho tum,<br/>Meri har khushi ka sabse pyaara ehsaas ho tum. 💖',
+                'Janamdin par bas itni si dua hai meri,<br/>Hamesha khilte rahein yeh muskaan tumhari. 🌸'
+              ],
+              anniversary: [
+                'Ek aur khoobsurat saal guzra saath chalte-chalte,<br/>Pyaar aur gehra hua har pal dhalte-dhalte. 💍',
+                'Haath tera thaama hai toh chhodenge nahi,<br/>Tere saath bitaaye pal kabhi bhoolenge nahi. ❤️',
+                'Har subah teri hansi se roshan ho jaati hai,<br/>Saath tera ho toh har mushkil aasaan ho jaati hai. 🌹',
+                'Aane wale har saal bas yahi dua hai,<br/>Tu aur main hamesha saath rahein, yahi wafa hai. ✨'
+              ],
+              girlfriend: [
+                'Teri ek muskaan par dil haar jaata hoon,<br/>Har pal sirf tujhe hi pyaar karta hoon. 💕',
+                'Duniya ki bheed mein sabse khaas lagti ho,<br/>Door rehkar bhi sabse paas lagti ho. 🌷',
+                'Teri baaton mein koi alag sa sukoon hai,<br/>Mera dil aaj bhi sirf tera junoon hai. 💖',
+                'Zindagi ka sabse pyaara tohfa ho tum,<br/>Meri har dua ka sabse khoobsurat jawaab ho tum. ✨'
+              ],
+              bestfriend: [
+                'Dosti teri zindagi ki sabse pyaari daulat hai,<br/>Tere bina har mehfil adhoori si lagti hai. 🤝',
+                'Hansi mazaak aur pagalpan ka koi hisaab nahi,<br/>Tere jaisa best friend milna koi aam baat nahi. 🎉',
+                'Har mushkil mein jo saath khada raha,<br/>Tu hi hai woh yaar jo sabse bada raha. 💛',
+                'Saal badal jaayein par dosti na badle,<br/>Humari yeh yaari hamesha yunhi chamke. ✨'
+              ],
+              proposal: [
+                'Dil ki har dhadkan mein sirf tera naam hai,<br/>Meri zindagi ki sabse pyaari shaam hai. 💍',
+                'Kya banogi mera kal, aaj aur hamesha?<br/>Tere saath hi poora hai har mera kissa. ❤️',
+                'Lafz kam pad jaate hain jab tujhe dekhta hoon,<br/>Har janam mein bas tujhe hi maangta hoon. 🌹',
+                'Ek chhota sa sawaal, ek bada sa armaan,<br/>Ban jao meri zindagi ki sabse pyaari pehchaan. ✨'
+              ],
+              apology: [
+                'Galti ho gayi mujhse, dil se maafi maangta hoon,<br/>Teri naraazgi se sach mein toot sa jaata hoon. 🥺',
+                'Rooth jaana tera jayaz hai, par maan bhi jao,<br/>Ek baar phir apni pyaari muskaan dikhao. 🤍',
+                'Mera irada tujhe hurt karne ka kabhi nahi tha,<br/>Tu meri jaan hai, yeh dil kabhi paraya nahi tha. 💙',
+                'Chhoti si galti ko maaf kar dena yaar,<br/>Aaj bhi karta hoon tujhse utna hi pyaar. ✨'
+              ],
+              puzzle: [
+                'Jaise yeh tukde milkar tasveer banate hain,<br/>Waise hi tere saath mere pal sanwar jaate hain. 🧩',
+                'Har yaad ek keemti hissa hai apni kahani ka,<br/>Shukriya meri zindagi ko itna pyaara banane ka. 💖',
+                'Jod liya jo dil se woh kabhi toota nahi,<br/>Tera saath ho toh kuch bhi adhoora nahi. ✨',
+                'Har tukde ke peeche ek meethi si yaad hai,<br/>Tu saath hai bas yahi sabse badi baat hai. 🌸'
+              ],
+              rakhi: [
+                'Rakshabandhan ka yeh rishta sabse anmol hai,<br/>Teri hansi mere liye sabse bada mol hai. 🧵',
+                'Har kadam par khushiyan tera saath dein,<br/>Bhagwan tujhe har safalta ka aashirwaad dein. 🪔',
+                'Ladai jhagda toh chalta rahega hamesha,<br/>Par mera pyaar aur protection rahega hamesha. 💛',
+                'Sabse pyaari behen/bhai ko dher saara pyaar,<br/>Mubarak ho tumhe yeh pyaara tyohaar. ✨'
+              ],
+              newyear: [
+                'Naye saal ki har subah khushiyan laaye,<br/>Har sapna tera 2027 mein sach ho jaaye. 🎆',
+                'Purani baatein bhoolkar nayi shuruaat karein,<br/>Is saal aur bhi pyaari yaadein saath karein. ✨',
+                'Har mahina tere liye tarakki aur sukoon laaye,<br/>Muskaan teri kabhi ek pal ko bhi na jaaye. 🥂',
+                'Happy New Year mere sabse khaas insaan,<br/>2027 mein bhi bana rahe apna yeh pyaar jahaan. 💖'
+              ]
+            };
+            const shayariList = OCCASION_SHAYARI[occ] || OCCASION_SHAYARI.birthday;
+            const GIF_POOL = {
+              cuddle:   { src: HEARTLY_CUDDLE_GIF, alt: 'Bear and panda cuddling with hearts' },
+              kiss:     { src: HEARTLY_KISS_GIF, alt: 'Bear and panda cheek kiss' },
+              hug:      { src: HEARTLY_HUG_GIF, alt: 'Bear and panda hugging' },
+              wave:     { src: HEARTLY_WAVE_LIGHT_GIF, alt: 'Cute happy waving panda' },
+              husky:    { src: HEARTLY_HUSKY_GIF, alt: 'Dancing husky dog' },
+              vrcat:    { src: HEARTLY_VRCAT_GIF, alt: 'Cat wearing VR headset' },
+              catdance: { src: HEARTLY_CATDANCE_GIF, alt: 'Dancing calico cat' }
+            };
+            // STRICT RULE: Memory Wall (Page 3) ONLY uses pure white (#FFFFFF) watermark-free GIFs across ALL occasions
+            const OCC_WALL_ORDER = {
+              birthday:    ['wave', 'cuddle', 'kiss', 'hug'],
+              girlfriend:  ['cuddle', 'kiss', 'hug', 'wave'],
+              bestfriend:  ['wave', 'hug', 'kiss', 'cuddle'],
+              anniversary: ['kiss', 'cuddle', 'hug', 'wave'],
+              proposal:    ['kiss', 'hug', 'cuddle', 'wave'],
+              apology:     ['hug', 'cuddle', 'kiss', 'wave'],
+              puzzle:      ['cuddle', 'wave', 'kiss', 'hug'],
+              rakhi:       ['hug', 'wave', 'cuddle', 'kiss'],
+              newyear:     ['wave', 'kiss', 'cuddle', 'hug']
+            };
+            const wallOrder = OCC_WALL_ORDER[occ] || OCC_WALL_ORDER.birthday;
+            const wallItems = wallOrder.map((k, i) => ({
+              src: GIF_POOL[k].src,
+              bg: 'bg-white',
+              alt: GIF_POOL[k].alt,
+              note: shayariList[i]
+            }));
+            inner = `
+              <div class="sb-page-anim relative z-10 max-w-md mx-auto space-y-5 pt-2 text-center">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#8E3A67]">THE MEMORY WALL</p>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#E91E63] mt-1">flip one over</h2>
+                  <p class="font-serif italic text-xs text-[#6D3254] mt-1">har card ke peeche ek pyaari shayari likhi hai ✦</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5 pt-1">
+                  ${wallItems.map((it, idx) => `
+                    <div class="sb-flip-card relative h-52 sm:h-56" data-sb-flip="${idx}">
+                      <span class="pointer-events-none absolute -top-1.5 left-1/2 -translate-x-1/2 z-20 w-3.5 h-3.5 rounded-full shadow-sm border border-white" style="background:#FF7B89;"></span>
+                      <div class="sb-flip-inner">
+                        <div class="sb-flip-front bg-white p-2 shadow-lg border border-pink-100 flex flex-col">
+                          <div class="flex-1 rounded-xl overflow-hidden ${it.bg} p-1.5 flex items-center justify-center">
+                            <img src="${it.src}" alt="${it.alt}" class="w-full h-full object-contain rounded-lg"/>
+                          </div>
+                          <p class="text-[9px] font-bold uppercase tracking-widest text-[#E91E63]/70 pt-1.5">Tap to flip ↻</p>
+                        </div>
+                        <div class="sb-flip-back bg-gradient-to-br from-[#FFF6FA] via-white to-[#FFEAF2] p-3.5 shadow-lg border-2 border-pink-200 flex flex-col items-center justify-center text-center">
+                          <span class="text-base text-[#E91E63] mb-1.5">✦</span>
+                          <p class="font-serif italic text-[11px] sm:text-xs text-[#4A1D38] leading-relaxed">${it.note}</p>
+                          <p class="text-[9px] font-bold uppercase tracking-widest text-[#E91E63]/60 mt-2.5">Tap to flip back</p>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }
+
+          // PAGE 4: CERTIFICATE OF HONOUR + 1-TAP DOWNLOAD (00:24 - 00:30)
+          else if (page === 4) {
+            inner = `
+              <div class="sb-page-anim relative z-10 max-w-md mx-auto space-y-4 pt-1 text-center">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-[#8E3A67]">${meta.honourKicker}</p>
+                  <h2 class="font-serif text-3xl font-bold text-[#E91E63] mt-0.5">${meta.certHeading}</h2>
+                </div>
+
+                <!-- Cream Parchment Certificate Card -->
+                <div class="bg-[#FFFDF9] rounded-3xl p-4 sm:p-5 shadow-xl border border-pink-200/80 relative">
+                  <div class="rounded-2xl border-2 border-dashed border-[#E91E63]/35 p-4 sm:p-5 relative">
+                    <!-- Circular HONOUR SEAL Stamp -->
+                    <div class="absolute -top-2 -right-2 w-14 h-14 rounded-full bg-[#FFE4EE] border-2 border-[#E91E63] flex flex-col items-center justify-center text-[#E91E63] shadow-sm" style="transform: rotate(12deg);">
+                      <span class="text-[8px] font-extrabold leading-tight tracking-wider">HONOUR</span>
+                      <span class="text-[8px] font-extrabold leading-tight tracking-wider">SEAL ✦</span>
+                    </div>
+
+                    <p class="text-[9px] font-extrabold uppercase tracking-[0.22em] text-[#B86B8B]">CERTIFICATE OF HONOUR</p>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#3B182C] mt-1 pr-6">${meta.certTitle}</h3>
+                    <p class="font-serif italic text-xs text-[#7A5468] mt-1">This sparkling title is hereby presented to</p>
+                    <p class="font-cute-script text-4xl font-bold text-[#E91E63] my-2">${state.recipient}</p>
+
+                    <!-- Circular Portrait -->
+                    <div class="w-20 h-20 mx-auto rounded-full p-1 bg-gradient-to-tr from-[#E91E63] to-[#FFD0EB] shadow-md my-3">
+                      <img src="${p0}" alt="${state.recipient}" class="w-full h-full rounded-full object-cover bg-white"/>
+                    </div>
+
+                    <p class="font-serif italic text-xs text-[#7A5468] mb-3">is entitled to the following honours, forever:</p>
+
+                    <ul class="text-left space-y-2 text-xs text-[#4A1D38] leading-snug">
+                      <li class="flex items-start gap-2"><span class="text-[#E91E63] font-bold">✦</span><span><strong>Be heard.</strong> Every wish and little dream counts.</span></li>
+                      <li class="flex items-start gap-2"><span class="text-[#E91E63] font-bold">✦</span><span><strong>${meta.b2.split('.')[0]}.</strong>${meta.b2.slice(meta.b2.indexOf('.') + 1)}</span></li>
+                      <li class="flex items-start gap-2"><span class="text-[#E91E63] font-bold">✦</span><span><strong>Be treated like royalty.</strong> Extra hugs, and the good fries. No exceptions.</span></li>
+                      <li class="flex items-start gap-2"><span class="text-[#E91E63] font-bold">✦</span><span><strong>Shine always.</strong> Crown optional, sparkle mandatory.</span></li>
+                      <li class="flex items-start gap-2"><span class="text-[#E91E63] font-bold">✦</span><span><strong>Terms:</strong> valid forever, non-refundable, non-transferable.</span></li>
+                    </ul>
+
+                    <!-- Signature Row -->
+                    <div class="grid grid-cols-2 gap-4 pt-5 mt-4 border-t border-pink-100">
+                      <div>
+                        <p class="font-cute-script text-2xl font-bold text-[#3B182C] border-b border-[#4A1D38]/35 pb-0.5">${state.sender}</p>
+                        <p class="text-[10px] text-[#8C6478] mt-1">issued by</p>
+                      </div>
+                      <div>
+                        <p class="font-cute-script text-2xl font-bold text-[#3B182C] border-b border-[#4A1D38]/35 pb-0.5">the cat</p>
+                        <p class="text-[10px] text-[#8C6478] mt-1">honorary witness</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" id="sb-dl-cert-btn" class="inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs font-extrabold text-white shadow-lg transition-transform active:scale-95" style="background: linear-gradient(135deg, #FF7B89, #E91E63);">
+                  <span>Download certificate ↓</span>
+                </button>
+              </div>
+            `;
+          }
+
+          // PAGE 5: "ONE LAST THING — A NOTE FOR YOU" LINED NOTEBOOK + TAPED POLAROIDS (00:31 - 00:35)
+          else {
+            const isShared = document.getElementById('preview-unlock-top-btn') && document.getElementById('preview-unlock-top-btn').classList.contains('hidden');
+            inner = `
+              <div class="sb-page-anim relative z-10 max-w-md mx-auto space-y-5 pt-2 text-center">
+                <div>
+                  <p class="font-serif italic text-xs font-semibold text-[#8E3A67]">✦ one last thing ✦</p>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#E91E63] mt-0.5">A Note For You</h2>
+                </div>
+
+                <!-- Lined Notebook Paper with Taped Corner Polaroids -->
+                <div class="relative pt-10 pb-8">
+                  <!-- Top-Left Taped Polaroid -->
+                  <div class="absolute top-0 left-2 z-20 bg-white p-1.5 pb-4 rounded shadow-lg w-28" style="transform: rotate(-7deg);">
+                    <span class="absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-3 bg-pink-200/80 rotate-2"></span>
+                    <img src="${p0}" alt="Polaroid 1" class="w-full h-20 object-cover rounded-sm"/>
+                  </div>
+                  <!-- Top-Right Taped Polaroid -->
+                  <div class="absolute top-0 right-2 z-20 bg-white p-1.5 pb-4 rounded shadow-lg w-28" style="transform: rotate(6deg);">
+                    <span class="absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-3 bg-pink-200/80 -rotate-2"></span>
+                    <img src="${p1}" alt="Polaroid 2" class="w-full h-20 object-cover rounded-sm"/>
+                  </div>
+
+                  <!-- Horizontal Ruled Paper Body -->
+                  <div class="sb-lined-paper rounded-2xl shadow-xl border border-pink-200/70 px-6 pt-20 pb-20 text-left relative">
+                    <p class="font-serif italic font-bold text-base text-[#3B182C]">Hey ${state.recipient},</p>
+                    <p class="font-serif italic text-sm text-[#4A1D38] mt-4 whitespace-pre-line">${state.letter}</p>
+                    <div class="mt-6">
+                      <p class="font-serif italic text-xs text-[#8A5A72]">still yours,</p>
+                      <p class="font-cute-script text-3xl font-bold text-[#E91E63]">${state.sender} ♥</p>
+                    </div>
+                  </div>
+
+                  <!-- Bottom-Left Bouncing Cute Cat -->
+                  <div class="sb-cat-hop absolute bottom-2 left-3 z-20 pointer-events-none">${getMeowAnimatedHTML(occ, 'w-20 h-16', 'hug')}</div>
+
+                  <!-- Bottom-Right Taped Polaroid -->
+                  <div class="absolute bottom-0 right-2 z-20 bg-white p-1.5 pb-4 rounded shadow-lg w-28" style="transform: rotate(-5deg);">
+                    <span class="absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-3 bg-pink-200/80"></span>
+                    <img src="${p2}" alt="Polaroid 3" class="w-full h-20 object-cover rounded-sm"/>
+                  </div>
+                </div>
+
+                ${!isShared ? `
+                  <div class="space-y-2 pt-2">
+                    <button type="button" id="sb-unlock-cta" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-extrabold text-white shadow-xl transition-transform active:scale-95" style="background: linear-gradient(135deg, #FF7B89, #E91E63);">
+                      <span>Generate Link &amp; Unlock (₹149)</span>
+                    </button>
+                    <p class="font-serif italic text-xs text-[#6D3254]">Happy with it? This creates the private link you'll send them.</p>
+                  </div>
+                ` : `
+                  <button type="button" id="sb-relive-cta" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-extrabold text-white shadow-xl transition-transform active:scale-95" style="background: linear-gradient(135deg, #FF7B89, #E91E63);">
+                    <span>↻ Relive the Surprise</span>
+                  </button>
+                `}
+              </div>
+            `;
+          }
+
+          const soundPill = `
+            <button type="button" id="sb-sound-pill" class="fixed top-16 right-3 z-40 px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/90 text-[#4A1D38] shadow-md border border-pink-200/80 backdrop-blur-md transition-transform active:scale-95">
+              <span id="sb-sound-pill-label">${ambientPlaying ? '🔊 Music On' : '🔇 Sound Off'}</span>
+            </button>`;
+          stage.innerHTML = `<div class="sb-stage">${ambientDecor()}${soundPill}${inner}${bottomDock(page)}</div>`;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showPreviewScene('scene-viral', `Page ${page} / 5`);
+
+          // Wire bottom dock buttons
+          const bBtn = document.getElementById('sb-back-btn');
+          const nBtn = document.getElementById('sb-next-btn');
+          if (bBtn) bBtn.addEventListener('click', () => { if (curPage > 1) { playTone([523], 0.08, 'sine', 0.06); renderPage(curPage - 1); } });
+          if (nBtn) nBtn.addEventListener('click', () => {
+            if (curPage === 1) {
+              playEnvelopeOpenSFX();
+              state.soundOn = true;
+              if (!ambientPlaying) startAmbientMusic();
+              fireConfetti(55);
+            } else {
+              playTone([587, 784], 0.12, 'triangle', 0.08);
+            }
+            if (curPage < 5) renderPage(curPage + 1);
+            else renderPage(1);
+          });
+          stage.querySelectorAll('[data-sb-dot]').forEach(d => {
+            d.addEventListener('click', () => renderPage(Number(d.getAttribute('data-sb-dot'))));
+          });
+
+          // Floating Sound ON/OFF pill across all 5 pages
+          const sbSoundPill = document.getElementById('sb-sound-pill');
+          if (sbSoundPill) {
+            sbSoundPill.addEventListener('click', () => {
+              if (ambientPlaying) {
+                stopAmbientMusic();
+              } else {
+                state.soundOn = true;
+                startAmbientMusic();
+                if (curPage === 2) syncSbSongProgressTimer();
+              }
+            });
+          }
+
+          function syncSbSongProgressTimer() {
+            stopStorybookSongTimer();
+            const icon = document.getElementById('sb-song-icon');
+            const bar = document.getElementById('sb-song-bar');
+            const tm = document.getElementById('sb-song-time');
+            if (icon) icon.textContent = ambientPlaying ? '❚❚' : '▶';
+            if (bar) bar.style.width = ((sbSongSec / 29) * 100).toFixed(1) + '%';
+            if (tm) tm.textContent = `0:${String(sbSongSec).padStart(2, '0')} / 0:29`;
+            if (ambientPlaying && bar && tm) {
+              sbSongInterval = setInterval(() => {
+                sbSongSec = (sbSongSec + 1) % 30;
+                bar.style.width = ((sbSongSec / 29) * 100).toFixed(1) + '%';
+                tm.textContent = `0:${String(sbSongSec).padStart(2, '0')} / 0:29`;
+              }, 1000);
+            }
+          }
+
+          // Page 1 envelope click -> play dreamy harp chime + auto-start romantic music
+          const envArea = document.getElementById('sb-open-env-area');
+          const openFromCover = () => {
+            playEnvelopeOpenSFX();
+            state.soundOn = true;
+            if (!ambientPlaying) startAmbientMusic();
+            fireConfetti(55);
+            renderPage(2);
+          };
+          if (envArea) envArea.addEventListener('click', openFromCover);
+          const tapBeginEl = document.getElementById('sb-tap-begin-text');
+          if (tapBeginEl) tapBeginEl.addEventListener('click', openFromCover);
+
+          // Page 2 Our Song player (auto-synced with ambientPlaying!)
+          const songBtn = document.getElementById('sb-song-toggle');
+          if (songBtn) {
+            syncSbSongProgressTimer();
+            songBtn.addEventListener('click', () => {
+              if (ambientPlaying) {
+                stopAmbientMusic();
+              } else {
+                state.soundOn = true;
+                startAmbientMusic();
+                syncSbSongProgressTimer();
+              }
+            });
+          }
+          const albumBtn = document.getElementById('sb-go-album-btn');
+          if (albumBtn) albumBtn.addEventListener('click', () => { playTone([659, 784], 0.12, 'sine', 0.08); renderPage(3); });
+
+          // Page 3 3D Flip Memory Wall cards
+          stage.querySelectorAll('.sb-flip-card').forEach(card => {
+            card.addEventListener('click', () => {
+              playCardFlipSFX();
+              card.classList.toggle('flipped');
+            });
+          });
+
+          // Page 4 Download Certificate
+          const dlCert = document.getElementById('sb-dl-cert-btn');
+          if (dlCert) dlCert.addEventListener('click', () => { playEnvelopeOpenSFX(); downloadStorybookCertificatePNG(occ, meta.certTitle, meta.b2); });
+          stage.querySelectorAll('.sb-cat-hop').forEach(catEl => {
+            catEl.style.pointerEvents = 'auto';
+            catEl.style.cursor = 'pointer';
+            catEl.addEventListener('click', (e) => { e.stopPropagation(); playCuteMeowSFX(); });
+          });
+
+          // Page 5 Unlock or Relive
+          const unlockBtn = document.getElementById('sb-unlock-cta');
+          if (unlockBtn) unlockBtn.addEventListener('click', () => { if (typeof openCheckoutModal === 'function') openCheckoutModal(); });
+          const reliveBtn = document.getElementById('sb-relive-cta');
+          if (reliveBtn) reliveBtn.addEventListener('click', () => { fireConfetti(60); renderPage(1); });
+        }
+
+        renderPage(1);
+      }
+
+
       function startViralOccasionExperience(occ) {
         clearInterval(viralPuzzleTimer);
         renderViralChatIntro(occ, () => {
@@ -6691,9 +7802,18 @@
                       });
                     }, 360);
                   } else {
-                    const errEl = document.getElementById('viral-pin-err');
-                    if (errEl) errEl.classList.remove('hidden');
-                    setTimeout(() => { entered = ''; draw(false); }, 700);
+                    playTone([320, 260], 0.14, 'triangle', 0.08);
+                    stage.innerHTML = viralWrapShell(occ, `
+                      <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-rose-500">Oops!</p>
+                      <h3 class="text-2xl font-extrabold tracking-tight text-[#B91C1C] mt-1">WRONG PASSCODE!</h3>
+                      <div class="my-4 flex justify-center">${getMeowAnimatedHTML(occ, 'w-44 h-36', 'poke')}</div>
+                      <p class="text-xs opacity-70 mb-5">Hint: Try <strong style="color:${th.accent};">${targetPin}</strong> 💗</p>
+                      <button type="button" id="viral-pin-retry-btn" class="viral-pill-btn !px-8" style="background:linear-gradient(135deg,#D9383A,#B91C1C);">TRY AGAIN</button>
+                    `);
+                    document.getElementById('viral-pin-retry-btn').addEventListener('click', () => {
+                      entered = '';
+                      draw(true);
+                    });
                   }
                 }
               }
@@ -6708,32 +7828,50 @@
       function renderViralTeaser(occ, heading, sub, onOpen) {
         const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
         const stage = document.getElementById('scene-viral');
-        const teaserMedia = state.customGifDataUrl
-          ? `<img src="${state.customGifDataUrl}" alt="Gift animation" class="w-24 h-24 object-cover rounded-2xl shadow-md border-2 border-white"/>`
-          : (state.giftSticker === 'meow' || !state.giftSticker
-              ? getMeowAnimatedHTML(occ, 'w-24 h-24')
-              : `<span class="text-4xl hg-anim-float">${(STICKER_CATALOG[state.giftSticker] && STICKER_CATALOG[state.giftSticker].emoji) || '🎁'}</span>`);
-        stage.innerHTML = viralWrapShell(occ, `
-          <div class="viral-badge-circle !w-28 !h-28 overflow-visible">${teaserMedia}</div>
-          <h3 class="text-2xl font-bold leading-snug mt-3">${heading}</h3>
-          <p class="text-xs opacity-70 mt-2 mb-7">${sub}</p>
-          <button type="button" id="viral-open-teaser-btn" class="viral-pill-btn" style="background:${th.btn};">Open It!</button>
-        `);
+        function drawTeaser() {
+          const teaserMedia = state.customGifDataUrl
+            ? `<img src="${state.customGifDataUrl}" alt="Gift animation" class="w-32 h-32 object-cover rounded-2xl shadow-md border-2 border-white"/>`
+            : (isCoupleSticker(state.giftSticker) || !state.giftSticker
+                ? getMeowAnimatedHTML(occ, 'w-44 h-36', 'box')
+                : `<div class="viral-badge-circle"><span class="text-4xl hg-anim-float">${(STICKER_CATALOG[state.giftSticker] && STICKER_CATALOG[state.giftSticker].emoji) || '🎁'}</span></div>`);
+          stage.innerHTML = viralWrapShell(occ, `
+            <h3 class="text-xl sm:text-2xl font-extrabold leading-snug text-[#991B1B]">${heading}</h3>
+            <p class="text-xs opacity-75 mt-1 mb-3">${sub}</p>
+            <div class="my-2 flex justify-center">${teaserMedia}</div>
+            <div class="mt-4 flex items-center justify-center gap-3">
+              <button type="button" id="viral-open-teaser-btn" class="viral-pill-btn !px-8" style="background:${th.btn};">YES! Open It</button>
+              <button type="button" id="viral-no-teaser-btn" class="px-6 py-3 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white text-[#B91C1C] border-2 border-[#B91C1C]/35 shadow-sm hover:bg-rose-50 transition-transform active:scale-95">NO</button>
+            </div>
+          `);
+          document.getElementById('viral-open-teaser-btn').addEventListener('click', () => {
+            playTone([523, 659, 784], 0.2, 'triangle', 0.11);
+            fireConfetti(75);
+            onOpen();
+          });
+          document.getElementById('viral-no-teaser-btn').addEventListener('click', () => {
+            playTone([340, 280], 0.14, 'triangle', 0.08);
+            stage.innerHTML = viralWrapShell(occ, `
+              <h3 class="text-2xl font-extrabold text-[#991B1B] mt-1">Why did u click no!? 🥺</h3>
+              <div class="my-4 flex justify-center">${getMeowAnimatedHTML(occ, 'w-44 h-36', 'poke')}</div>
+              <button type="button" id="viral-retry-yes-btn" class="viral-pill-btn !px-8" style="background:linear-gradient(135deg,#D9383A,#B91C1C);">TRY AGAIN</button>
+            `);
+            document.getElementById('viral-retry-yes-btn').addEventListener('click', drawTeaser);
+          });
+        }
+        drawTeaser();
         showPreviewScene('scene-viral', th.label + ' · 2 / 6');
-        document.getElementById('viral-open-teaser-btn').addEventListener('click', () => {
-          playTone([523, 659, 784], 0.2, 'triangle', 0.11);
-          fireConfetti(75);
-          onOpen();
-        });
       }
 
       // --- SCREEN 3: CELEBRATION GREETING CARD (VIDEO 00:08-00:09) ---
       function renderViralGreeting(occ, onNext) {
         const th = VIRAL_THEMES[occ] || VIRAL_THEMES.birthday;
         const stage = document.getElementById('scene-viral');
-        const badgeArt = occ === 'birthday' ? KAWAII_CAKE_SVG : `<span class="text-4xl hg-anim-float">${occ === 'girlfriend' ? '🌸' : occ === 'bestfriend' ? '🍀' : occ === 'anniversary' ? '🥂' : occ === 'proposal' ? '💍' : occ === 'apology' ? '🌤️' : occ === 'rakhi' ? '🪔' : '🎆'}</span>`;
+        const useCoupleArt = (isCoupleSticker(state.giftSticker) || !state.giftSticker) && !state.customGifDataUrl;
+        const badgeArt = useCoupleArt
+          ? getMeowAnimatedHTML(occ, 'w-44 h-36', (occ === 'birthday' || occ === 'anniversary' || occ === 'newyear') ? 'cake' : 'hug')
+          : `<div class="viral-badge-circle">${occ === 'birthday' ? KAWAII_CAKE_SVG : `<span class="text-4xl hg-anim-float">${occ === 'girlfriend' ? '🌸' : occ === 'bestfriend' ? '🍀' : occ === 'anniversary' ? '🥂' : occ === 'proposal' ? '💍' : occ === 'apology' ? '🌤️' : occ === 'rakhi' ? '🪔' : '🎆'}</span>`}</div>`;
         stage.innerHTML = viralWrapShell(occ, `
-          <div class="viral-badge-circle">${badgeArt}</div>
+          <div class="flex justify-center">${badgeArt}</div>
           <h3 class="font-cute-script text-4xl font-bold leading-tight mt-2" style="color:${th.accent};">${th.title}<br/><span>${state.recipient} ❤️</span></h3>
           <p class="text-xs opacity-75 mt-3 leading-relaxed px-2 font-medium">${th.sub}</p>
           <button type="button" id="viral-explore-btn" class="mt-6 px-7 py-2.5 rounded-full text-xs font-bold bg-white shadow-md border transition-transform hover:scale-105" style="color:${th.accent};border-color:${th.accent}25;">Let's explore →</button>
@@ -6816,7 +7954,7 @@
         const stage = document.getElementById('scene-viral');
         stage.innerHTML = viralWrapShell(occ, `
           <div class="viral-badge-circle"><span class="text-4xl">💌</span></div>
-          ${(state.giftSticker === 'meow' || !state.giftSticker) && !state.customGifDataUrl ? `<div class="mb-1">${getMeowAnimatedHTML(occ, 'w-16 h-16')}</div>` : ''}
+          ${(isCoupleSticker(state.giftSticker) || !state.giftSticker) && !state.customGifDataUrl ? `<div class="mb-1">${getMeowAnimatedHTML(occ, 'w-28 h-24', 'hug')}</div>` : ''}
           <h3 class="text-2xl font-bold mt-1">You've Got Mail! 🎀</h3>
           <p class="text-xs opacity-70 mt-1 mb-6">Tap to open your special letter</p>
           <button type="button" id="viral-open-mail-btn" class="w-14 h-14 mx-auto rounded-full text-white text-xl flex items-center justify-center shadow-lg viral-heart-pulse" style="background:${th.btn};">♥</button>
